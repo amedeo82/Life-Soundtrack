@@ -1928,7 +1928,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/339-ratifica-della-spec-28-musicbrainz-looku`
 **Issue di tracking**: **#339** (ratifica della spec) · **#245** (implementazione della Story 4.2, ora `agent-ready`)
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — la spec è ratificata in `docs/28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED; PR in apertura
+✅ **MERGED** (PR #340, merge commit `eefe972` — la spec è ratificata in `docs/28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|

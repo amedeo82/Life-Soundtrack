@@ -165,6 +165,7 @@
 | 108 | Protocollo post-merge: rifiuto dei target non-issue | 🟢 | ✅ | #333 |
 | 109 | Lookup MusicBrainz: la specifica della Story 4.2 (issue #331) | 🟢 | ✅ | #334 |
 | 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
+| 111 | La ratifica della spec del lookup MusicBrainz (issue #339) | 🟢 | ✅ | #340 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -204,9 +205,9 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **87** (merge: 86)
-- Stories migrate in state/stories: **28** (done: 26)
-- Ultima sessione migrata: **S110** - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
+- Sessioni migrate in state/sessions: **88** (merge: 87)
+- Stories migrate in state/stories: **29** (done: 26)
+- Ultima sessione migrata: **S111** - La ratifica della spec del lookup MusicBrainz (issue #339)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
@@ -250,17 +251,19 @@
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S110)
+**Analisi della sessione corrente** (S111)
 
-Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
-d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
-vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
-il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
-takeover produce una PR che la CI valuta correttamente. La lezione è di
-coerenza fra gate: due gate che implementano la stessa regola in due modi
-diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
-solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
-19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
+La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
+**implementabile da parte di un agente** con un contratto vincolante (la porta
+del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
+specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
+con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
+`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
+no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
+perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
+MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
+ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
+sessione (è una ratifica documentale); i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

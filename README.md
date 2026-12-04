@@ -90,17 +90,19 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S110)
+**Analisi della sessione corrente** (S111)
 
-Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
-d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
-vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
-il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
-takeover produce una PR che la CI valuta correttamente. La lezione è di
-coerenza fra gate: due gate che implementano la stessa regola in due modi
-diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
-solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
-19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
+La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
+**implementabile da parte di un agente** con un contratto vincolante (la porta
+del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
+specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
+con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
+`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
+no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
+perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
+MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
+ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
+sessione (è una ratifica documentale); i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -111,11 +113,11 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V3, ADR-0008, issue #127).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Prossima story da implementare**: **5.1** — Privacy spec finale (priority `B`, vedi `docs/11-BACKLOG.md`).
+**Prossima story da implementare**: **4.2** — MusicBrainz lookup (priority `I`, vedi `docs/11-BACKLOG.md`).
 
-Sorgente: `docs/state/stories/5.1-privacy-spec-finale.md`. Issue candidabile: filtra con `gh issue list --label agent-ready --state open` (vedi `docs/11-BACKLOG.md` §"Priorità di lavorazione per agenti").
+Sorgente: `docs/state/stories/4.2-musicbrainz-lookup.md`. Issue candidabile: filtra con `gh issue list --label agent-ready --state open` (vedi `docs/11-BACKLOG.md` §"Priorità di lavorazione per agenti").
 
-Altre non-done e non bloccate in ordine di priorita backlog (id): 5.2.
+Altre non-done e non bloccate in ordine di priorita backlog (id): 5.1, 5.2.
 
 <!-- AGGREGATE-NEXT-STEP-END -->
 

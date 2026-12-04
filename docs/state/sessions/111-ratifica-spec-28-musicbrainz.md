@@ -2,10 +2,10 @@
 number: 111
 title: "La ratifica della spec del lookup MusicBrainz (issue #339)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "eefe9728d8c21854bd3fdba76cd5005a01025f20"
+merged_date: "2026-12-04T15:34:46Z"
 branch: feat/339-ratifica-della-spec-28-musicbrainz-looku
 pr: 340
 claim: kilo-hp-elitebook-a0ba

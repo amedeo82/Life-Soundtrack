@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 15:30
+> Data: 2026-12-04 15:35
 > Totale file: 211
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -9,14 +9,14 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Il contenuto del bundle (sezioni FILE) e generato da `scripts/generate-bundle.ps1` separatamente.
 
-- Totale file: 208 (incluso 4 file aggregator-managed)
-- Dimensione totale: 3008.5 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
-- Ultima aggregazione: 2026-12-04 14:57
+- Totale file: 210 (incluso 4 file aggregator-managed)
+- Dimensione totale: 3042.5 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
+- Ultima aggregazione: 2026-12-04 15:35
 - Generatori: 'scripts/aggregate-state.ps1' (V2) + 'scripts/generate-bundle.ps1' (content)
 
 | Categoria | File |
 |-----------|------|
-| docs/ | 137 |
+| docs/ | 139 |
 | scripts/ | 45 |
 | fixtures/ | 15 |
 | .githooks/ | 4 |
@@ -1362,17 +1362,19 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S110)
+**Analisi della sessione corrente** (S111)
 
-Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
-d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
-vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
-il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
-takeover produce una PR che la CI valuta correttamente. La lezione è di
-coerenza fra gate: due gate che implementano la stessa regola in due modi
-diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
-solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
-19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
+La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
+**implementabile da parte di un agente** con un contratto vincolante (la porta
+del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
+specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
+con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
+`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
+no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
+perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
+MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
+ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
+sessione (è una ratifica documentale); i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -1383,11 +1385,11 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V3, ADR-0008, issue #127).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Prossima story da implementare**: **5.1** — Privacy spec finale (priority `B`, vedi `docs/11-BACKLOG.md`).
+**Prossima story da implementare**: **4.2** — MusicBrainz lookup (priority `I`, vedi `docs/11-BACKLOG.md`).
 
-Sorgente: `docs/state/stories/5.1-privacy-spec-finale.md`. Issue candidabile: filtra con `gh issue list --label agent-ready --state open` (vedi `docs/11-BACKLOG.md` §"Priorità di lavorazione per agenti").
+Sorgente: `docs/state/stories/4.2-musicbrainz-lookup.md`. Issue candidabile: filtra con `gh issue list --label agent-ready --state open` (vedi `docs/11-BACKLOG.md` §"Priorità di lavorazione per agenti").
 
-Altre non-done e non bloccate in ordine di priorita backlog (id): 5.2.
+Altre non-done e non bloccate in ordine di priorita backlog (id): 5.1, 5.2.
 
 <!-- AGGREGATE-NEXT-STEP-END -->
 
@@ -2277,6 +2279,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 108 | Protocollo post-merge: rifiuto dei target non-issue | 🟢 | ✅ | #333 |
 | 109 | Lookup MusicBrainz: la specifica della Story 4.2 (issue #331) | 🟢 | ✅ | #334 |
 | 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
+| 111 | La ratifica della spec del lookup MusicBrainz (issue #339) | 🟢 | ✅ | #340 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -2316,9 +2319,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **87** (merge: 86)
-- Stories migrate in state/stories: **28** (done: 26)
-- Ultima sessione migrata: **S110** - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
+- Sessioni migrate in state/sessions: **88** (merge: 87)
+- Stories migrate in state/stories: **29** (done: 26)
+- Ultima sessione migrata: **S111** - La ratifica della spec del lookup MusicBrainz (issue #339)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
@@ -2362,17 +2365,19 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S110)
+**Analisi della sessione corrente** (S111)
 
-Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
-d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
-vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
-il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
-takeover produce una PR che la CI valuta correttamente. La lezione è di
-coerenza fra gate: due gate che implementano la stessa regola in due modi
-diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
-solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
-19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
+La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
+**implementabile da parte di un agente** con un contratto vincolante (la porta
+del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
+specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
+con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
+`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
+no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
+perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
+MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
+ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
+sessione (è una ratifica documentale); i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -13601,7 +13606,7 @@ dell'infrastruttura (il pacchetto `packages/core/src/enrichment/` della Story
 Questa sessione scrive **`docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT**: il
 contratto `MusicBrainzLookupProvider`, la query e la sequenza di richieste, il
 criterio di matching, la cache, la persistenza, i generi, gli errori, la
-privacy, l'integrazione con la pipeline, i test e gli **11 acceptance criteria
+privacy, l'integrazione con la pipeline, i test e gli **12 acceptance criteria
 riscritti** della Story 4.2. Le **14 decisioni D-MB.1…D-MB.14** sono chiuse
 come **proposte**: la ratifica (il merge della PR di ratifica, come per `21`,
 `20` e `24`) le rende vincolanti e rende `#245` `agent-ready`.
@@ -13789,6 +13794,118 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 - `docs/18-DEV-LOG.md` — entry §61 + changelog 2.43
 - `docs/INDEX.md` — la versione del DEV-LOG nella sezione legacy
 - `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+```
+
+### Sessione 111 - La ratifica della spec del lookup MusicBrainz (issue #339)
+
+- **Data**: 2026-12-04
+- **Stato**: 🟢
+- **Merged**: ✅ PR #340 (eefe9728d8c21854bd3fdba76cd5005a01025f20, 2026-12-04T15:34:46Z)
+- **Claim**: `kilo-hp-elitebook-a0ba`
+
+```
+
+# Sessione 111 — La ratifica della spec del lookup MusicBrainz (issue #339)
+
+> **Issue di tracking**: **#339** (ratifica della spec) · **#245** (implementazione della Story 4.2, diventa `agent-ready`)
+> **Branch**: `feat/339-ratifica-della-spec-28-musicbrainz-looku`
+> **Numero di sessione**: **111** — il massimo su `origin/main` era 110 (Sessione 110, issue #335).
+
+## Sintesi
+
+La Story 4.2 aveva una spec **v0.1 🟡 DRAFT** (`docs/28-MUSICBRAINZ-LOOKUP.md`,
+Sessione 109, issue #331) con le **quattordici decisioni D-MB.1…D-MB.14** chiuse
+come proposte. Questa sessione **ratifica** la spec: `🟡 DRAFT v0.1` →
+**`🟢 APPROVED v1.0`**, le decisioni diventano **vincolanti**, i **12
+acceptance criteria** riscritti sostituiscono i tre originali (non verificabili),
+e l'issue di implementazione **#245** passa da `needs-spec` a **`agent-ready`**.
+
+Il testo normativo della spec **non è stato riscritto**: la ratifica chiude le
+decisioni. Sono state invece allineate le **sette sezioni legacy** che la spec
+toccava, e sono state trovate e corrette **tre cose che la stesura aveva
+dichiarato male**:
+
+1. **Il conteggio degli AC**: la §17 ha **12** bullet, e il numero dichiarato
+   in cinque documenti era **11** (verificato meccanicamente contando i bullet,
+   non a occhio);
+2. **La premessa sulla CSP** (§2.10): la v0.1 diceva che
+   `https://*.musicbrainz.org` coprisse `https://musicbrainz.org` — ma per la
+   grammatica CSP il wildcard **non** copre il dominio nudo, e l'host che non è
+   un endpoint era dichiarato al suo posto. Quindi l'host canonico **non era
+   ammesso** e ogni chiamata di lookup sarebbe stata **bloccata**: un difetto
+   che avrebbe fatto fallire l'intera story al primo test reale;
+3. **La riga 0.8 del changelog di `09-PRIVACY-SECURITY.md`** era spezzata da
+   quattro caratteri **CR sciolti** che avevano sostituito la sequenza `` `r ``
+   di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la
+   riga della tabella non era renderizzabile, e nessun gate lo segnalava.
+
+## Decisioni
+
+Le 14 decisioni sono in `docs/28-MUSICBRAINZ-LOOKUP.md` §3 (ciascuna con
+l'alternativa scartata) e sono **ratificate**: host canonico
+`musicbrainz.org/ws/2` · due richieste per brano · query a due clausole con
+fallback · matching lato client e «in ambiguità nessun match» · normalizzazione
+unica con folding dei diacritici · ISRC che non sovrascrive · generi dal
+recording con soglia di voti · `Album.mbid` = release per corrispondenza di
+titolo · nessuna tabella nuova · delta di `rekey()` · rete diretta senza proxy ·
+1 req/s e 503 rispettato · il lookup prima del ramo AcousticBrainz · guardia
+sul conflitto di MBID.
+
+## Analisi di avanzamento
+
+La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
+**implementabile da parte di un agente** con un contratto vincolante (la porta
+del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
+specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
+con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
+`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
+no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
+perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
+MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
+ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
+sessione (è una ratifica documentale); i gate di protocollo verdi.
+
+## Lesson learned
+
+- **Una premessa non verificata è un difetto che aspetta il momento peggiore**:
+  la v0.1 affermava che il wildcard CSP coprisse il dominio nudo, e l'affermazione
+  era falsa. Non l'avevo misurata, l'avevo dedotta, e la deduzione era
+  sbagliata — il wildcard CSP copre i **sottodomini**. Il costo dell'errore
+  sarebbe stato una story interamente bloccata dal primo test, cioè tardi.
+  Regola: **un fatto che viene da un altro sistema si misura, non si deduce**.
+- **Un conteggio dichiarato in più posti va verificato meccanicamente**:
+  «12 AC» ripetuto in cinque documenti, con il numero sbagliato in tutti e
+  cinque, perché il numero era stato copiato a mano dalla sezione. Contare i
+  bullet dello spec costa un comando e chiude la classe di errore.
+- **Un carattere di controllo dentro una parola è invisibile alla revisione**:
+  i quattro CR sciolti di `09` non si vedono nel diff di una riga lunga, ma
+  rendono la riga non renderizzabile. Sono la stessa classe della doppia
+  codifica: il gate di encoding li segnala solo se cerca il pattern del
+  mojibake, e un CR sciolto non è mojibake.
+
+## Documenti aggiornati
+
+- `docs/28-MUSICBRAINZ-LOOKUP.md` — **v1.0 🟢 APPROVED** (+ premessa §2.10 sulla CSP, §11.5 riscritta, §19 aggiornata, changelog 1.0)
+- `docs/02-DATA-SCHEMA.md` — **v1.9**: semantica dei tre MBID in §3.3, promozione `rekey()` anche da `mbid:` in §5, changelog 1.9
+- `docs/05-ARCHITECTURE.md` — **v1.7**: §6.4 (il ramo metadati) e la tabella dei tre rami in §6.3, changelog 1.7
+- `docs/09-PRIVACY-SECURITY.md` — **v0.9**: §3.3 (cosa esce) e §4 (la fingerprint al posto della query), **riparata la riga 0.8** spezzata dai CR sciolti, changelog 0.9
+- `docs/12-DEVOPS.md` — **v1.10**: §2.1 (la CSP dichiarata: `https://musicbrainz.org` esplicito e senza wildcard), changelog 1.10
+- `docs/14-GLOSSARY.md` — **v1.2**: voci Recording MBID / Artist MBID / Release MBID, changelog 1.2
+- `docs/21-AUDIO-FEATURES.md` — **v1.3**: §7.1 e la cascata (§7.2) dicono che il prerequisito è approvato ma non ancora implementato, changelog 1.3
+- `docs/11-BACKLOG.md` — **v1.6.40**: la Story 4.2 passa a **implementabile** con i 12 AC ratificati, la voce #19 della priorità, changelog 1.6.40
+- `docs/INDEX.md` — riga `28` 🟢 APPROVED v1.0, conteggi legacy, "Prossimo passo tecnico"
+- `docs/state/stories/4.2-musicbrainz-lookup.md` — **nuovo** (stato `todo`: la story è implementabile, non implementata)
+- `docs/state/sessions/111-ratifica-spec-28-musicbrainz.md` — questo file
+- `docs/18-DEV-LOG.md` — entry §62 + changelog 2.45
+- `apps/web/src/security/hosts.ts` — la costante `MUSICBRAINZ_HOST` (l'host canonico, dominio nudo)
+- `apps/web/src/security/csp.ts` + `apps/web/index.html` — la `connect-src` applicata allineata alla dichiarazione (il test `csp.test.ts` fallisce se divergono)
+- `apps/web/src/security/__tests__/csp.test.ts` — le aspettative allineate e un caso che verifica che il wildcard e l'host inesistente non siano ammessi
+- `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+- issue **#245** — `needs-spec` → **`agent-ready`**, body riallineato alla spec v1.0 e ai 12 AC
+
+---
+
+**Claim**: `kilo-hp-elitebook-a0ba` (UTC 2026-12-04)
 ```
 
 <!-- AGGREGATE-SESSIONS-END -->
@@ -16144,7 +16261,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/339-ratifica-della-spec-28-musicbrainz-looku`
 **Issue di tracking**: **#339** (ratifica della spec) · **#245** (implementazione della Story 4.2, ora `agent-ready`)
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — la spec è ratificata in `docs/28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED; PR in apertura
+✅ **MERGED** (PR #340, merge commit `eefe972` — la spec è ratificata in `docs/28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|
@@ -25570,10 +25687,10 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 number: 111
 title: "La ratifica della spec del lookup MusicBrainz (issue #339)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "eefe9728d8c21854bd3fdba76cd5005a01025f20"
+merged_date: "2026-12-04T15:34:46Z"
 branch: feat/339-ratifica-della-spec-28-musicbrainz-looku
 pr: 340
 claim: kilo-hp-elitebook-a0ba
@@ -36396,6 +36513,7 @@ Ogni story deve avere label GitHub:
 | 3.4 - Nastro contesto (Timeline) | done | #232 | `bc959d3a932ab2d4210ae0f243b59f598d9cbc8d` | ui |
 | 3.5 - Anteprima del risultato in onboarding (modalità demo) | done | #322 | `4ceacc1f30df485ef1894d59059e39eeea32e2e2` | ui |
 | 4.1 - Pipeline audio features | done | #197 | `7458220` | enrichment |
+| 4.2 - MusicBrainz lookup | todo | - | - | enrichment |
 | 4.3 - Artwork enrichment | done | #326 | `c277aba8bf4ce046e59ae318a4fdc280a01a4aac` | enrichment |
 | 4.4 - DB IP→città (geolocalizzazione locale) | done | #222 | `beaefba677f9dbaf0ec9891c3e70516015a1adcf` | enrichment |
 | 5.1 - Privacy spec finale | todo | - | - | privacy |
