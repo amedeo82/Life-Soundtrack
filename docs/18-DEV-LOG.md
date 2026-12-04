@@ -1951,7 +1951,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/245-story-4-2-musicbrainz-lookup`
 **Issue di tracking**: **#245** (implementazione della Story 4.2)
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — l'implementazione è completa e i gate sono verdi; PR in apertura
+✅ **MERGED** (PR #341, merge commit `fa9f8f5` — l'implementazione è completa e i gate sono verdi; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|

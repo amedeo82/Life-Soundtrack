@@ -2,10 +2,10 @@
 number: 112
 title: "Story 4.2: il lookup MusicBrainz (issue #245)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "fa9f8f5ca4b3c8686c493ab237052b162bb95f8e"
+merged_date: "2026-12-04T16:39:21Z"
 branch: feat/245-story-4-2-musicbrainz-lookup
 pr: 341
 claim: kilo-hp-elitebook-a0ba

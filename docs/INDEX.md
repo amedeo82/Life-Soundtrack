@@ -166,6 +166,7 @@
 | 109 | Lookup MusicBrainz: la specifica della Story 4.2 (issue #331) | 🟢 | ✅ | #334 |
 | 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
 | 111 | La ratifica della spec del lookup MusicBrainz (issue #339) | 🟢 | ✅ | #340 |
+| 112 | Story 4.2: il lookup MusicBrainz (issue #245) | 🟢 | ✅ | #341 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -205,10 +206,10 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **88** (merge: 87)
-- Stories migrate in state/stories: **29** (done: 26)
-- Ultima sessione migrata: **S111** - La ratifica della spec del lookup MusicBrainz (issue #339)
-- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
+- Sessioni migrate in state/sessions: **89** (merge: 88)
+- Stories migrate in state/stories: **29** (done: 27)
+- Ultima sessione migrata: **S112** - Story 4.2: il lookup MusicBrainz (issue #245)
+- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
 
@@ -221,9 +222,9 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V4, ADR-0008, issue #216).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Implementazione: 87%** - 26 story completate su 30 - effort pesato 89% - **mancano 4 step**
+**Implementazione: 90%** - 27 story completate su 30 - effort pesato 92% - **mancano 3 step**
 
-`██████████████████████████░░░░` 87%
+`███████████████████████████░░░` 90%
 
 | EPIC | Completate | Totale | % | Stato |
 |------|-----------|--------|---|-------|
@@ -231,14 +232,13 @@
 | EPIC 1 - Import core | 6 | 6 | 100% | completo |
 | EPIC 2 - Analisi | 5 | 5 | 100% | completo |
 | EPIC 3 - UI/UX | 5 | 5 | 100% | completo |
-| EPIC 4 - Arricchimento | 3 | 4 | 75% | in corso |
+| EPIC 4 - Arricchimento | 4 | 4 | 100% | completo |
 | EPIC 5 - Privacy e legale | 0 | 2 | 0% | da fare |
 | EPIC 6 - Manutenzione stack | 0 | 1 | 0% | da fare |
 
-**Distribuzione**: 26 done - 0 in corso - 4 da fare - 0 bloccate - 0 annullate
+**Distribuzione**: 27 done - 0 in corso - 3 da fare - 0 bloccate - 0 annullate
 
-**Step ancora da implementare** (4):
-- 4.2 MusicBrainz lookup - da fare (size M)
+**Step ancora da implementare** (3):
 - 5.1 Privacy spec finale - da fare (size M)
 - 5.2 Export e purge - da fare (size M)
 - 6.1 Upgrade toolchain e dipendenze a ultime major - da fare (size M)
@@ -251,19 +251,27 @@
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S111)
+**Analisi della sessione corrente** (S112)
 
-La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
-**implementabile da parte di un agente** con un contratto vincolante (la porta
-del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
-specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
-con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
-`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
-no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
-perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
-MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
-ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
-sessione (è una ratifica documentale); i gate di protocollo verdi.
+L'EPIC 4 ha ora la sua ultima story implementata: con il lookup MusicBrainz il
+catalogo smette di essere un elenco di stringhe. La catena si chiude:
+`Track.mbid` (recording) e `Track.isrc` fanno salire la dedup da `fuzzy:` a
+`isrc:`/`mbid:` (`02§5`), il ramo **AcousticBrainz** della pipeline audio ha
+finalmente il suo prerequisite (`21§7.1`), e `Track.genres` dà alla firma delle
+ere una distribuzione di generi (`04§5`).
+
+Restano **fuori perimetro**, tracciati e non implementati: **#337** (il ramo
+Cover Art Archive riceve un *recording* MBID dove serve un *release*: il dato
+giusto ora esiste in `Album.mbid`, ma la correzione del codice è un'altra
+issue) e **#338** (`caa_release_mbid` scartato da ListenBrainz, che
+risparmierebbe metà delle richieste per i brani che vengono da lì).
+
+Salute tecnica: `pnpm verify` verde su lint, typecheck e build; **730 test**
+del core verdi (più i 2 di performance) e 216/224 del web — gli 8 falliti sono
+i test del `localStorage`, **preesistenti** e riprodotti anche senza le
+modifiche di questa sessione: su Node 26 il `globalThis.localStorage`
+sperimentale (che vale `undefined` senza `--localstorage-file`) **ombreggia**
+quello di jsdom, mentre la CI gira su Node 24.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
