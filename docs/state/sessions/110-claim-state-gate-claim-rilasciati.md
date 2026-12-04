@@ -7,7 +7,7 @@ merged: false
 merged_commit: ""
 merged_date: ""
 branch: feat/335-check-claim-state-mjs-non-filtra-i-claim
-pr: 0
+pr: 336
 claim: kilo-hp-elitebook-a0ba
 tags: [devops, protocol, ci, testing]
 ---
