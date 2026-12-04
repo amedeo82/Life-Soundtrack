@@ -20,7 +20,8 @@
  * Uso: node scripts/test-apply-merge-state.mjs
  * Exit code: 0 = tutti gli scenari passano, 1 = almeno uno fallisce.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -84,6 +85,34 @@ function runTool(dir, prNumber) {
       stdout: `${err.stdout ?? ''}${err.stderr ?? ''}`,
     };
   }
+}
+
+/**
+ * Esegue il writer **senza** `--sha`/`--date` (il percorso di produzione: i
+ * dati arrivano dalla API), con un server HTTP finto.
+ *
+ * Asincrona per una ragione precisa: `execFileSync` **bloccherebbe** il
+ * process loop del padre — che è il server — e il figlio non verrebbe mai
+ * servito (deadlock: il figlio aspetta la connessione, il padre non accetta
+ * finche' il figlio non esce).
+ */
+function runToolAgainstApi(dir, prNumber, apiUrl) {
+  return new Promise((resolve) => {
+    const child = spawn(
+      'node',
+      [TOOL, '--pr', String(prNumber), '--root', dir, '--api', apiUrl],
+      { env: { ...process.env }, stdio: ['pipe', 'pipe', 'pipe'] },
+    );
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.on('close', (code) => resolve({ code, stdout: `${stdout}${stderr}` }));
+  });
 }
 
 const session = (number, pr) =>
@@ -244,6 +273,49 @@ const story = (id, pr, status = 'in_review', branch = 'feat/test-story') =>
   assert(res.code === 0, `T9: seconda esecuzione -> exit 0 (ottenuto ${res.code})`);
   assert(first === second, 'T9: la seconda esecuzione non cambia il file (idempotente)');
   assert(res.stdout.includes('gia\' in sync'), 'T9: il log dichiara lo stato gia\' in sync');
+}
+
+// --- T10: il percorso di PRODUZIONE: la data arriva dalla API --------------
+// Il workflow chiama il writer **senza** `--sha`/`--date`: i dati della PR
+// arrivano dalla API, DOPO la valutazione del modulo. Prima del fix la story
+// riceveva una `merged_date` **vuota** (issue #342): la CI su `main` restava
+// rossa perche' il gate `check-merge-state.mjs` confronta la data dichiarata
+// con quella reale della PR.
+//
+// Gli scenari precedenti passavano `--date` e quindi non esercitavano mai
+// questo percorso: il bug era invisibile alla suite.
+{
+  const server = createServer((req, res) => {
+    // `Connection: close` — senza, il keep-alive di undici tiene vivo il
+    // processo del writer (che non esce) e il test si blocca.
+    res.writeHead(200, { 'Content-Type': 'application/json', Connection: 'close' });
+    res.end(
+      JSON.stringify({
+        number: 341,
+        merged_at: DATE,
+        merge_commit_sha: SHA,
+      }),
+    );
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  const dir = makeRepo({}, { '4.2-musicbrainz-lookup.md': story('4.2', 341) });
+  dirs.push(dir);
+  const res = await runToolAgainstApi(dir, 341, `http://127.0.0.1:${port}`);
+  server.close();
+
+  assert(res.code === 0, `T10: percorso API -> exit 0 (ottenuto ${res.code}: ${res.stdout.slice(0, 200)})`);
+  const content = readFileSync(
+    join(dir, 'docs', 'state', 'stories', '4.2-musicbrainz-lookup.md'),
+    'utf8',
+  );
+  assert(content.includes('status: done'), 'T10: status: done applicato');
+  assert(content.includes(`merged_commit: "${SHA}"`), 'T10: merged_commit applicato');
+  assert(
+    content.includes('merged_date: 2026-11-02'),
+    'T10: merged_date NON vuota (la data arriva dalla API, non da --date)',
+  );
 }
 
 console.log('');
