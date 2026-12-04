@@ -1,8 +1,8 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-11-27 10:00
-> Totale file: 206
+> Data: 2026-12-04 14:40
+> Totale file: 207
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
 
@@ -2156,7 +2156,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | [`../LICENSE`](../LICENSE) | 🟢 AGPL-3.0 | Licenza del progetto (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201) |
 | [`AUDIT-2026-10-15.md`](AUDIT-2026-10-15.md) | 🟢 LIVE | Audit completo di documentazione e decisioni |
 | [`17-DEV-NOTES.md`](17-DEV-NOTES.md) | 🟡 DRAFT v0.2 | Note di sviluppo: comandi, struttura monorepo, pitfalls toolchain consolidati |
-| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.42 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
+| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.43 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §61: Sessione 110, `check-claim-state.mjs` e i claim rilasciati (issue #335); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
 | [`CHECKLIST-PUBBLICAZIONE.md`](CHECKLIST-PUBBLICAZIONE.md) | 🟢 LIVE | Checklist operativa per il passaggio del repository da privato a pubblico (issue #309): ordine vincolante dei passi, protezione di `main` (ruleset `main-protection`: check `quality`, squash, deploy key per il writer post-merge), primo tag di release per l'offerta AGPL §13, metadata, cosa NON fare, verifica finale e rollback |
 
 ## Design & mockup
@@ -15868,8 +15868,28 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 
 ---
 
+## 61. Issue #335 — `check-claim-state.mjs`: il claim vincente ignorava i claim rilasciati (Sessione 110)
+
+**Branch**: `feat/335-check-claim-state-mjs-non-filtra-i-claim`
+**Issue di tracking**: **#335**
+**Data**: 2026-12-04
+**Stato**: 🟡 IN PROGRESS — il gate e i suoi scenari sono corretti e verdi in locale; PR in apertura
+
+| # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
+|---|------|---------|-------|-------------------|------|
+| 335-1 | P | Dopo un takeover legittimo di claim scaduto la CI era **rossa su C6** e la PR non era mergeabile (`main-protection` richiede `quality` verde) | `check-claim-state.mjs` (Sessione 81) calcolava il claim vincente come il `claim:` con **id più basso fra tutti**, senza escludere i claim **rilasciati**: il claim rilasciato è sempre il più vecchio, quindi vinceva l'agente che aveva già rilasciato | `isReleased()` (porting di `agent-claim.ps1` e `check-worktree-ownership.mjs`): il vincente è il più basso fra i claim **non ancora rilasciati** | `scripts/check-claim-state.mjs` · `scripts/agent-claim.ps1` (`Test-ClaimReleased`) |
+| 335-2 | P | **Due gate dello stesso protocollo si contraddicevano**: il gate della proprietà della worktree diceva «claim vincente = mio», quello di claim diceva «doppio lavoro» | Tre implementazioni della stessa regola (vincente = id più basso fra i non rilasciati) in tre script: due allineati, il terzo no | Il gate dichiara ora **quanti claim ci sono e quanti sono attivi**, e fallisce esplicitamente quando **nessun claim è attivo** (prima il caso «tutti rilasciati» sarebbe passato in silenzio) | `scripts/check-claim-state.mjs` (C3) |
+| 335-3 | L | Il percorso `-Stale` **non era mai stato eseguito end-to-end**: il gate più vecchio copriva il caso comune e non quello raro | Il takeover è nato dopo il gate (Sessione 81 → 105) e nessuno lo aveva esercitato: la copertura dei gate era sul caso felice | Tre scenari nuovi in `scripts/test-claim-state.sh` (**T17** takeover, **T18** tutti rilasciati, **T19** rilascio precedente): da 16 a **19** scenari, tutti verdi | `scripts/test-claim-state.sh` · issue #283 (precedente: claim stantio di 16 h) |
+
+**Lesson learned**: un gate che applica la regola **a metà** è peggio di un gate assente — il filtro dei claim rilasciati mancava proprio nel gate più vecchio, e la sua assenza era invisibile finché nessun takeover era mai avvenuto. Un percorso del protocollo **mai eseguito** è un percorso non testato. E tre implementazioni della stessa regola sono tre fonti di verità: il porting allinea il terzo script, ma è il mantenimento a tenere l'allineamento.
+
+**Verifica**: `bash scripts/test-claim-state.sh` → **19/19** scenari verdi (Git Bash in locale); `node scripts/check-claim-state.mjs --pr 334` → **0 violazioni** (prima: 1 su C6); `node scripts/check-protocol-consistency.mjs` → 6 check; `node scripts/check-aggregate-blocks.mjs --base origin/main --head HEAD` → 0 violazioni; `node scripts/check-encoding.mjs` → 0 errori; `pwsh scripts/generate-bundle.ps1 -Check` → exit 0.
+
+---
+
 | Versione | Data | Modifiche |
 |----------|------|-----------|
+| 2.43 | 2026-12-04 (issue #335) | **§61 Sessione 110 — `check-claim-state.mjs`: il claim vincente ignorava i claim rilasciati**: il gate calcolava il claim vincente come il `claim:` con id più basso **fra tutti**, senza escludere i claim annullati da `release:`/`stale-release:` — il claim rilasciato è sempre il più vecchio, quindi dopo un takeover legittimo (`-Stale`) il gate dichiarava vincitore l'agente che aveva già rilasciato e la PR risultava **non mergeabile** (misurato sulla PR #334: C6 «doppio lavoro», in disaccordo con `check-worktree-ownership.mjs`). Fix: `isReleased()` e `claimAgent()` portati da `agent-claim.ps1` e `check-worktree-ownership.mjs` (semantica identica: vincente = id più basso fra i claim **non ancora rilasciati**), il messaggio di C3 dichiara quanti claim ci sono e quanti sono attivi, e **nessun claim attivo** è un fallimento esplicito. Tre scenari nuovi in `scripts/test-claim-state.sh` (**T17** takeover, **T18** tutti rilasciati, **T19** rilascio precedente): da 16 a **19**, tutti verdi. `scripts/check-claim-state.mjs` · `scripts/test-claim-state.sh` · `docs/state/sessions/110-claim-state-gate-claim-rilasciati.md` |
 | 2.42 | 2026-11-13 (issue #332) | **§59 Sessione 108 — Protocollo post-merge: rifiuto dei target non-issue**: la PR #330 usava `Closes #330`; il numero della PR era trattato come un'issue e l'errore remoto era nascosto dietro un warning. `scripts/check-claim-state.mjs` rifiuta ora il self-reference e i target pull request (T15/T16); `auto-status-done.yml` valida tutti i target prima delle mutazioni, rifiuta target non verificabili e usa `core.setFailed` per ogni errore; `scripts/test-auto-status-done.mjs` copre self-reference, target PR, issue reale ed errore di mutazione ed è bloccante in CI. `AGENTS.md` v1.51, `docs/INDEX.md` allineata, `docs/state/sessions/108-protocol-post-merge-target-non-issue.md` creata |
 | 2.41 | 2026-11-09 (issue #242) | **§58 Sessione 107 — Story 4.3 «Artwork enrichment»**: la story era **mergata** (PR #326, merge commit `c277aba`) senza che nessuno dei documenti che ne dichiarano lo stato fosse allineato — frontmatter della story con `merged_commit`/`merged_date` **vuoti**, body con «PR #XXX merged» e una **Sessione 107 inesistente**, sezione legacy di `11-BACKLOG.md` ancora «👀 IN REVIEW», `02-DATA-SCHEMA.md` §11 con la cascata Spotify-primo. Chiusura del drift: frontmatter story allineato al merge reale (`pr: 326`), `docs/state/sessions/107-artwork-enrichment.md` creato e registrato in `scripts/generate-bundle.ps1` `$files`, entry §58 con tabella P/F/L, sezioni legacy allineate (`11-BACKLOG.md` v1.6.38, `02-DATA-SCHEMA.md` v1.8 §11, `05-ARCHITECTURE.md` v1.6 §6, `docs/INDEX.md`). Decisioni ratificate richiamate: **D-24.2** (nessun ramo Spotify Web API: la cascata è iTunes → Cover Art Archive → placeholder), **D-24.3** (nessuna migrazione Dexie: il tracciato sta in un cursore `artwork.cursor` in `settings`), **D-24.4/D-24.6** (URL iTunes 600, si salva l'URL e non i byte) |
 | 2.40 | 2026-11-06 (issue #324) | **§57 Sessione 106 — DEV-LOG stato merge: una regola, un gate, un writer**: il DEV-LOG aveva **due fonti di verità** sullo stato di merge (frontmatter sessioni + riga `**Stato**:` entry); 34 entry dichiaravano `🟡 in corso` / `✅ fatto` per PR già mergiate. Fix: `apply-merge-state.mjs` normalizza la riga `**Stato**:` in forma canonica `✅ **MERGED** (PR #N, merge commit \`sha7\`)` per la sessione mergiata; `check-merge-state.mjs` guadagna il perimetro `docs/18-DEV-LOG.md` e verifica marker ⇔ stato reale + citazione PR+sha; `--repair-devlog` allinea 37 entry storiche. Correzione §38 (Issue #216): sessione 75 / PR #230 / sha `4e8cd4b`; riga changelog 2.26 corretta a "Sessione 75"; duplicato "2.26" per Issue #218 rinumerato a "2.27". `AGENTS.md` v1.50 (tabella regola ⟺ gate + DEV-LOG, checklist merge aggiornata); `docs/INDEX.md` v1.50; `docs/12-DEVOPS.md` gate catalog + riga 42; `docs/state/sessions/106-devlog-merge-state.md` nuovo. Test: 24/24 pass. |
@@ -25032,6 +25052,114 @@ La correzione rende il contratto esplicito e fail-closed: il gate pre-PR rifiuta
 Il protocollo ora distingue formalmente tre casi: issue reale, pull request e self-reference. Il comportamento è verificato sia prima dell'apertura della PR sia dopo il merge, coprendo il caso scoperto sulla PR #330 e impedendo transizioni parziali su target non-issue.
 
 **Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
+
+
+
+===== FILE: docs/state/sessions/110-claim-state-gate-claim-rilasciati.md =====
+
+---
+number: 110
+title: "check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)"
+date: 2026-12-04
+state: 🟡
+merged: false
+merged_commit: ""
+merged_date: ""
+branch: feat/335-check-claim-state-mjs-non-filtra-i-claim
+pr: 336
+claim: kilo-hp-elitebook-a0ba
+tags: [devops, protocol, ci, testing]
+---
+
+# Sessione 110 — check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
+
+> **Issue di tracking**: **#335**
+> **Branch**: `feat/335-check-claim-state-mjs-non-filtra-i-claim`
+> **Numero di sessione**: **110** — il **109** è occupato dalla Sessione 109 (issue #331, spec MusicBrainz), che è **aperta** ma non ancora mergiata: la procedura di `docs/state/_index.md` calcola il massimo su `origin/main` (108), ma 109 è già impegnato da una PR aperta, e due file con lo stesso `number:` renderebbero il blocco aggregato formalmente in sync e semanticamente falso (fail-open, issue #105).
+
+## Sintesi
+
+Il takeover di un claim scaduto produceva una PR **non mergeabile**: il job
+`gates-protocol` era rosso su C6 e la ruleset `main-protection` richiede
+`quality` verde.
+
+La causa non era la PR, ma un **difetto del gate**: tre script calcolavano il
+claim vincente in modo diverso.
+
+| Dove | Come calcola il vincente | Onora i claim rilasciati? |
+|------|---------------------------|----------------------------|
+| `scripts/agent-claim.ps1` (`Test-ClaimReleased`, `Get-ActiveClaimWinner`) | id più basso fra i claim **non rilasciati** | ✅ |
+| `scripts/check-worktree-ownership.mjs` (`isReleased`, `winningClaim`, Sessione 105) | id più basso fra i claim **non rilasciati** | ✅ |
+| `scripts/check-claim-state.mjs` (C3/C6, Sessione 81) | id più basso fra **tutti** i `claim:` | ❌ |
+
+Il claim rilasciato ha **sempre** l'id più basso (è il più vecchio): dopo un
+`-Stale` il gate dichiarava vincitore **l'agente che aveva già rilasciato**, e
+C6 concludeva «doppio lavoro» sulla PR di chi subentra. Misurato sulla PR #334
+(issue #331, claim scaduto da ~338 h):
+
+```
+[FAIL] C6: il body dichiara l'agente "kilo-hp-elitebook-a0ba" ma il claim vincente
+dell'issue #331 e' di "kilo-HP-EliteBook-35hg7" (commento 6850305280) — doppio lavoro
+```
+
+mentre il gate della proprietà della worktree diceva il contrario (`[OK] … il
+claim vincente (commento 7217873285)`): **due gate dello stesso protocollo in
+disaccordo**.
+
+Il fix è un **porting**: `claimAgent()` e `isReleased()` sono portati in
+`check-claim-state.mjs` con la semantica **già** di `agent-claim.ps1` e
+`check-worktree-ownership.mjs`. Nessun controllo è indebolito: il filtro
+rende il gate **più fedele** alla regola dichiarata in `AGENTS.md`
+§"Mantenere il claim" («vince chi ha commentato per primo **tra i claim non
+ancora rilasciati**»), e un caso in più è fall-closed (nessun claim attivo ⇒
+fallimento, non silenzio).
+
+## Deliverable
+
+- `scripts/check-claim-state.mjs`: `claimAgent()`, `isReleased()`, il claim
+  vincente ricalcolato fra i **non rilasciati**, il messaggio di C3 che dice
+  quanti claim ci sono e quanti sono attivi, e il fallimento esplicito quando
+  **nessun** claim è attivo.
+- `scripts/test-claim-state.sh`: tre scenari nuovi (**T17**, **T18**, **T19**) —
+  takeover (claim vecchio rilasciato → vince il successivo), tutti rilasciati
+  (nessun claim attivo ⇒ fallimento), rilascio **precedente** al claim (il
+  claim resta attivo). Da 16 a **19** scenari, tutti verdi.
+- `docs/state/sessions/110-claim-state-gate-claim-rilasciati.md` (nuovo) ·
+  `docs/18-DEV-LOG.md` §61 · `scripts/generate-bundle.ps1` `$files` ·
+  `docs/BUNDLE.md` rigenerato.
+
+## Analisi di avanzamento
+
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
+
+## Lesson learned
+
+- **Un gate che applica la regola a metà è peggio di un gate assente**: il
+  filtro dei claim rilasciati mancava proprio nel gate più vecchio, e la sua
+  assenza non si vedeva finché nessun takeover era mai avvenuto. Un percorso
+  del protocollo mai eseguito è un percorso **non testato**: la copertura dei
+  gate deve includere il caso raro, non solo il caso felice.
+- **Tre implementazioni della stessa regola sono tre fonti di verità**: la
+  semantica del claim vincente era in tre posti (`agent-claim.ps1`,
+  `check-worktree-ownership.mjs`, `check-claim-state.mjs`) e due erano
+  allineati, il terzo no. Il porting non basta: il mantenimento è il punto.
+
+## Documenti aggiornati
+
+- `scripts/check-claim-state.mjs` — il gate
+- `scripts/test-claim-state.sh` — T17, T18, T19
+- `docs/state/sessions/110-claim-state-gate-claim-rilasciati.md` — questo file
+- `docs/18-DEV-LOG.md` — entry §61 + changelog 2.43
+- `docs/INDEX.md` — la versione del DEV-LOG nella sezione legacy
+- `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
 
 
 
@@ -54994,7 +55122,8 @@ exit 0
  *       e' nuda, unica, e punta a quell'issue
  *   C2  l'issue e' in `status:in-review` (o `in-progress`): la transizione di
  *       stato e' avvenuta
- *   C3  l'issue ha un commento di `claim:` e non e' stata lasciata per un
+ *   C3  l'issue ha un commento di `claim:` ATTIVO (il piu' basso fra quelli non
+ *       ancora rilasciati, issue #335) e non e' stata lasciata per un
  *       `yield:` — il protocollo di claim e' verificato, non solo dichiarato
  *   C4  una branch `docs/<slug>` tocca SOLO file sotto `docs/`: un doc-sync
  *       non puo' portare con se' il codice di un altro task (il leak della
@@ -55068,6 +55197,42 @@ function readJsonFile(path, label) {
     console.error(`[FAIL] ${label}: JSON non valido in ${path}`);
     process.exit(2);
   }
+}
+
+/**
+ * Agente di un commento di claim: il primo token dopo il marker `claim:`.
+ * Il formato e' quello di `scripts/agent-claim.ps1`:
+ *   claim: <AGENT-ID> (UTC <timestamp>) -- worktree: <path>
+ */
+function claimAgent(comment) {
+  const m = String(comment.body || '').match(/^\s*claim:\s*(\S+)/);
+  return m ? m[1] : '';
+}
+
+/**
+ * Un claim RILASCIATO non conta: un commento `release:` / `stale-release:`
+ * SUCCESSIVO al claim e che ne cita l'agente lo annulla.
+ *
+ * Stessa semantica di `Test-ClaimReleased` in `scripts/agent-claim.ps1` e di
+ * `isReleased()` in `scripts/check-worktree-ownership.mjs` (Sessione 105).
+ *
+ * Perche' il filtro e' necessario (issue #335): il claim rilasciato ha SEMPRE
+ * l'id piu' basso (e' il piu' vecchio), quindi senza questo filtro il takeover
+ * di un claim scaduto (ADR-0006 regola 5, TTL 12 h) sarebbe impossibile — il
+ * gate continuerebbe a dichiarare vincitore l'agente che ha gia' rilasciato e
+ * la PR di chi subentra sarebbe sempre rossa su C6. E' il caso verificato con il
+ * claim di `kilo-hp-elitebook-457a` sull'issue #283 (16 h senza attivita') e
+ * quello della PR #334 (issue #331, claim scaduto da ~338 h).
+ */
+function isReleased(claim, comments) {
+  const agent = claimAgent(claim);
+  if (!agent) return false;
+  return comments.some(
+    (c) =>
+      /^\s*(release|stale-release)\s*:/.test(String(c.body || '')) &&
+      Number(c.id) > Number(claim.id) &&
+      String(c.body).includes(agent),
+  );
 }
 
 // --- individuazione della PR -------------------------------------------------
@@ -55192,13 +55357,22 @@ if (issueNumber !== null) {
     : ghJson(['api', `repos/{owner}/{repo}/issues/${issueNumber}/comments`]);
   const claimComments = comments.filter((c) => c.body && c.body.startsWith('claim:'));
   const yieldComments = comments.filter((c) => c.body && c.body.startsWith('yield:'));
+  // Il claim VINCENTE e' il piu' basso fra quelli NON ANCORA RILASCIATI
+  // (issue #335): un claim annullato da `release:` / `stale-release:` non
+  // compete — altrimenti il takeover di un claim scaduto non potrebbe mai
+  // produrre una PR verde.
+  const activeClaims = claimComments.filter((c) => !isReleased(c, comments));
+  const winner = activeClaims.sort((a, b) => Number(a.id) - Number(b.id))[0] || null;
 
   if (claimComments.length === 0) {
     fail(
       `C3: l'issue #${issueNumber} non ha nessun commento di claim: — la regola di ADR-0006 ("nessun lavoro senza claim valido") non e' verificabile`,
     );
+  } else if (!winner) {
+    fail(
+      `C3: tutti i ${claimComments.length} claim dell'issue #${issueNumber} sono RILASCIATI (release:/stale-release:) — nessun claim attivo: la PR non ha un claimante`,
+    );
   } else {
-    const winner = claimComments.sort((a, b) => Number(a.id) - Number(b.id))[0];
     const yielded = yieldComments.some((y) => {
       const m = y.body.match(/agente\s+(\S+)/);
       return m && winner.body.includes(m[1]);
@@ -55208,7 +55382,9 @@ if (issueNumber !== null) {
         `C3: l'agente del claim vincente (commento ${winner.id}) ha postato un yield: — la story non e' stata presa in carico`,
       );
     } else {
-      ok(`C3: claim valido (commento ${winner.id}, ${claimComments.length} claim in totale)`);
+      ok(
+        `C3: claim valido (commento ${winner.id}, ${claimComments.length} claim in totale, ${activeClaims.length} attivi)`,
+      );
     }
 
     // --- C6: l'agent-id dichiarato nel body coincide con il claim vincente ---
@@ -55216,7 +55392,7 @@ if (issueNumber !== null) {
     // aggiunge). Se non coincide con il claim vincente, la PR porta lavoro
     // attribuito a un agente diverso: e' doppio lavoro (issue #319).
     const declared = body.match(/agent-id:\s*`?([A-Za-z0-9._-]+)`?/);
-    const winnerAgent = (winner.body.match(/^\s*claim:\s*(\S+)/) || [])[1] || '';
+    const winnerAgent = claimAgent(winner);
     if (!declared) {
       warn(
         `C6: il body della PR non dichiara l'agent-id: non e' verificabile che la PR sia del claim vincente (${winnerAgent || '?'})`,
@@ -55388,6 +55564,27 @@ scenario "T16" "target della keyword e una pull request" "1" \
   '{"number":1,"state":"OPEN","headRefName":"feat/7-coerenza","body":"'"$PR_BODY_OK"'","files":[{"path":"scripts/x.mjs"}]}' \
   '{"state":"OPEN","labels":[{"name":"status:in-review"}],"pull_request":{"url":"https://api.github.com/repos/amedeo82/Life-Soundtrack/pulls/7"}}' \
   "$COMMENTS_OK"
+
+# T17: il claim vecchio e' RILASCIATO (stale-release:) -> il vincente e' il
+# claim successivo, non quello con l'id piu' basso (issue #335: senza il filtro
+# dei claim rilasciati il takeover di un claim scaduto produceva sempre una PR
+# rossa su C6).
+PR_BODY_AGENT_TAKEOVER='## Sintesi\n\nCloses #7\n\n## Agente\n\nagent-id: `kilo-hp-nuovo`'
+scenario "T17" "claim vecchio rilasciato: vince il claim successivo" "0" \
+  '{"number":1,"state":"OPEN","headRefName":"feat/7-coerenza","body":"'"$PR_BODY_AGENT_TAKEOVER"'","files":[{"path":"scripts/x.mjs"}]}' \
+  "$ISSUE_OK" '[{"id":100,"body":"claim: kilo-hp-vecchio (UTC 2026-11-01T10:00:00Z)"},{"id":101,"body":"stale-release: kilo-hp-vecchio -- claim scaduto, ultima attivita >12h (presa in carico: kilo-hp-nuovo)"},{"id":102,"body":"claim: kilo-hp-nuovo (UTC 2026-11-02T10:00:00Z)"}]'
+
+# T18: tutti i claim sono rilasciati -> nessun claim ATTIVO: la PR non ha un
+# claimante e il gate deve fallire (non passare in silenzio).
+scenario "T18" "tutti i claim rilasciati: nessun claim attivo" "1" \
+  '{"number":1,"state":"OPEN","headRefName":"feat/7-coerenza","body":"'"$PR_BODY_AGENT_OK"'","files":[{"path":"scripts/x.mjs"}]}' \
+  "$ISSUE_OK" '[{"id":100,"body":"claim: kilo-hp-abc (UTC 2026-11-01T10:00:00Z)"},{"id":101,"body":"release: kilo-hp-abc -- lavoro consegnato"}]'
+
+# T19: il rilascio deve essere SUCCESSIVO al claim che annulla: un commento
+# `release:` PRECEDENTE non rilascia un claim successivo (issue #335).
+scenario "T19" "release precedente al claim: il claim resta attivo" "0" \
+  '{"number":1,"state":"OPEN","headRefName":"feat/7-coerenza","body":"'"$PR_BODY_AGENT_OK"'","files":[{"path":"scripts/x.mjs"}]}' \
+  "$ISSUE_OK" '[{"id":100,"body":"release: kilo-hp-abc -- rilascio precedente"},{"id":101,"body":"claim: kilo-hp-abc (UTC 2026-11-02T10:00:00Z)"}]'
 
 echo "---"
 echo "Pass: $PASS   Fail: $FAIL"

@@ -223,6 +223,13 @@ $files = @(
     # Sessione 108 (issue #332): il protocollo post-merge rifiuta il
     # self-reference e i target che sono pull request.
     "docs/state/sessions/108-protocol-post-merge-target-non-issue.md",
+    # Sessione 110 (issue #335): il gate di claim ignora i claim rilasciati.
+    # Il numero 110 e' successivo al 109 della Sessione 109 (issue #331,
+    # ancora aperta): la procedura di `docs/state/_index.md` calcola il
+    # massimo su origin/main (108), ma 109 e' gia' impegnato da una PR aperta
+    # e due file con lo stesso `number:` renderebbero il blocco aggregato
+    # formalmente in sync e semanticamente falso (issue #105).
+    "docs/state/sessions/110-claim-state-gate-claim-rilasciati.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",

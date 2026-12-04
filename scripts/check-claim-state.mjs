@@ -15,7 +15,8 @@
  *       e' nuda, unica, e punta a quell'issue
  *   C2  l'issue e' in `status:in-review` (o `in-progress`): la transizione di
  *       stato e' avvenuta
- *   C3  l'issue ha un commento di `claim:` e non e' stata lasciata per un
+ *   C3  l'issue ha un commento di `claim:` ATTIVO (il piu' basso fra quelli non
+ *       ancora rilasciati, issue #335) e non e' stata lasciata per un
  *       `yield:` — il protocollo di claim e' verificato, non solo dichiarato
  *   C4  una branch `docs/<slug>` tocca SOLO file sotto `docs/`: un doc-sync
  *       non puo' portare con se' il codice di un altro task (il leak della
@@ -89,6 +90,42 @@ function readJsonFile(path, label) {
     console.error(`[FAIL] ${label}: JSON non valido in ${path}`);
     process.exit(2);
   }
+}
+
+/**
+ * Agente di un commento di claim: il primo token dopo il marker `claim:`.
+ * Il formato e' quello di `scripts/agent-claim.ps1`:
+ *   claim: <AGENT-ID> (UTC <timestamp>) -- worktree: <path>
+ */
+function claimAgent(comment) {
+  const m = String(comment.body || '').match(/^\s*claim:\s*(\S+)/);
+  return m ? m[1] : '';
+}
+
+/**
+ * Un claim RILASCIATO non conta: un commento `release:` / `stale-release:`
+ * SUCCESSIVO al claim e che ne cita l'agente lo annulla.
+ *
+ * Stessa semantica di `Test-ClaimReleased` in `scripts/agent-claim.ps1` e di
+ * `isReleased()` in `scripts/check-worktree-ownership.mjs` (Sessione 105).
+ *
+ * Perche' il filtro e' necessario (issue #335): il claim rilasciato ha SEMPRE
+ * l'id piu' basso (e' il piu' vecchio), quindi senza questo filtro il takeover
+ * di un claim scaduto (ADR-0006 regola 5, TTL 12 h) sarebbe impossibile — il
+ * gate continuerebbe a dichiarare vincitore l'agente che ha gia' rilasciato e
+ * la PR di chi subentra sarebbe sempre rossa su C6. E' il caso verificato con il
+ * claim di `kilo-hp-elitebook-457a` sull'issue #283 (16 h senza attivita') e
+ * quello della PR #334 (issue #331, claim scaduto da ~338 h).
+ */
+function isReleased(claim, comments) {
+  const agent = claimAgent(claim);
+  if (!agent) return false;
+  return comments.some(
+    (c) =>
+      /^\s*(release|stale-release)\s*:/.test(String(c.body || '')) &&
+      Number(c.id) > Number(claim.id) &&
+      String(c.body).includes(agent),
+  );
 }
 
 // --- individuazione della PR -------------------------------------------------
@@ -213,13 +250,22 @@ if (issueNumber !== null) {
     : ghJson(['api', `repos/{owner}/{repo}/issues/${issueNumber}/comments`]);
   const claimComments = comments.filter((c) => c.body && c.body.startsWith('claim:'));
   const yieldComments = comments.filter((c) => c.body && c.body.startsWith('yield:'));
+  // Il claim VINCENTE e' il piu' basso fra quelli NON ANCORA RILASCIATI
+  // (issue #335): un claim annullato da `release:` / `stale-release:` non
+  // compete — altrimenti il takeover di un claim scaduto non potrebbe mai
+  // produrre una PR verde.
+  const activeClaims = claimComments.filter((c) => !isReleased(c, comments));
+  const winner = activeClaims.sort((a, b) => Number(a.id) - Number(b.id))[0] || null;
 
   if (claimComments.length === 0) {
     fail(
       `C3: l'issue #${issueNumber} non ha nessun commento di claim: — la regola di ADR-0006 ("nessun lavoro senza claim valido") non e' verificabile`,
     );
+  } else if (!winner) {
+    fail(
+      `C3: tutti i ${claimComments.length} claim dell'issue #${issueNumber} sono RILASCIATI (release:/stale-release:) — nessun claim attivo: la PR non ha un claimante`,
+    );
   } else {
-    const winner = claimComments.sort((a, b) => Number(a.id) - Number(b.id))[0];
     const yielded = yieldComments.some((y) => {
       const m = y.body.match(/agente\s+(\S+)/);
       return m && winner.body.includes(m[1]);
@@ -229,7 +275,9 @@ if (issueNumber !== null) {
         `C3: l'agente del claim vincente (commento ${winner.id}) ha postato un yield: — la story non e' stata presa in carico`,
       );
     } else {
-      ok(`C3: claim valido (commento ${winner.id}, ${claimComments.length} claim in totale)`);
+      ok(
+        `C3: claim valido (commento ${winner.id}, ${claimComments.length} claim in totale, ${activeClaims.length} attivi)`,
+      );
     }
 
     // --- C6: l'agent-id dichiarato nel body coincide con il claim vincente ---
@@ -237,7 +285,7 @@ if (issueNumber !== null) {
     // aggiunge). Se non coincide con il claim vincente, la PR porta lavoro
     // attribuito a un agente diverso: e' doppio lavoro (issue #319).
     const declared = body.match(/agent-id:\s*`?([A-Za-z0-9._-]+)`?/);
-    const winnerAgent = (winner.body.match(/^\s*claim:\s*(\S+)/) || [])[1] || '';
+    const winnerAgent = claimAgent(winner);
     if (!declared) {
       warn(
         `C6: il body della PR non dichiara l'agent-id: non e' verificabile che la PR sia del claim vincente (${winnerAgent || '?'})`,
