@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 16:30
+> Data: 2026-12-04 16:35
 > Totale file: 212
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -25835,7 +25835,7 @@ merged: false
 merged_commit: ""
 merged_date: ""
 branch: feat/245-story-4-2-musicbrainz-lookup
-pr: 0
+pr: 341
 claim: kilo-hp-elitebook-a0ba
 tags: [enrichment, musicbrainz, dedup, metadata, csp]
 ---
