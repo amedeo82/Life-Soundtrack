@@ -1888,7 +1888,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/331-docs-specifica-musicbrainz-lookup-story`
 **Issue di tracking**: **#331** (specifica) · **#245** (implementazione, `needs-spec` fino alla ratifica)
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — la specifica `docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT è scritta; le 14 decisioni D-MB.1…D-MB.14 sono **proposte** e la ratifica è un atto del project owner
+✅ **MERGED** (PR #334, merge commit `79453a8` — la specifica `docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT è scritta; le 14 decisioni D-MB.1…D-MB.14 sono **proposte** e la ratifica è un atto del project owner
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|

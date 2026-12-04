@@ -2,10 +2,10 @@
 number: 109
 title: "Lookup MusicBrainz: la specifica della Story 4.2 (issue #331)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "79453a898a58cd95839946b063bc3a5e28af7e63"
+merged_date: "2026-12-04T14:56:49Z"
 branch: feat/331-docs-specifica-musicbrainz-lookup-story
 pr: 334
 claim: kilo-hp-elitebook-a0ba

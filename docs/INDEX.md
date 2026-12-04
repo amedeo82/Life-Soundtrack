@@ -163,6 +163,7 @@
 | 106 | DEV-LOG stato merge: una regola, un gate, un writer | 🟢 | ✅ | - |
 | 107 | Artwork enrichment: la cascata iTunes → Cover Art Archive → placeholder | 🟢 | ✅ | #326 |
 | 108 | Protocollo post-merge: rifiuto dei target non-issue | 🟢 | ✅ | #333 |
+| 109 | Lookup MusicBrainz: la specifica della Story 4.2 (issue #331) | 🟢 | ✅ | #334 |
 | 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
@@ -203,7 +204,7 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **86** (merge: 85)
+- Sessioni migrate in state/sessions: **87** (merge: 86)
 - Stories migrate in state/stories: **28** (done: 26)
 - Ultima sessione migrata: **S110** - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
