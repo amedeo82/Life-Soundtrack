@@ -25,6 +25,7 @@ import {
   DBIP_HOST,
   ITUNES_AUDIO_HOST,
   ITUNES_SEARCH_HOST,
+  MUSICBRAINZ_HOST,
 } from './hosts';
 
 /** La policy dichiarata in `12-DEVOPS.md` §2.1 (v1.1). */
@@ -35,8 +36,11 @@ export const CSP_DIRECTIVES = {
   'img-src': ["'self'", 'data:', 'https:'],
   'connect-src': [
     "'self'",
-    'https://api.musicbrainz.org',
-    'https://*.musicbrainz.org',
+    // L'host canonico di MusicBrainz: dominio nudo, **senza wildcard**
+    // (D-MB.1, `28-MUSICBRAINZ-LOOKUP.md` §2.10 — il wildcard
+    // `https://*.musicbrainz.org` non copre il dominio nudo, e
+    // `https://api.musicbrainz.org` non è un endpoint).
+    MUSICBRAINZ_HOST,
     ACOUSTICBRAINZ_HOST,
     ITUNES_AUDIO_HOST,
     // L'host della **ricerca** iTunes: D-AF.1 impone la chiamata, D-AF.9

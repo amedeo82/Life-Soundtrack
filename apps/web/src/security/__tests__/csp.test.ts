@@ -15,6 +15,7 @@ import {
   DBIP_HOST,
   ITUNES_AUDIO_HOST,
   ITUNES_SEARCH_HOST,
+  MUSICBRAINZ_HOST,
 } from '../hosts';
 
 /**
@@ -31,8 +32,7 @@ describe('Content Security Policy (12§2.1, 21§10.2)', () => {
   it('consente in connect-src i tre host della pipeline e MusicBrainz', () => {
     const connect = CSP_DIRECTIVES['connect-src'];
     expect(connect).toContain("'self'");
-    expect(connect).toContain('https://api.musicbrainz.org');
-    expect(connect).toContain('https://*.musicbrainz.org');
+    expect(connect).toContain(MUSICBRAINZ_HOST);
     expect(connect).toContain(ACOUSTICBRAINZ_HOST);
     expect(connect).toContain(ITUNES_AUDIO_HOST);
   });
@@ -47,8 +47,7 @@ describe('Content Security Policy (12§2.1, 21§10.2)', () => {
   it('non ammette nessun altro host esterno', () => {
     const allowed = new Set([
       "'self'",
-      'https://api.musicbrainz.org',
-      'https://*.musicbrainz.org',
+      MUSICBRAINZ_HOST,
       ACOUSTICBRAINZ_HOST,
       ITUNES_AUDIO_HOST,
       ITUNES_SEARCH_HOST,
@@ -56,6 +55,16 @@ describe('Content Security Policy (12§2.1, 21§10.2)', () => {
       DBIP_HOST,
     ]);
     expect([...CSP_DIRECTIVES['connect-src']]).toEqual([...allowed]);
+  });
+
+  it('dichiara MusicBrainz sul dominio nudo, senza wildcard', () => {
+    // D-MB.1 (`28-MUSICBRAINZ-LOOKUP.md` §2.10): il wildcard
+    // `https://*.musicbrainz.org` non copre il dominio nudo, e
+    // `https://api.musicbrainz.org` non è un endpoint — l'host canonico
+    // sarebbe stato bloccato.
+    const connect = CSP_DIRECTIVES['connect-src'];
+    expect(connect).not.toContain('https://api.musicbrainz.org');
+    expect(connect).not.toContain('https://*.musicbrainz.org');
   });
 
   it('la connect-src applicata coincide con quella dichiarata in docs/12-DEVOPS.md', () => {

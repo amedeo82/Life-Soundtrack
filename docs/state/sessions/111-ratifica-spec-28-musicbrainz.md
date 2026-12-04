@@ -104,6 +104,9 @@ sessione (è una ratifica documentale); i gate di protocollo verdi.
 - `docs/state/stories/4.2-musicbrainz-lookup.md` — **nuovo** (stato `todo`: la story è implementabile, non implementata)
 - `docs/state/sessions/111-ratifica-spec-28-musicbrainz.md` — questo file
 - `docs/18-DEV-LOG.md` — entry §62 + changelog 2.45
+- `apps/web/src/security/hosts.ts` — la costante `MUSICBRAINZ_HOST` (l'host canonico, dominio nudo)
+- `apps/web/src/security/csp.ts` + `apps/web/index.html` — la `connect-src` applicata allineata alla dichiarazione (il test `csp.test.ts` fallisce se divergono)
+- `apps/web/src/security/__tests__/csp.test.ts` — le aspettative allineate e un caso che verifica che il wildcard e l'host inesistente non siano ammessi
 - `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
 - issue **#245** — `needs-spec` → **`agent-ready`**, body riallineato alla spec v1.0 e ai 12 AC
 
