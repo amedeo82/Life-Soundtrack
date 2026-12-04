@@ -7,7 +7,7 @@ merged: false
 merged_commit: ""
 merged_date: ""
 branch: feat/331-docs-specifica-musicbrainz-lookup-story
-pr: 0
+pr: 334
 claim: kilo-hp-elitebook-a0ba
 tags: [enrichment, musicbrainz, spec, metadata, dedup]
 ---
