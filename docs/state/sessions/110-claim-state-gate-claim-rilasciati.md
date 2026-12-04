@@ -2,10 +2,10 @@
 number: 110
 title: "check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "ed5ca6c4488d598210db0ff9bd836f543768fa3d"
+merged_date: "2026-12-04T14:45:25Z"
 branch: feat/335-check-claim-state-mjs-non-filtra-i-claim
 pr: 336
 claim: kilo-hp-elitebook-a0ba

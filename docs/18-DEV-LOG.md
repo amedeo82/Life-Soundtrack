@@ -1888,7 +1888,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/335-check-claim-state-mjs-non-filtra-i-claim`
 **Issue di tracking**: **#335**
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — il gate e i suoi scenari sono corretti e verdi in locale; PR in apertura
+✅ **MERGED** (PR #336, merge commit `ed5ca6c` — il gate e i suoi scenari sono corretti e verdi in locale; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|

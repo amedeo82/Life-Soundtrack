@@ -90,11 +90,17 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S108)
+**Analisi della sessione corrente** (S110)
 
-Il protocollo ora distingue formalmente tre casi: issue reale, pull request e self-reference. Il comportamento è verificato sia prima dell'apertura della PR sia dopo il merge, coprendo il caso scoperto sulla PR #330 e impedendo transizioni parziali su target non-issue.
-
-**Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

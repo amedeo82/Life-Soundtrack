@@ -162,6 +162,7 @@
 | 106 | DEV-LOG stato merge: una regola, un gate, un writer | 🟢 | ✅ | - |
 | 107 | Artwork enrichment: la cascata iTunes → Cover Art Archive → placeholder | 🟢 | ✅ | #326 |
 | 108 | Protocollo post-merge: rifiuto dei target non-issue | 🟢 | ✅ | #333 |
+| 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -201,9 +202,9 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **85** (merge: 84)
+- Sessioni migrate in state/sessions: **86** (merge: 85)
 - Stories migrate in state/stories: **28** (done: 26)
-- Ultima sessione migrata: **S108** - Protocollo post-merge: rifiuto dei target non-issue
+- Ultima sessione migrata: **S110** - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
@@ -247,11 +248,17 @@
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S108)
+**Analisi della sessione corrente** (S110)
 
-Il protocollo ora distingue formalmente tre casi: issue reale, pull request e self-reference. Il comportamento è verificato sia prima dell'apertura della PR sia dopo il merge, coprendo il caso scoperto sulla PR #330 e impedendo transizioni parziali su target non-issue.
-
-**Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 14:40
+> Data: 2026-12-04 14:45
 > Totale file: 207
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -9,14 +9,14 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Il contenuto del bundle (sezioni FILE) e generato da `scripts/generate-bundle.ps1` separatamente.
 
-- Totale file: 205 (incluso 4 file aggregator-managed)
-- Dimensione totale: 2931.1 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
-- Ultima aggregazione: 2026-11-27 10:00
+- Totale file: 206 (incluso 4 file aggregator-managed)
+- Dimensione totale: 2944.4 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
+- Ultima aggregazione: 2026-12-04 14:45
 - Generatori: 'scripts/aggregate-state.ps1' (V2) + 'scripts/generate-bundle.ps1' (content)
 
 | Categoria | File |
 |-----------|------|
-| docs/ | 134 |
+| docs/ | 135 |
 | scripts/ | 45 |
 | fixtures/ | 15 |
 | .githooks/ | 4 |
@@ -1362,11 +1362,17 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S108)
+**Analisi della sessione corrente** (S110)
 
-Il protocollo ora distingue formalmente tre casi: issue reale, pull request e self-reference. Il comportamento è verificato sia prima dell'apertura della PR sia dopo il merge, coprendo il caso scoperto sulla PR #330 e impedendo transizioni parziali su target non-issue.
-
-**Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -2268,6 +2274,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 106 | DEV-LOG stato merge: una regola, un gate, un writer | 🟢 | ✅ | - |
 | 107 | Artwork enrichment: la cascata iTunes → Cover Art Archive → placeholder | 🟢 | ✅ | #326 |
 | 108 | Protocollo post-merge: rifiuto dei target non-issue | 🟢 | ✅ | #333 |
+| 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -2307,9 +2314,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **85** (merge: 84)
+- Sessioni migrate in state/sessions: **86** (merge: 85)
 - Stories migrate in state/stories: **28** (done: 26)
-- Ultima sessione migrata: **S108** - Protocollo post-merge: rifiuto dei target non-issue
+- Ultima sessione migrata: **S110** - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
@@ -2353,11 +2360,17 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S108)
+**Analisi della sessione corrente** (S110)
 
-Il protocollo ora distingue formalmente tre casi: issue reale, pull request e self-reference. Il comportamento è verificato sia prima dell'apertura della PR sia dopo il merge, coprendo il caso scoperto sulla PR #330 e impedendo transizioni parziali su target non-issue.
-
-**Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -13560,6 +13573,106 @@ Il protocollo ora distingue formalmente tre casi: issue reale, pull request e se
 **Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
 ```
 
+### Sessione 110 - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
+
+- **Data**: 2026-12-04
+- **Stato**: 🟢
+- **Merged**: ✅ PR #336 (ed5ca6c4488d598210db0ff9bd836f543768fa3d, 2026-12-04T14:45:25Z)
+- **Claim**: `kilo-hp-elitebook-a0ba`
+
+```
+
+# Sessione 110 — check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
+
+> **Issue di tracking**: **#335**
+> **Branch**: `feat/335-check-claim-state-mjs-non-filtra-i-claim`
+> **Numero di sessione**: **110** — il **109** è occupato dalla Sessione 109 (issue #331, spec MusicBrainz), che è **aperta** ma non ancora mergiata: la procedura di `docs/state/_index.md` calcola il massimo su `origin/main` (108), ma 109 è già impegnato da una PR aperta, e due file con lo stesso `number:` renderebbero il blocco aggregato formalmente in sync e semanticamente falso (fail-open, issue #105).
+
+## Sintesi
+
+Il takeover di un claim scaduto produceva una PR **non mergeabile**: il job
+`gates-protocol` era rosso su C6 e la ruleset `main-protection` richiede
+`quality` verde.
+
+La causa non era la PR, ma un **difetto del gate**: tre script calcolavano il
+claim vincente in modo diverso.
+
+| Dove | Come calcola il vincente | Onora i claim rilasciati? |
+|------|---------------------------|----------------------------|
+| `scripts/agent-claim.ps1` (`Test-ClaimReleased`, `Get-ActiveClaimWinner`) | id più basso fra i claim **non rilasciati** | ✅ |
+| `scripts/check-worktree-ownership.mjs` (`isReleased`, `winningClaim`, Sessione 105) | id più basso fra i claim **non rilasciati** | ✅ |
+| `scripts/check-claim-state.mjs` (C3/C6, Sessione 81) | id più basso fra **tutti** i `claim:` | ❌ |
+
+Il claim rilasciato ha **sempre** l'id più basso (è il più vecchio): dopo un
+`-Stale` il gate dichiarava vincitore **l'agente che aveva già rilasciato**, e
+C6 concludeva «doppio lavoro» sulla PR di chi subentra. Misurato sulla PR #334
+(issue #331, claim scaduto da ~338 h):
+
+```
+[FAIL] C6: il body dichiara l'agente "kilo-hp-elitebook-a0ba" ma il claim vincente
+dell'issue #331 e' di "kilo-HP-EliteBook-35hg7" (commento 6850305280) — doppio lavoro
+```
+
+mentre il gate della proprietà della worktree diceva il contrario (`[OK] … il
+claim vincente (commento 7217873285)`): **due gate dello stesso protocollo in
+disaccordo**.
+
+Il fix è un **porting**: `claimAgent()` e `isReleased()` sono portati in
+`check-claim-state.mjs` con la semantica **già** di `agent-claim.ps1` e
+`check-worktree-ownership.mjs`. Nessun controllo è indebolito: il filtro
+rende il gate **più fedele** alla regola dichiarata in `AGENTS.md`
+§"Mantenere il claim" («vince chi ha commentato per primo **tra i claim non
+ancora rilasciati**»), e un caso in più è fall-closed (nessun claim attivo ⇒
+fallimento, non silenzio).
+
+## Deliverable
+
+- `scripts/check-claim-state.mjs`: `claimAgent()`, `isReleased()`, il claim
+  vincente ricalcolato fra i **non rilasciati**, il messaggio di C3 che dice
+  quanti claim ci sono e quanti sono attivi, e il fallimento esplicito quando
+  **nessun** claim è attivo.
+- `scripts/test-claim-state.sh`: tre scenari nuovi (**T17**, **T18**, **T19**) —
+  takeover (claim vecchio rilasciato → vince il successivo), tutti rilasciati
+  (nessun claim attivo ⇒ fallimento), rilascio **precedente** al claim (il
+  claim resta attivo). Da 16 a **19** scenari, tutti verdi.
+- `docs/state/sessions/110-claim-state-gate-claim-rilasciati.md` (nuovo) ·
+  `docs/18-DEV-LOG.md` §61 · `scripts/generate-bundle.ps1` `$files` ·
+  `docs/BUNDLE.md` rigenerato.
+
+## Analisi di avanzamento
+
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
+
+## Lesson learned
+
+- **Un gate che applica la regola a metà è peggio di un gate assente**: il
+  filtro dei claim rilasciati mancava proprio nel gate più vecchio, e la sua
+  assenza non si vedeva finché nessun takeover era mai avvenuto. Un percorso
+  del protocollo mai eseguito è un percorso **non testato**: la copertura dei
+  gate deve includere il caso raro, non solo il caso felice.
+- **Tre implementazioni della stessa regola sono tre fonti di verità**: la
+  semantica del claim vincente era in tre posti (`agent-claim.ps1`,
+  `check-worktree-ownership.mjs`, `check-claim-state.mjs`) e due erano
+  allineati, il terzo no. Il porting non basta: il mantenimento è il punto.
+
+## Documenti aggiornati
+
+- `scripts/check-claim-state.mjs` — il gate
+- `scripts/test-claim-state.sh` — T17, T18, T19
+- `docs/state/sessions/110-claim-state-gate-claim-rilasciati.md` — questo file
+- `docs/18-DEV-LOG.md` — entry §61 + changelog 2.43
+- `docs/INDEX.md` — la versione del DEV-LOG nella sezione legacy
+- `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+```
+
 <!-- AGGREGATE-SESSIONS-END -->
 
 
@@ -15873,7 +15986,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/335-check-claim-state-mjs-non-filtra-i-claim`
 **Issue di tracking**: **#335**
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — il gate e i suoi scenari sono corretti e verdi in locale; PR in apertura
+✅ **MERGED** (PR #336, merge commit `ed5ca6c` — il gate e i suoi scenari sono corretti e verdi in locale; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|
@@ -25061,10 +25174,10 @@ Il protocollo ora distingue formalmente tre casi: issue reale, pull request e se
 number: 110
 title: "check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "ed5ca6c4488d598210db0ff9bd836f543768fa3d"
+merged_date: "2026-12-04T14:45:25Z"
 branch: feat/335-check-claim-state-mjs-non-filtra-i-claim
 pr: 336
 claim: kilo-hp-elitebook-a0ba
