@@ -29,7 +29,7 @@ dell'infrastruttura (il pacchetto `packages/core/src/enrichment/` della Story
 Questa sessione scrive **`docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT**: il
 contratto `MusicBrainzLookupProvider`, la query e la sequenza di richieste, il
 criterio di matching, la cache, la persistenza, i generi, gli errori, la
-privacy, l'integrazione con la pipeline, i test e gli **11 acceptance criteria
+privacy, l'integrazione con la pipeline, i test e gli **12 acceptance criteria
 riscritti** della Story 4.2. Le **14 decisioni D-MB.1…D-MB.14** sono chiuse
 come **proposte**: la ratifica (il merge della PR di ratifica, come per `21`,
 `20` e `24`) le rende vincolanti e rende `#245` `agent-ready`.

@@ -1,8 +1,8 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 14:57
-> Totale file: 209
+> Data: 2026-12-04 15:30
+> Totale file: 211
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
 
@@ -2151,7 +2151,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 25 | [`25-MEMORIES-SHARE-EXPLORE.md`](25-MEMORIES-SHARE-EXPLORE.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Ricordi, condivisione, Esplora e Analisi (Stories 3.2 e 3.3, P0)**: il feed dei ricordi, la card 1080×1350 generata in locale (canvas senza taint), il `ShareSheet` con Web Share API e fallback, il tagging manuale in `Insight.userNote` (con il vincolo di **preservazione al ricalcolo**), il `QuadrantChart` e l'«insight in prosa»; decisioni **D-25.1…D-25.6** |
 | 26 | [`26-ONBOARDING-DEMO.md`](26-ONBOARDING-DEMO.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Anteprima e modalità demo in onboarding (Story 3.5, P0)**: il DB demo separato, il loader del fixture, l'estensione del generatore (`albums` + `features` deterministiche), il reveal con ≥3 righe reali e l'anno calcolato; decisioni **D-26.1…D-26.5** |
 | 27 | [`27-PRIVACY-DATA-SETTINGS.md`](27-PRIVACY-DATA-SETTINGS.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Privacy, export e purge (Stories 5.1 e 5.2, P1)**: la schermata Impostazioni (che **non esiste**), le quattro funzioni obbligatorie di `09§6.1` (3 su 4 mancanti), il montaggio della schermata About (**l'obbligo AGPL §13 oggi non è raggiungibile**), la doppia conferma e le 7 chiavi i18n assenti; decisioni **D-27.1…D-27.6** |
-| 28 | [`28-MUSICBRAINZ-LOOKUP.md`](28-MUSICBRAINZ-LOOKUP.md) | 🟡 DRAFT | Sessione 109 (v0.1) | **Lookup MusicBrainz (Story 4.2, P2)**: il contratto `MusicBrainzLookupProvider`, la query a due clausole con il fallback a una clausola, il criterio di matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, e in ambiguità **nessun match**), il **release MBID** in `Album.mbid`, i generi dal recording con soglia di voti, la cache **senza tabelle nuove**, il delta di `rekey()` (`mbid:` → `isrc:`) e l'integrazione **prima** del ramo AcousticBrainz; decisioni **D-MB.1…D-MB.14** — **da ratificare** (issue #331; l'implementazione è #245, `needs-spec` fino alla ratifica) |
+| 28 | [`28-MUSICBRAINZ-LOOKUP.md`](28-MUSICBRAINZ-LOOKUP.md) | 🟢 APPROVED | Sessione 111 (v1.0) | **Lookup MusicBrainz (Story 4.2, P2)**: il contratto `MusicBrainzLookupProvider`, la query a due clausole con il fallback a una clausola, il criterio di matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, e in ambiguità **nessun match**), il **release MBID** in `Album.mbid`, i generi dal recording con soglia di voti, la cache **senza tabelle nuove**, il delta di `rekey()` (`mbid:` → `isrc:`) e l'integrazione **prima** del ramo AcousticBrainz; decisioni **D-MB.1…D-MB.14** — **ratificate** (Sessione 111, issue #339; l'implementazione è #245, ora `agent-ready`) |
 
 ## Documenti di supporto
 | File | Stato | Descrizione |
@@ -2380,8 +2380,8 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 
 > **Questa sezione è legacy ma NON è aggregata**: a differenza dei blocchi `<!-- AGGREGATE-* -->` sopra, nessun script la rigenera. È quindi **responsabilità dell'agente** allinearla nella stessa PR che cambia i fatti che dichiara (vedi `AGENTS.md` §"Chi può scrivere cosa nei file globali"). Non duplicare qui informazioni già presenti in un blocco aggregato: generi solo drift.
 
-- **Documenti APPROVED**: 11 documenti (`02` v1.8, `03-ADAPTERS/`, `04` v1.2, `05` v1.6, `10` v1.3, `11` v1.6.39, `14` v1.1, `16-OPERATIONS`, `19` v1.0, `20` v1.0, `21` v1.2) + 13 ADR in `13-ADR/` (0001-0003, 0005-0013; **0014** 🟡 DRAFT, Sessione 99, issue #304 — in attesa di ratifica)
-- **Documenti DRAFT**: 11 (`00`, `01`, `06`, `07`, `08`, `09`, `12`, `15`, `17`, `18`, **`28`**) — il Boss ha deciso in S13 di non promuoverli (D.13.8); `06` ora v0.7, `07` ora v0.4, `08` ora v0.16, `09` ora v0.7, `12` ora v1.2, `17` ora v0.3, `18` ora v2.41; **`28` ora v0.1** (il lookup MusicBrainz, Sessione 109, issue #331: le 14 decisioni D-MB.1…D-MB.14 sono **proposte** e la spec è **da ratificare** — l'implementazione, issue #245, resta `needs-spec`); **`22`–`27` promossi a 🟢 APPROVED v1.0 nella Sessione 87** (ratifica del project owner al merge della PR #273): `22` (posizionamento competitivo) e `23`–`27` (pacchetto di specifiche implementabili delle 7 story rimanenti, D-23.1…D-27.6), ora **vincolanti** per gli agenti; **`19` promosso a 🟢 APPROVED v1.0** nella Sessione 67 (issue #201) e **uscito da questo elenco**, come l'**ADR-0009** (v1.0 🟢); `04` **promosso a 🟢 APPROVED v1.0** nella Sessione 59 (issue #178); `20` **promosso a 🟢 APPROVED v1.0** nella Sessione 57 (issue #172) e uscito da questo elenco; `21` **promosso a 🟢 APPROVED v1.0** nella Sessione 62 (issue #187) e uscito da questo elenco
+- **Documenti APPROVED**: 12 documenti (`02` v1.9, `03-ADAPTERS/`, `04` v1.2, `05` v1.7, `10` v1.3, `11` v1.6.40, `14` v1.2, `16-OPERATIONS`, `19` v1.0, `20` v1.0, `21` v1.3, **`28` v1.0**) + 13 ADR in `13-ADR/` (0001-0003, 0005-0013; **0014** 🟡 DRAFT, Sessione 99, issue #304 — in attesa di ratifica)
+- **Documenti DRAFT**: 10 (`00`, `01`, `06`, `07`, `08`, `09`, `12`, `15`, `17`, `18`) — il Boss ha deciso in S13 di non promuoverli (D.13.8); `06` ora v0.7, `07` ora v0.4, `08` ora v0.16, `09` ora v0.9, `12` ora v1.10, `17` ora v0.3, `18` ora v2.45; **`28` ora v1.0 🟢 APPROVED** (il lookup MusicBrainz, Sessione 111, issue #339: le 14 decisioni D-MB.1…D-MB.14 sono **ratificate** e l'implementazione, issue #245, è `agent-ready`); **`22`–`27` promossi a 🟢 APPROVED v1.0 nella Sessione 87** (ratifica del project owner al merge della PR #273): `22` (posizionamento competitivo) e `23`–`27` (pacchetto di specifiche implementabili delle 7 story rimanenti, D-23.1…D-27.6), ora **vincolanti** per gli agenti; **`19` promosso a 🟢 APPROVED v1.0** nella Sessione 67 (issue #201) e **uscito da questo elenco**, come l'**ADR-0009** (v1.0 🟢); `04` **promosso a 🟢 APPROVED v1.0** nella Sessione 59 (issue #178); `20` **promosso a 🟢 APPROVED v1.0** nella Sessione 57 (issue #172) e uscito da questo elenco; `21` **promosso a 🟢 APPROVED v1.0** nella Sessione 62 (issue #187) e uscito da questo elenco
 - **Documenti TODO**: 0
 - **Licenza**: **AGPL-3.0** (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201; l'obbligo del §13, offerta del sorgente agli utenti in rete, è il requisito aperto dell'issue **#202**)
 - **Business model**: Open-source puro, no monetizzazione
@@ -2399,7 +2399,7 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 - **Sessione 97** — implementazione **Story 3.2 «Ricordi + Share»** (issue #241, branch `feat/241-story-3-2---ricordi-share`, claim `kilo-HP-ELITEBOOK-6e15`): la schermata ⑪ **Ricordi** (feed a pagine di 10 con infinite scroll, i `dismissed` esclusi dal feed ma **presenti** nel database, ordinamento per `Insight.confidence`), il foglio ⑫ **ShareSheet** (dialog accessibile con focus trap e stati `generating`/`ready`/`error`), la card **1080×1350** disegnata a mano su canvas e il **capitolo HTML autonomo** (export statico alternativo, nessuno script né stile esterno), le azioni di condivisione con **fallback** (Web Share API → download, clipboard → download) e il **tagging manuale** (nome e parole chiave dell'era, nota libera del ricordo) con la **conservazione dei campi dell'utente al ricalcolo** (`Insight.userNote` e `Insight.status` riportati dagli insight esistenti a quelli nuovi: senza, il nome di un'era sparisce al primo ricalcolo dell'analisi). **37 test** nuovi; i18n IT/EN per le nuove stringhe. Documenti allineati: `11-BACKLOG.md` v1.6.36, `06-UX-FLOWS-STATES.md` v0.5, `07-UI-SPEC.md` v0.2, `08-COPY-I18N.md` v0.14, `18-DEV-LOG.md` v2.30 (§53), `docs/state/stories/3.2-ricordi-share.md` e `docs/state/sessions/97-ricordi-share.md` (nuovi).
 - **Sessione 103** — implementazione **Story 3.3 «Esplora + Analisi»** (issue #240, branch `feat/240-story-3-3---esplora-analisi-schermate-9`, claim `kilo-hp-elitebook-d957`): la schermata ⑨ **Esplora** (ricerca sul **proprio** catalogo — artisti, brani, album, generi, mood — con **debounce di 300 ms**, risultati ordinati per `listenCount`, nessuna richiesta di rete) e la schermata ⑩ **Analisi** (il `QuadrantChart` valence/energy con un punto per mese, la **frase in prosa** che accompagna il grafico e gli **insight persistiti** — eventi e ricordi — con le tre azioni dell'utente). Il **deep-link interno** porta dal punto del quadrante alla Timeline (`AppSection` + `AppFocus`, senza router: D-25.1); il mood della settimana letto da `mood_week` è adesso **tradotto** nella shell. **20 test** nuovi; i18n IT/EN per le nuove stringhe (le chiavi già esistenti sono state usate, non duplicate). Documenti allineati: `11-BACKLOG.md` (sezione Story 3.3), `07-UI-SPEC.md` v0.3 (§2.8, §2.9), `08-COPY-I18N.md` v0.15 (§2.5, §2.6, §2.15), `18-DEV-LOG.md` v2.31 (§54), `docs/state/stories/3.3-esplora-analisi.md` e `docs/state/sessions/103-story-3-3-esplora-analisi.md`.
 - **Sessione 104** — implementazione **Story 3.5 «Anteprima e modalità demo in onboarding»** (issue #270, branch `feat/270-story-3-5---anteprima-e-modalita-demo-in`, claim `kilo-hp-elitebook-a320`): la CTA **«Scopri come funziona»** sul **primo passo** dell'onboarding apre il **diario di esempio** — il fixture `fixtures/demo-user.json` (rigenerato con **75 album** e **200 feature** deterministiche, tre fasi musicali su 366 giorni, `generatedAt` derivato dal seed) caricato in un **database separato** (`life-soundtrack-demo`): nessuna scrittura nel database dell'utente, e l'uscita lo cancella con un click. Lo schermo è la **stessa Home** degli altri utenti (nessun renderer parallelo), con un banner dichiarativo. Il **reveal** post-import mostra le prime righe della timeline **reale** (≥3) e l'anno **calcolato** dallo span dei dati. **19 test** nuovi (10 in `@ls/core`, 9 in `@ls/web`); i18n IT/EN per le 12 chiavi nuove. Documenti allineati: `11-BACKLOG.md` v1.6.37 (sezione Story 3.5), `06-UX-FLOWS-STATES.md` v0.7 (§2.5, §2.14), `07-UI-SPEC.md` v0.4 (§2.10c), `08-COPY-I18N.md` v0.16 (§2.1), `10-TESTING.md` v1.3 (§3.4), `18-DEV-LOG.md` v2.32 (§55), `docs/state/stories/3.5-anteprima-onboarding-demo.md` e `docs/state/sessions/104-story-3-5-anteprima-demo.md`.
-- **Prossimo passo tecnico** (aggiornato alla Sessione 107, issue #242): l'**EPIC 3** ha **chiuso il percorso end-to-end dell'app** — la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77: schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app, scelta onboarding/app legata ai dati), la **3.2** (Ricordi + Share, Sessione 97: schermata ⑪ e ShareSheet ⑫, card 1080×1350, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103: schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104: il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Dietro: il **lookup MusicBrainz** (Story 4.2, P2 — la cascata funziona anche senza; **la specifica è scritta** in `28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT, Sessione 109, issue #331, **da ratificare**) e la **5.2/5.1** (privacy, export e purge), che è il gate per testare con dati personali reali. Fuori perimetro e dichiarato: il **pattern analyzer** (`04§4`) e la **session segmentation** (`04§2`).
+- **Prossimo passo tecnico** (aggiornato alla Sessione 107, issue #242): l'**EPIC 3** ha **chiuso il percorso end-to-end dell'app** — la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77: schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app, scelta onboarding/app legata ai dati), la **3.2** (Ricordi + Share, Sessione 97: schermata ⑪ e ShareSheet ⑫, card 1080×1350, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103: schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104: il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Dietro: il **lookup MusicBrainz** (Story 4.2, P2 — la cascata funziona anche senza; **la specifica è ratificata** in `28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**, Sessione 111, issue #339: l'implementazione **#245** è `agent-ready`) e la **5.2/5.1** (privacy, export e purge), che è il gate per testare con dati personali reali. Fuori perimetro e dichiarato: il **pattern analyzer** (`04§4`) e la **session segmentation** (`04§2`).
 
 ---
 *Questo file viene aggiornato ad ogni sessione. Non modificarlo senza aggiornare anche `SESSIONS.md`.*
@@ -16108,7 +16108,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|
-| 109-1 | P | La Story 4.2 aveva **tre** acceptance criteria generici («lookup per track name + artist», «cache locale MBID», «rispetto rate limit») e **nessuna** specifica: senza provider, query, criterio di matching, cache e persistenza la story non è implementabile | La story è stata creata come scheda dell'EPIC 4 senza il contratto del provider (lo stesso buco che `21` e `24` hanno risolto con una spec dedicata) | `docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT: contratto del provider, query, matching, cache, persistenza, generi, errori, privacy, integrazione, 18 edge case, 22 casi di test e **11 AC riscritti** | issue #331 · `docs/28` §17 |
+| 109-1 | P | La Story 4.2 aveva **tre** acceptance criteria generici («lookup per track name + artist», «cache locale MBID», «rispetto rate limit») e **nessuna** specifica: senza provider, query, criterio di matching, cache e persistenza la story non è implementabile | La story è stata creata come scheda dell'EPIC 4 senza il contratto del provider (lo stesso buco che `21` e `24` hanno risolto con una spec dedicata) | `docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT: contratto del provider, query, matching, cache, persistenza, generi, errori, privacy, integrazione, 18 edge case, 22 casi di test e **12 AC riscritti** | issue #331 · `docs/28` §17 |
 | 109-2 | P | Il `score` della search **non** disambigua: misurati **tre recording diversi** con `score=100` per la stessa query (`recording:"We Will Rock You" AND artist:"Queen"` → `count=377`) | Il punteggio di Lucene misura la corrispondenza dei termini, non l'identità del brano: studio, live e tour sono indistinguibili | Il filtro decisivo è **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`) e in caso di ambiguità **non si sceglie**: `no-match: ambiguous` | `docs/28` §2.6, §6.2, D-MB.4 |
 | 109-3 | P | La clausola `artist` della query può **azzerare** i risultati anche per brani esistenti (misurato: `recording:"Sleepwalking" AND artist:"Motörhead"` → 0 risultati, mentre `recording:"Sleepwalking"` → 1087) | La clausola è una stringa esatta sull'artista accreditato: un accento, una `&` o un artista joinato la fanno fallire | Il **fallback a una clausola** (solo titolo, fino a 100 candidati) quando la query a due clausole dà zero risultati, con il filtro spostato lato client | `docs/28` §2.6, §5.3, D-MB.3 |
 | 109-4 | P | `musicbrainz.org/ws/2` risponde 200 con `Access-Control-Allow-Origin: *`; `api.musicbrainz.org` — **l'host dichiarato oggi nella CSP** — risponde 500 e non è un endpoint | La CSP dichiarava un host che non serve, insieme al wildcard che copre quello giusto | D-MB.1: l'host canonico è `musicbrainz.org/ws/2`; `api.musicbrainz.org` va rimosso dalla dichiarazione della CSP (alla ratifica) | `docs/28` §2.1, D-MB.1 |
@@ -16139,10 +16139,32 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 
 **Verifica**: `bash scripts/test-claim-state.sh` → **19/19** scenari verdi (Git Bash in locale); `node scripts/check-claim-state.mjs --pr 334` → **0 violazioni** (prima: 1 su C6); `node scripts/check-protocol-consistency.mjs` → 6 check; `node scripts/check-aggregate-blocks.mjs --base origin/main --head HEAD` → 0 violazioni; `node scripts/check-encoding.mjs` → 0 errori; `pwsh scripts/generate-bundle.ps1 -Check` → exit 0.
 
+## 62. Story 4.2 — La ratifica della spec del lookup MusicBrainz (Sessione 111)
+
+**Branch**: `feat/339-ratifica-della-spec-28-musicbrainz-looku`
+**Issue di tracking**: **#339** (ratifica della spec) · **#245** (implementazione della Story 4.2, ora `agent-ready`)
+**Data**: 2026-12-04
+**Stato**: 🟡 IN PROGRESS — la spec è ratificata in `docs/28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED; PR in apertura
+
+| # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
+|---|------|---------|-------|-------------------|------|
+| 111-1 | P | La Story 4.2 aveva una spec **DRAFT** con **quattordici decisioni** chiuse come proposte: la story non era implementabile (`#245` era `needs-spec`) | La stesura (Sessione 109) scrive la spec e le decisioni, ma la ratifica è un atto distinto del project owner | `docs/28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**: le 14 decisioni sono **ratificate**, i **12 AC** riscritti sostituiscono i tre originali, `#245` passa a **`agent-ready`**. Allineate le sette sezioni legacy che la spec toccava: `02` v1.9, `05` v1.7, `09` v0.9, `12` v1.10, `14` v1.2, `21` v1.3, `11` v1.6.40 | issue #339 · `docs/28` §3, §17 |
+| 111-2 | P | **La CSP dichiarata non ammetteva l'host canonico**: `connect-src` elencava `https://api.musicbrainz.org` (che non è un endpoint: 500 misurato) e `https://*.musicbrainz.org`, che per la grammatica CSP **non copre il dominio nudo** ⇒ ogni `GET https://musicbrainz.org/ws/2/recording` sarebbe stata **bloccata** | La v0.1 della spec **aveva dedotto** che il wildcard coprisse l'host canonico, senza misurarlo: la deduzione era falsa (il wildcard copre i **sottodomini**) | Premessa nuova §2.10 nella spec, §11.5 riscritta, `12§2.1` dichiara `https://musicbrainz.org` esplicito e **senza wildcard**, e l'allineamento del codice applicato diventa il deliverable **T4.2.9** (con il test della CSP) | `docs/28` §2.10, §11.5 · `docs/12` §2.1 |
+| 111-2b | P | La **prima** correzione della dichiarazione ha fatto fallire `node-test`: il test `csp.test.ts` confronta la `connect-src` **applicata** con quella **dichiarata** in `12§2.1` e fallisce se divergono | La lezione della issue #196 («la CSP applicata e la spec devono dire la stessa cosa») vale in senso **letterale**: correggere la dichiarazione da sola non basta, perché il codice applicato (`csp.ts`, `index.html`) ripeteva lo stesso difetto | Il **codice applicato** è stato allineato nella stessa sessione: costante `MUSICBRAINZ_HOST` in `hosts.ts`, `connect-src` in `csp.ts` e nel `<meta>` di `index.html`, test della CSP aggiornato (con un caso che verifica che il wildcard e l'host inesistente **non** siano ammessi). Verificato con una riproduzione locale del confronto dichiarazione/applicato/meta: i tre elenchi coincidono | `apps/web/src/security/` · `apps/web/index.html` |
+| 111-3 | P | Il **conteggio degli acceptance criteria** era dichiarato **11** in cinque punti (spec, backlog, DEV-LOG, sessione, body della PR e dell'issue di ratifica), mentre la §17 ne ha **12** | Il numero era stato **copiato a mano** dalla sezione, in più documenti, senza mai essere contato | Verificato **meccanicamente** (contando i bullet della §17) e corretto ovunque; i conteggi delle decisioni (14), degli edge case (18) e dei casi di test (22) erano corretti. Tre dei cinque punti erano **già in `main`** — la PR #334 è stata mergiata mentre la correzione era in arrivo — e sono corretti qui, nella stessa sessione | `docs/28` §17 · `docs/11` §4.2 |
+| 111-4 | P | La riga **0.8** del changelog di `09-PRIVACY-SECURITY.md` era spezzata in cinque righe: quattro caratteri **CR sciolti** avevano sostituito la sequenza `` `r `` di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry` | Una scrittura passata da una shell che ha trattato `` `r `` come escape di ritorno riga: il risultato è invisibile nel diff di una riga lunga, ma **la riga della tabella non è renderizzabile** — e nessun gate lo segnalava (il gate di encoding cerca il mojibake, e un CR sciolto non è mojibake) | Riparati i quattro CR (`\r` → `` `r ``) e riordinate le righe 0.6, 0.7, 0.8 per versione (l'ordine della tabella dei changelog è parte del formato) | `docs/09` (changelog 0.9) |
+
+**Lesson learned**: *un fatto che viene da un altro sistema si misura, non si deduce*. La v0.1 affermava che il wildcard CSP coprisse il dominio nudo, e la deduzione era falsa: il wildcard copre i **sottodomini**. Il costo dell'errore sarebbe stato una story interamente bloccata dal primo test reale — cioè tardi, e con la diagnosi più costosa. E *un conteggio dichiarato in più posti va verificato meccanicamente*: «12 AC» ripetuti in cinque documenti, tutti sbagliati nello stesso modo, perché il numero era copiato a mano dalla sezione; contarne i bullet costa un comando e chiude la classe di errore.
+
+**Verifica**: `node scripts/check-protocol-consistency.mjs` → 6 check; `node scripts/check-aggregate-blocks.mjs --base origin/main --head HEAD` → 0 violazioni; `node scripts/check-encoding.mjs` → 0 errori; `node scripts/check-readme-facts.mjs` → 15 check; `node scripts/check-merge-state.mjs` → 0 falliti; `node scripts/check-worktree-ownership.mjs` → OK; `pwsh scripts/generate-bundle.ps1 -Check` → exit 0; `pwsh scripts/aggregate-state.ps1 -Check` → drift **atteso** (la sessione 111 e lo state file della 4.2 sono nuovi: lo rigenera `auto-state-aggregate` post-merge).
+
+---
+
 ---
 
 | Versione | Data | Modifiche |
 |----------|------|-----------|
+| 2.45 | 2026-12-04 (issue #339) | **§62 Sessione 111 — Story 4.2 «Lookup MusicBrainz»: la spec è ratificata**: `docs/28-MUSICBRAINZ-LOOKUP.md` passa da **v0.1 🟡 DRAFT** a **v1.0 🟢 APPROVED** e le **quattordici decisioni** D-MB.1…D-MB.14 diventano **vincolanti**; i **12 acceptance criteria** riscritti sostituiscono i tre originali e l'issue di implementazione **#245** passa da `needs-spec` a **`agent-ready`**. Allineate le sette sezioni legacy che la spec tocca: `02` **v1.9** (semantica dei tre MBID: `Track.mbid` recording, `Artist.mbid` artista, `Album.mbid` **release**; promozione `rekey()` anche dalle chiavi `mbid:`), `05` **v1.7** (§6.4 il ramo metadati, prima del ramo AcousticBrainz), `09` **v0.9** (cosa esce; la **fingerprint** non reversibile al posto della query), `12` **v1.10** (§2.1 la CSP dichiarata), `14` **v1.2** (Recording MBID / Artist MBID / **Release MBID**), `21` **v1.3** (§7.1 il prerequisito è approvato ma non ancora implementato), `11-BACKLOG.md` **v1.6.40** (la Story 4.2 è implementabile) e `docs/INDEX.md`; nuovo `docs/state/stories/4.2-musicbrainz-lookup.md` (`status: todo`). **Tre correzioni di fatto** fatte in ratifica: (a) il **conteggio degli AC** era dichiarato **11** in cinque documenti mentre la §17 ne ha **12** (verificato meccanicamente); (b) **la premessa sulla CSP** era falsa: il wildcard `https://*.musicbrainz.org` **non copre il dominio nudo**, e l'host che non è un endpoint era dichiarato al suo posto ⇒ l'host canonico **non era ammesso** e ogni chiamata sarebbe stata bloccata (misurato il 2026-12-04): nuova premessa §2.10 e allineamento del codice applicato come deliverable dell'implementazione; (c) **riparata** la riga 0.8 del changelog di `09`, spezzata da quattro caratteri **CR sciolti** che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry` (la riga della tabella non era renderizzabile e nessun gate lo segnalava) |
 | 2.44 | 2026-12-04 (issue #331) | **§60 Sessione 109 — Story 4.2 «Lookup MusicBrainz»: la specifica dedicata è scritta** (`docs/28-MUSICBRAINZ-LOOKUP.md` **v0.1 🟡 DRAFT**): la Story 4.2 aveva tre acceptance criteria generici e nessuna specifica. La spec dichiara il contratto `MusicBrainzLookupProvider`, la query a due clausole con il **fallback** a una clausola, il criterio di matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, in ambiguità **nessun match**), il **release MBID** in `Album.mbid`, i generi dal recording con soglia di voti, la cache **senza tabelle nuove**, il delta di `rekey()` (`mbid:` → `isrc:`), l'integrazione **prima** del ramo AcousticBrainz e il rate limit 1 req/s con il **503** di MusicBrainz. Le **14 decisioni D-MB.1…D-MB.14** sono chiuse come proposte e **da ratificare** (l'implementazione, issue #245, resta `needs-spec`). Le premesse sono **fatti misurati** il 2026-12-04: `musicbrainz.org/ws/2` con CORS aperta (l'host `api.musicbrainz.org` dichiarato nella CSP non è un endpoint), il rifiuto è **503 + `Retry-After`**, la search non restituisce ISRC né generi (⇒ due richieste per brano), **`score=100` per tre recording diversi** (il punteggio non disambigua) e la clausola `artist` che può azzerare i risultati. Documenti allineati: `docs/11-BACKLOG.md` v1.6.39 (sezione Story 4.2), `docs/INDEX.md` (riga `28` e conteggio legacy), `docs/state/sessions/109-musicbrainz-lookup-spec.md` (nuovo), `scripts/generate-bundle.ps1` `$files`, `docs/BUNDLE.md` rigenerato. *La riga è 2.44 e non 2.43: la 2.43 era già stata assegnata alla Sessione 110 (issue #335), mergiata prima* |
 | 2.43 | 2026-12-04 (issue #335) | **§61 Sessione 110 — `check-claim-state.mjs`: il claim vincente ignorava i claim rilasciati**: il gate calcolava il claim vincente come il `claim:` con id più basso **fra tutti**, senza escludere i claim annullati da `release:`/`stale-release:` — il claim rilasciato è sempre il più vecchio, quindi dopo un takeover legittimo (`-Stale`) il gate dichiarava vincitore l'agente che aveva già rilasciato e la PR risultava **non mergeabile** (misurato sulla PR #334: C6 «doppio lavoro», in disaccordo con `check-worktree-ownership.mjs`). Fix: `isReleased()` e `claimAgent()` portati da `agent-claim.ps1` e `check-worktree-ownership.mjs` (semantica identica: vincente = id più basso fra i claim **non ancora rilasciati**), il messaggio di C3 dichiara quanti claim ci sono e quanti sono attivi, e **nessun claim attivo** è un fallimento esplicito. Tre scenari nuovi in `scripts/test-claim-state.sh` (**T17** takeover, **T18** tutti rilasciati, **T19** rilascio precedente): da 16 a **19**, tutti verdi. `scripts/check-claim-state.mjs` · `scripts/test-claim-state.sh` · `docs/state/sessions/110-claim-state-gate-claim-rilasciati.md` |
 | 2.42 | 2026-11-13 (issue #332) | **§59 Sessione 108 — Protocollo post-merge: rifiuto dei target non-issue**: la PR #330 usava `Closes #330`; il numero della PR era trattato come un'issue e l'errore remoto era nascosto dietro un warning. `scripts/check-claim-state.mjs` rifiuta ora il self-reference e i target pull request (T15/T16); `auto-status-done.yml` valida tutti i target prima delle mutazioni, rifiuta target non verificabili e usa `core.setFailed` per ogni errore; `scripts/test-auto-status-done.mjs` copre self-reference, target PR, issue reale ed errore di mutazione ed è bloccante in CI. `AGENTS.md` v1.51, `docs/INDEX.md` allineata, `docs/state/sessions/108-protocol-post-merge-target-non-issue.md` creata |
@@ -25343,7 +25365,7 @@ dell'infrastruttura (il pacchetto `packages/core/src/enrichment/` della Story
 Questa sessione scrive **`docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT**: il
 contratto `MusicBrainzLookupProvider`, la query e la sequenza di richieste, il
 criterio di matching, la cache, la persistenza, i generi, gli errori, la
-privacy, l'integrazione con la pipeline, i test e gli **11 acceptance criteria
+privacy, l'integrazione con la pipeline, i test e gli **12 acceptance criteria
 riscritti** della Story 4.2. Le **14 decisioni D-MB.1…D-MB.14** sono chiuse
 come **proposte**: la ratifica (il merge della PR di ratifica, come per `21`,
 `20` e `24`) le rende vincolanti e rende `#245` `agent-ready`.
@@ -25539,6 +25561,126 @@ solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
 - `docs/18-DEV-LOG.md` — entry §61 + changelog 2.43
 - `docs/INDEX.md` — la versione del DEV-LOG nella sezione legacy
 - `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+
+
+
+===== FILE: docs/state/sessions/111-ratifica-spec-28-musicbrainz.md =====
+
+---
+number: 111
+title: "La ratifica della spec del lookup MusicBrainz (issue #339)"
+date: 2026-12-04
+state: 🟡
+merged: false
+merged_commit: ""
+merged_date: ""
+branch: feat/339-ratifica-della-spec-28-musicbrainz-looku
+pr: 340
+claim: kilo-hp-elitebook-a0ba
+tags: [enrichment, musicbrainz, spec, dedup, ratifica]
+---
+
+# Sessione 111 — La ratifica della spec del lookup MusicBrainz (issue #339)
+
+> **Issue di tracking**: **#339** (ratifica della spec) · **#245** (implementazione della Story 4.2, diventa `agent-ready`)
+> **Branch**: `feat/339-ratifica-della-spec-28-musicbrainz-looku`
+> **Numero di sessione**: **111** — il massimo su `origin/main` era 110 (Sessione 110, issue #335).
+
+## Sintesi
+
+La Story 4.2 aveva una spec **v0.1 🟡 DRAFT** (`docs/28-MUSICBRAINZ-LOOKUP.md`,
+Sessione 109, issue #331) con le **quattordici decisioni D-MB.1…D-MB.14** chiuse
+come proposte. Questa sessione **ratifica** la spec: `🟡 DRAFT v0.1` →
+**`🟢 APPROVED v1.0`**, le decisioni diventano **vincolanti**, i **12
+acceptance criteria** riscritti sostituiscono i tre originali (non verificabili),
+e l'issue di implementazione **#245** passa da `needs-spec` a **`agent-ready`**.
+
+Il testo normativo della spec **non è stato riscritto**: la ratifica chiude le
+decisioni. Sono state invece allineate le **sette sezioni legacy** che la spec
+toccava, e sono state trovate e corrette **tre cose che la stesura aveva
+dichiarato male**:
+
+1. **Il conteggio degli AC**: la §17 ha **12** bullet, e il numero dichiarato
+   in cinque documenti era **11** (verificato meccanicamente contando i bullet,
+   non a occhio);
+2. **La premessa sulla CSP** (§2.10): la v0.1 diceva che
+   `https://*.musicbrainz.org` coprisse `https://musicbrainz.org` — ma per la
+   grammatica CSP il wildcard **non** copre il dominio nudo, e l'host che non è
+   un endpoint era dichiarato al suo posto. Quindi l'host canonico **non era
+   ammesso** e ogni chiamata di lookup sarebbe stata **bloccata**: un difetto
+   che avrebbe fatto fallire l'intera story al primo test reale;
+3. **La riga 0.8 del changelog di `09-PRIVACY-SECURITY.md`** era spezzata da
+   quattro caratteri **CR sciolti** che avevano sostituito la sequenza `` `r ``
+   di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la
+   riga della tabella non era renderizzabile, e nessun gate lo segnalava.
+
+## Decisioni
+
+Le 14 decisioni sono in `docs/28-MUSICBRAINZ-LOOKUP.md` §3 (ciascuna con
+l'alternativa scartata) e sono **ratificate**: host canonico
+`musicbrainz.org/ws/2` · due richieste per brano · query a due clausole con
+fallback · matching lato client e «in ambiguità nessun match» · normalizzazione
+unica con folding dei diacritici · ISRC che non sovrascrive · generi dal
+recording con soglia di voti · `Album.mbid` = release per corrispondenza di
+titolo · nessuna tabella nuova · delta di `rekey()` · rete diretta senza proxy ·
+1 req/s e 503 rispettato · il lookup prima del ramo AcousticBrainz · guardia
+sul conflitto di MBID.
+
+## Analisi di avanzamento
+
+La ratifica chiude l'ultimo anello documentale dell'EPIC 4: la Story 4.2 è ora
+**implementabile da parte di un agente** con un contratto vincolante (la porta
+del provider, il criterio di matching, i 12 AC e i 10 deliverable sono
+specifici, non suggestioni). Il ramo AcousticBrainz della pipeline audio resta
+con condizionato all'MBID e **non parte finché la 4.2 non è implementata**:
+`21§7.1` ora lo dice senza ambiguità («la specifica è approvata, l'implementazione
+no»), ed è la formula esatta che userà chi prenderà #245. Restano, fuori
+perimetro e tracciate: **#337** (il ramo Cover Art Archive riceve un recording
+MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da
+ListenBrainz). Salute tecnica: nessun codice applicativo toccato in questa
+sessione (è una ratifica documentale); i gate di protocollo verdi.
+
+## Lesson learned
+
+- **Una premessa non verificata è un difetto che aspetta il momento peggiore**:
+  la v0.1 affermava che il wildcard CSP coprisse il dominio nudo, e l'affermazione
+  era falsa. Non l'avevo misurata, l'avevo dedotta, e la deduzione era
+  sbagliata — il wildcard CSP copre i **sottodomini**. Il costo dell'errore
+  sarebbe stato una story interamente bloccata dal primo test, cioè tardi.
+  Regola: **un fatto che viene da un altro sistema si misura, non si deduce**.
+- **Un conteggio dichiarato in più posti va verificato meccanicamente**:
+  «12 AC» ripetuto in cinque documenti, con il numero sbagliato in tutti e
+  cinque, perché il numero era stato copiato a mano dalla sezione. Contare i
+  bullet dello spec costa un comando e chiude la classe di errore.
+- **Un carattere di controllo dentro una parola è invisibile alla revisione**:
+  i quattro CR sciolti di `09` non si vedono nel diff di una riga lunga, ma
+  rendono la riga non renderizzabile. Sono la stessa classe della doppia
+  codifica: il gate di encoding li segnala solo se cerca il pattern del
+  mojibake, e un CR sciolto non è mojibake.
+
+## Documenti aggiornati
+
+- `docs/28-MUSICBRAINZ-LOOKUP.md` — **v1.0 🟢 APPROVED** (+ premessa §2.10 sulla CSP, §11.5 riscritta, §19 aggiornata, changelog 1.0)
+- `docs/02-DATA-SCHEMA.md` — **v1.9**: semantica dei tre MBID in §3.3, promozione `rekey()` anche da `mbid:` in §5, changelog 1.9
+- `docs/05-ARCHITECTURE.md` — **v1.7**: §6.4 (il ramo metadati) e la tabella dei tre rami in §6.3, changelog 1.7
+- `docs/09-PRIVACY-SECURITY.md` — **v0.9**: §3.3 (cosa esce) e §4 (la fingerprint al posto della query), **riparata la riga 0.8** spezzata dai CR sciolti, changelog 0.9
+- `docs/12-DEVOPS.md` — **v1.10**: §2.1 (la CSP dichiarata: `https://musicbrainz.org` esplicito e senza wildcard), changelog 1.10
+- `docs/14-GLOSSARY.md` — **v1.2**: voci Recording MBID / Artist MBID / Release MBID, changelog 1.2
+- `docs/21-AUDIO-FEATURES.md` — **v1.3**: §7.1 e la cascata (§7.2) dicono che il prerequisito è approvato ma non ancora implementato, changelog 1.3
+- `docs/11-BACKLOG.md` — **v1.6.40**: la Story 4.2 passa a **implementabile** con i 12 AC ratificati, la voce #19 della priorità, changelog 1.6.40
+- `docs/INDEX.md` — riga `28` 🟢 APPROVED v1.0, conteggi legacy, "Prossimo passo tecnico"
+- `docs/state/stories/4.2-musicbrainz-lookup.md` — **nuovo** (stato `todo`: la story è implementabile, non implementata)
+- `docs/state/sessions/111-ratifica-spec-28-musicbrainz.md` — questo file
+- `docs/18-DEV-LOG.md` — entry §62 + changelog 2.45
+- `apps/web/src/security/hosts.ts` — la costante `MUSICBRAINZ_HOST` (l'host canonico, dominio nudo)
+- `apps/web/src/security/csp.ts` + `apps/web/index.html` — la `connect-src` applicata allineata alla dichiarazione (il test `csp.test.ts` fallisce se divergono)
+- `apps/web/src/security/__tests__/csp.test.ts` — le aspettative allineate e un caso che verifica che il wildcard e l'host inesistente non siano ammessi
+- `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+- issue **#245** — `needs-spec` → **`agent-ready`**, body riallineato alla spec v1.0 e ai 12 AC
+
+---
+
+**Claim**: `kilo-hp-elitebook-a0ba` (UTC 2026-12-04)
 
 
 
@@ -27360,6 +27502,76 @@ spec_refs:
 ## Spec
 
 `docs/24-ARTWORK-ENRICHMENT.md` (v1.0 🟢 APPROVED, Sessione 87) · `docs/02-DATA-SCHEMA.md` §11 · `docs/05-ARCHITECTURE.md` §6 §6.1 §6.2 · `docs/07-UI-SPEC.md` §2.2 §2.10 · `docs/12-DEVOPS.md` §2.1 · `docs/14-GLOSSARY.md`
+
+
+===== FILE: docs/state/stories/4.2-musicbrainz-lookup.md =====
+
+---
+id: "4.2"
+slug: musicbrainz-lookup
+title: "MusicBrainz lookup"
+phase: 2
+area: enrichment
+status: todo
+priority: I
+depends_on: []
+issue: 245
+spec_refs:
+  - docs/28-MUSICBRAINZ-LOOKUP.md
+  - docs/02-DATA-SCHEMA.md
+  - docs/05-ARCHITECTURE.md
+  - docs/09-PRIVACY-SECURITY.md
+  - docs/12-DEVOPS.md
+  - docs/14-GLOSSARY.md
+  - docs/21-AUDIO-FEATURES.md
+---
+
+# Story 4.2 — MusicBrainz lookup
+
+**Status**: ⬚ **TODO — implementabile**. La specifica `docs/28-MUSICBRAINZ-LOOKUP.md` è **v1.0 🟢 APPROVED** (ratificata dal project owner nella Sessione 111, issue #339): le **quattordici decisioni** D-MB.1…D-MB.14 sono vincolanti e l'issue di implementazione è **#245** (`agent-ready`). Nessun codice è ancora stato scritto per questa story: il file è lo **stato atomico** creato dalla ratifica, non il resoconto di un'implementazione.
+
+## Descrizione
+
+Popolare il catalogo con gli identificativi MusicBrainz: il **recording MBID** e l'**ISRC** del brano, il **release MBID** dell'album e i **generi**. Il lookup cerca per **titolo + artista** e sceglie il brano solo con un **criterio lato client** (titolo normalizzato identico ∧ artista normalizzato identico ∧ durata ±2 s ∧ `score ≥ 95`): in caso di **ambiguità non sceglie**, perché un identificativo sbagliato è permanente (inquina DEDUP-2, la copertina e la firma dell'era) mentre un match mancato è recuperabile.
+
+Due richieste per brano (search + lookup) a **1 req/s**, nessuna tabella nuova (il positivo vive nei campi, il negativo in un cursore in `settings`), toggle `enrichMetadata` come primo check, un solo host in CSP (`https://musicbrainz.org`).
+
+## Acceptance criteria
+
+- [ ] Il lookup cerca per **titolo + artista** e sceglie il brano solo con **criterio lato client** (titolo normalizzato identico ∧ artista normalizzato identico ∧ durata ±2 s ∧ `score ≥ 95`); in caso di **ambiguità non sceglie** e dichiara `ambiguous` (`28§6`)
+- [ ] La query a due clausole ha il **fallback** a una sola clausola quando la risposta è vuota; il fallback è condizionato e non ripete richieste (`28§5.3`, D-MB.3)
+- [ ] `Track.mbid` (recording), `Artist.mbid` e `Track.isrc` sono persistiti **solo** a match univoco, e **non sovrascrivono** valori già presenti (`28§9.1`)
+- [ ] `Track.genres` è popolato dai generi del **recording** con soglia di voti, **unito** ai generi esistenti e senza sovrascriverli (`28§8`)
+- [ ] `Album.mbid` è un **release** MBID, scelto per corrispondenza di titolo; resta `null` quando non c'è corrispondenza (`28§7`)
+- [ ] `rekey()` promuove anche **`mbid:` → `isrc:`** (`28§9.4`, D-MB.10)
+- [ ] **Nessuna tabella nuova**: il positivo sta nei campi, il negativo in un cursore in `settings` con TTL e cap; **nessuna query persistita** (`28§10`)
+- [ ] Il rate limit è **1 req/s** (limiter già consegnato); il **503** con `Retry-After` è rispettato e non scrive il cursore negativo (`28§12`)
+- [ ] `PrivacySettings.enrichMetadata` è rispettato in tutte le forme: zero uscite, zero scritture, **zero letture** della cache (`28§11.2`)
+- [ ] Il consumo di rete è limitato all'host dichiarato (`https://musicbrainz.org`): nessun altro host, nessun proxy (`28§11.5`)
+- [ ] Il ramo AcousticBrainz riceve l'MBID quando il lookup ha prodotto un match (`21§7.1`, `28§13.1`)
+- [ ] I test coprono almeno i **22 casi minimi** con i mock delle API esterne, **mai** chiamate reali (`28§16.2`)
+
+## Task
+
+- [ ] T4.2.1 — Il tipo `MusicBrainzLookupProvider` e i tipi della risposta (`packages/core/src/enrichment/types.ts`)
+- [ ] T4.2.2 — Il provider: query builder, search, filtro lato client, lookup, mapping (`packages/core/src/enrichment/musicbrainz.ts`)
+- [ ] T4.2.3 — La persistenza read-merge-write su `Track`/`Artist`/`Album` + guardia sul conflitto
+- [ ] T4.2.4 — Il cursore `musicbrainz.cursor` in `settings` (TTL 30 giorni, cap 5.000, eviction FIFO)
+- [ ] T4.2.5 — Il delta di `rekey()` (`mbid:` → `isrc:`)
+- [ ] T4.2.6 — L'integrazione: il ramo lookup **prima** del ramo AcousticBrainz + il job con i tre trigger
+- [ ] T4.2.7 — I mock e i fixture (`fixtures/api-mocks/musicbrainz/`)
+- [ ] T4.2.8 — I test (unit, integrazione, property-based sul matching)
+- [ ] T4.2.9 — L'implementazione HTTP del client (fetch) e la **CSP allineata**: `connect-src` con `https://musicbrainz.org` esplicito e **senza wildcard** (`28§2.10`, `28§11.5`), con il test della CSP aggiornato
+- [ ] T4.2.10 — Le chiavi i18n `enrichment.musicbrainz.*` in `it`/`en`
+
+## Decisioni ratificate (vincolanti)
+
+Le **quattordici** D-MB.1…D-MB.14 sono in `docs/28-MUSICBRAINZ-LOOKUP.md` §3, ciascuna con l'alternativa scartata: host canonico `musicbrainz.org/ws/2` · due richieste per brano · query a due clausole con fallback · matching lato client e «in ambiguità nessun match» · normalizzazione unica (`dedup.normalizeName`) con folding dei diacritici · ISRC che non sovrascrive · generi dal recording con soglia di voti · `Album.mbid` = release per corrispondenza di titolo · nessuna tabella nuova · delta di `rekey()` · rete diretta senza proxy · 1 req/s e 503 rispettato · il lookup prima del ramo AcousticBrainz · guardia sul conflitto di MBID.
+
+## Spec
+
+`docs/28-MUSICBRAINZ-LOOKUP.md` (v1.0 🟢 APPROVED, Sessione 111, issue #339) · `docs/02-DATA-SCHEMA.md` §3.3, §5, §6 · `docs/05-ARCHITECTURE.md` §6, §6.4 · `docs/09-PRIVACY-SECURITY.md` §3.3, §4 · `docs/12-DEVOPS.md` §2.1 · `docs/14-GLOSSARY.md` (MBID) · `docs/21-AUDIO-FEATURES.md` §7.1, §10, §11
+
 
 
 ===== FILE: docs/state/stories/5.1-privacy-spec-finale.md =====
@@ -29335,7 +29547,7 @@ Specifica: `19-GEO-CONTEXT.md` v1.0 🟢 APPROVED §2, §7.1 · `13-ADR/0009-loc
 
 # 02 — Schema Dati Unificato (eseguibile)
 
-> Status: 🟢 APPROVED · Versione 1.8 · Sessione 107 (2026-11-09)
+> Status: 🟢 APPROVED · Versione 1.9 · Sessione 111 (2026-12-04)
 > Vincolante per: adapter (03), analisi (04), db (core/db), test (10)
 
 ---
@@ -29432,7 +29644,7 @@ nullable, e hanno una provenance esplicita).
       albumId: string | null;
       durationMs: number | null;
       isrc: string | null;
-      mbid: string | null;     // MusicBrainz Recording ID
+      mbid: string | null;     // MusicBrainz **Recording** ID (mai un release — vedi la nota sotto)
       explicit: boolean | null;
       genres: string[];        // popolato da enrichment (MusicBrainz) o dall'adapter
       /** URL immagine di copertina (lato). vedi §11 fonti */
@@ -29446,7 +29658,7 @@ nullable, e hanno una provenance esplicita).
     export interface Artist {
       id: string;
       name: string;
-      mbid: string | null;
+      mbid: string | null;           // MusicBrainz **Artist** ID
       genres: string[];        // popolato da enrichment (MusicBrainz) o dall'adapter
       platformIds: Partial<Record<PlatformId, string>>;
       listenCount: number;
@@ -29456,13 +29668,25 @@ nullable, e hanno una provenance esplicita).
       id: string;
       name: string;
       artistId: string;
-      mbid: string | null;
-      upc: string | null;
+      mbid: string | null;           // MusicBrainz **Release** ID (v1.9) — mai recording, mai release-group
+      upc: string | null;            // non popolato dalla Story 4.2: la risposta del lookup non lo contiene (28§7.3)
       releaseDate: string | null;   // 'YYYY' | 'YYYY-MM' | 'YYYY-MM-DD'
       /** URL immagine di copertina album (lato). vedi §11 fonti */
       artworkUrl: string | null;
       platformIds: Partial<Record<PlatformId, string>>;
     }
+
+> **I tre MBID non sono interscambiabili** (`28-MUSICBRAINZ-LOOKUP.md` §7, v1.0 🟢 APPROVED):
+> `Track.mbid` è il **recording** (il brano), `Artist.mbid` l'**artista**, `Album.mbid` il
+> **release** (l'edizione dell'album). Il ramo Cover Art Archive chiama
+> `GET https://coverartarchive.org/release/{mbid}`: **un recording MBID non identifica un
+> release**, e la richiesta riceve un 404 (`24§2`, `28§2.7`). La Story 4.2 popola
+> `Album.mbid` con il release **scelto per corrispondenza di titolo** con l'album locale
+> (D-MB.8): senza corrispondenza `Album.mbid` resta `null` — mai un dato inventato.
+>
+> `Album.upc` resta **non popolato**: la risposta del lookup del recording non contiene
+> l'UPC del release (`28§7.3`), e una richiesta aggiuntiva sul release non giustifica
+> il costo del rate limit (1 req/s, `28§12`).
 
 ### 3.4 AudioFeatures
 
@@ -29790,6 +30014,11 @@ applica queste regole:
 - **priorità DEDUP-1 su DEDUP-2**: con ISRC e MBID presenti vince l'ISRC, che
   è normalizzato in **maiuscole** per coincidere con la chiave che calcola la
   pipeline (`isrc:<ISRC upper>`);
+- **promozione anche da `mbid:`** (v1.9, `28§9.4`, D-MB.10): la promozione
+  post-enrichment esiste **sia** dalle chiavi `fuzzy:` **sia** dalle chiavi
+  `mbid:`. Prima la seconda non esisteva, e una track già `mbid:` che riceveva
+  l'ISRC dal lookup MusicBrainz restava in DEDUP-2 pur avendo l'ISRC — un
+  identificativo forte che la dedup non usava;
 - **atomicità**: l'operazione è interamente in una transazione Dexie (MIG-1): o
   la promozione avviene tutta, o non avviene;
 - **sopravvivenza deterministica**: sopravvive la track **più vecchia** (primo
@@ -30002,6 +30231,8 @@ Il campo `artworkUrl` su Track/Album (§3.3) **non è popolato dall'import**: l'
 | 1.6 | Sessione 57 (2026-10-27, issue #172) | **Story 1.5 ratificata** (`20-SCROBBLING-HUB.md` v1.0 🟢 APPROVED): **§3.8** — `scrobbleHubs` passa da `PlatformId[]` al **tipo dedicato** `ScrobbleHubId` (`'lastfm' \| 'listenbrainz'`), con la semantica del toggle (default `[]`, consenso per-hub indipendente dagli altri toggle, revoca che svuota la coda del hub, configurazione per-utente in `settings`); **§6.2 (nuova)** — tabella `scrobbleOutbox` nello schema Dexie **v5** (PK `hub\|eventKey`, indice per `hub`/`status`/`createdAt`/`nextAttemptAt`, payload senza segreti, write-ahead `in_flight`), con la garanzia di idempotenza per costruzione (G-SH.1) e il caso residuo dichiarato (doppio scrobble possibile, mai una perdita). Migrazione **non distruttiva** (MIG-1). Il tipo `ScrobblePayload` e il contratto `ScrobbleSink` sono in `05§4.2` (ADR-0011 🟢 v1.0) |
 | 1.7 | Sessione 68 (2026-10-31, issue #205) | **Story 1.6 — fondazione geo e contesto di ascolto** (`19-GEO-CONTEXT.md` v1.0 🟢 APPROVED): **§3.2** — tre campi derivati `city` / `citySource` / `cityConfidence` su `ListenEvent` (la città è una *stima* L2, non un fatto: la derivazione è la Story 4.4); **§3.8** — `PrivacySettings` con i toggle `retainCountry` (default **true**: il paese è derivato e non identificativo, decisione del project owner sull'issue #108), `retainCity` (default false), `retainDeviceType` (default true), `retainDeviceDetail` (default false: la stringa grezza del provider è identificante) e `deriveContext` (default true), con la semantica dichiarata che **il `country` è conservato indipendentemente da `retainIp`**; **§3.10 (nuova)** — `ContextPeriod` con la tassonomia vincolante `CONTEXT_KINDS` (`home`, `work`, `commute`, `car`, `travel`, `away`, `unknown`), il verdetto utente (`status` + `userLabel`) e la soglia 0.5 (E19); **§6.3 (nuova)** — tabella `contexts` nello schema Dexie **v6** (tabella derivata, ricostruibile con `recompute()`, MIG-2) con migrazione non distruttiva che azzera i campi città sugli ascolti esistenti; **§7** — MIG-5: il ricalcolo del contesto è **esplicito** e non azzera i campi già persistiti (E20) |
 | 1.8 | Sessione 107 (2026-11-09, issue #242) | **Story 4.3 — artwork enrichment** (`24-ARTWORK-ENRICHMENT.md` v1.0 🟢 APPROVED): **§11** riscritta sulla cascata **ratificata** — **iTunes → Cover Art Archive → placeholder** (D-24.2: il ramo **Spotify Web API non esiste**, perché il progetto non ha OAuth per Spotify e gli export non contengono URL di copertina); iTunes con match esatto e `artworkUrl100 → 600` (D-24.4), Cover Art Archive solo con `mbid` (404 ⇒ `not_found`, 429 ⇒ nessun retry), placeholder deterministico reso come **data URI SVG** (mai rete, D-24.6). Le regole di persistenza sono allineate al codice: l'arricchimento è un **job in coda dopo l'import** (l'import continua a scrivere `null`) e il tracciato dei tentativi falliti sta in un **cursore in `settings`** (`artwork.cursor`), **non** in una migrazione dello schema (D-24.3). **§10** — nota: l'arricchimento artwork **non** ha richiesto migrazioni (lo schema Dexie corrente resta quello di §6). Nessuna modifica a interfacce, regole DEDUP (§5) o schema Dexie (§6) |
+| 1.9 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED): **§3.3** — la semantica dei tre MBID è dichiarata e non è più implicita: `Track.mbid` è il **recording**, `Artist.mbid` l'**artista**, `Album.mbid` il **release** (il ramo Cover Art Archive chiama `/release/{mbid}`: un recording MBID non identifica un release e la richiesta riceve un 404 — `24§2`, `28§2.7`); `Album.mbid` viene popolato dalla 4.2 con il release **scelto per corrispondenza di titolo** con l'album locale (D-MB.8), e resta `null` senza corrispondenza; `Album.upc` **non** è popolato (la risposta del lookup non lo contiene, `28§7.3`). **§5** — la promozione post-enrichment esiste **anche dalle chiavi `mbid:`**, non solo dalle `fuzzy:` (D-MB.10): prima, una track già `mbid:` che riceveva l'ISRC dal lookup restava in DEDUP-2 pur avendo l'ISRC. Nessuna modifica a interfacce oltre i commenti di semantica né allo schema Dexie (§6): la 4.2 **non** introduce tabelle (il positivo vive nei campi, il negativo in un cursore in `settings`, D-MB.9)
+
 
 
 ===== FILE: docs/03-ADAPTERS/SPEC-TEMPLATE.md =====
@@ -32761,8 +32992,8 @@ appartengono a `04`.
 # 05 — Architettura Tecnica
 
 > Status: 🟢 APPROVED
-> Versione: 1.6
-> Ultima modifica: Sessione 107 (2026-11-09) — §6.3 Arricchimento artwork: la pipeline ha due rami distinti (audio features e artwork) e il ramo artwork applica la cascata ratificata **iTunes → Cover Art Archive → placeholder** (D-24.2, D-24.3, D-24.4, D-24.6) (issue #242)
+> Versione: 1.7
+> Ultima modifica: Sessione 111 (2026-12-04) — §6.4: il ramo di arricchimento **metadati** (lookup MusicBrainz) è specificato e ratificato, e va **prima** del ramo AcousticBrainz, che ha bisogno dell'MBID (issue #339)
 > ADR collegati: 0001-pwa-first, 0002-local-first, 0003-adapter-pattern, 0005-sync-cloud (Fase 2), 0010-remote-source-adapter (🟢 APPROVED v1.0), 0011-scrobble-sink (🟢 APPROVED v1.0)
 
 ---
@@ -33063,12 +33294,13 @@ L'arricchimento **non blocca mai l'import**: se Essentia o AB falliscono, si cad
 
 ### 6.3 Arricchimento artwork
 
-La pipeline di arricchimento ha **due rami distinti**, che condividono la disciplina della coda (§6.1) ma non i dati:
+La pipeline di arricchimento ha **tre rami distinti**, che condividono la disciplina della coda (§6.1) ma non i dati:
 
 | Ramo | Dato | Specifica |
 |------|------|-----------|
 | **Audio features** | `AudioFeatures` (valence, energy, bpm, …) | `21-AUDIO-FEATURES.md` (v1.1 🟢 APPROVED) |
 | **Artwork** | `Track.artworkUrl` / `Album.artworkUrl` | `24-ARTWORK-ENRICHMENT.md` (v1.0 🟢 APPROVED) |
+| **Metadati (lookup MusicBrainz)** | `Track.mbid`, `Track.isrc`, `Track.genres`, `Artist.mbid`, `Album.mbid` | `28-MUSICBRAINZ-LOOKUP.md` (v1.0 🟢 APPROVED) |
 
 Il resolver (`packages/core/src/enrichment/artwork.ts`) applica la cascata **iTunes → Cover Art Archive → placeholder**:
 
@@ -33088,6 +33320,24 @@ Vincoli dichiarati:
 - **Cache**: si salva l'URL (o il data URI), non i byte (D-24.6); per gli album la deduplicazione avviene per `albumId`
 
 La specifica completa (contratti, persistenza, privacy, CSP, test) è **`24-ARTWORK-ENRICHMENT.md` (v1.0 🟢 APPROVED)**; l'implementazione è la Story 4.3 (Sessione 107, issue #242, PR #326).
+
+### 6.4 Arricchimento metadati: il lookup MusicBrainz
+
+Il terzo ramo è il **lookup MusicBrainz**: cerca il brano per titolo + artista e ne scrive gli
+identificativi e i generi — `Track.mbid` (recording), `Artist.mbid`, `Track.isrc`,
+`Track.genres` — e, con il release scelto per corrispondenza di titolo, anche `Album.mbid`
+(release) e `Album.releaseDate`. La specifica è **`28-MUSICBRAINZ-LOOKUP.md` (v1.0 🟢
+APPROVED)**; l'implementazione è la Story 4.2 (issue #245).
+
+| Aspetto | Valore | Fonte |
+|---------|--------|-------|
+| **Ordine** | **prima** del ramo AcousticBrainz: quel ramo ha bisogno di un recording MBID e senza l'MBID non parte mai (`21§7.1`) | `28§13.1` |
+| **Trigger** | gli stessi tre della coda (`on-import`, `on-demand`, `scheduled`), concurrency 1, budget 5 min/giorno, **mai bloccante** per l'import | `05§6.1`, `28§13.2` |
+| **Rete** | **due** richieste per brano (search + lookup), **1 req/s** per IP: il limiter MusicBrainz già consegnato non va riscritto, e il rifiuto è un **503** con `Retry-After` | `28§5.1`, `28§12.3` |
+| **Cache** | **nessuna tabella nuova**: il risultato positivo vive nei campi del brano, il negativo in un cursore in `settings` (`musicbrainz.cursor`, TTL 30 giorni) | D-MB.9, `28§10` |
+| **Cosa esce** | solo il **titolo e l'artista** del brano: mai il nome dell'album, mai gli ascolti, mai l'IP | `28§11.1`, `09§3.3` |
+| **Toggle** | `PrivacySettings.enrichMetadata` è il primo check: con il toggle spento zero uscite, zero scritture, **zero letture** della cache | `21§10.4`, `28§11.2` |
+| **CSP** | un solo host: `https://musicbrainz.org` (la CORS è aperta ⇒ nessun proxy) | `28§11.5`, `12§2.1` |
 
 ## 7. Analysis engine
 
@@ -33360,6 +33610,8 @@ Una migration che fallisce **non corrompe il DB**: la transazione Dexie fa rollb
 | 1.4 | Sessione 62 (2026-10-28, issue #187) | **§6 Pipeline di arricchimento** allineata alla spec `21-AUDIO-FEATURES.md` (v1.0 🟢 APPROVED): la fonte del preview audio per Essentia.js è dichiarata (**iTunes Search API**, D-AF.1: i preview di Spotify non esistono più per le app nuove e quelli di Apple Music costano 99 $/anno); i classification head sono **DEAM** con normalizzazione [1,9] → [0,1] (D-AF.3); AcousticBrainz fornisce classi `mood_*` e **non** `valence`/`energy`, che sono quindi **derivati** (D-AF.8); il fallback euristico **non alimenta il mood tracker** (D-AF.4): il layer di analisi legge solo `source ∈ {essentia, acousticbrainz, manual}`. **§9**: il modulo `enrichment/` è annotato come porte + orchestratore puri (**no React**: `§9.2` vieta React nel core, e React Query resta nel web — D-AF.5). **§8**: la riga delle audio features rimanda alla spec |
 | 1.5 | Sessione 65 (2026-10-30, issue #193) | **§6 Pipeline di arricchimento** allineata all'emendamento della **D-A.6** ratificato dal project owner: il fallback **mood-by-genre non esiste**. Il punto 5 della cascata non dice più che "le analisi degradano a mood-by-genre" ma che le analisi basate su valence/energy **non producono insight** e che il mood tracker segnala la copertura mancante con un **warning aggregato per periodo** (`04§1.4`); la motivazione (la mappa genre→valence/energy non è ratificata in nessun documento: inventarla sarebbe il "segnale inventato" che la D-A.1 esclude) è dichiarata inline con il rimando a `04§11.1`. **§6.2**: la riga «Disattivazione» (toggle `enrichMetadata` spento) dice la stessa cosa — niente feature, niente insight — invece di citare il fallback inesistente. Il riferimento alla spec passa a `21-AUDIO-FEATURES.md` **v1.1**. Nessuna modifica alla pipeline del codice: il comportamento era già quello (D.63.4); la modifica è il **warning aggregato** |
 | 1.6 | Sessione 107 (2026-11-09, issue #242) | **§6.3 Arricchimento artwork (nuova)**: la pipeline di arricchimento ha **due rami distinti** — le audio features (`21-AUDIO-FEATURES.md` v1.1 🟢) e l'artwork (`24-ARTWORK-ENRICHMENT.md` v1.0 🟢 APPROVED, Story 4.3, Sessione 107, PR #326). Il resolver `packages/core/src/enrichment/artwork.ts` applica la cascata **ratificata** **iTunes → Cover Art Archive → placeholder**: iTunes con match esatto e `artworkUrl100 → 600` (D-24.4, 20 req/min), Cover Art Archive solo con `mbid` (1 req/s, 404 ⇒ `not_found`, 429 ⇒ nessun retry), placeholder deterministico reso come **data URI SVG** (mai rete, funziona offline, D-24.6). Il ramo **Spotify Web API non esiste** (D-24.2: nessun OAuth, gli export non contengono URL di copertina). Il tracciato dei tentativi falliti sta in un **cursore in `settings`** (`artwork.cursor`), **non** in una migrazione dello schema (D-24.3); il trigger è un job in coda dopo l'import con la disciplina di §6.1 e l'import continua a scrivere `null`; la CSP ammette `https://coverartarchive.org` (quarto host, `12§2.1`). Nessuna modifica alla pipeline delle audio features |
+| 1.7 | Sessione 111 (2026-12-04, issue #339) | **§6.4 Arricchimento metadati (nuova)**: la pipeline di arricchimento ha **tre** rami distinti — audio features (`21` v1.1 🟢), artwork (`24` v1.0 🟢) e **metadati**: il **lookup MusicBrainz**, specificato e ratificato in `28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED** (Story 4.2, issue #245). Il ramo scrive `Track.mbid` (recording), `Artist.mbid`, `Track.isrc`, `Track.genres` e, con il release scelto per corrispondenza di titolo, `Album.mbid` (release) e `Album.releaseDate`. Va eseguito **prima** del ramo AcousticBrainz, che ha bisogno dell'MBID e senza l'MBID non parte mai (`21§7.1`); due richieste per brano a **1 req/s** (il limiter già consegnato non va riscritto); **nessuna tabella nuova** (positivo nei campi, negativo in un cursore in `settings`); toggle `enrichMetadata` come primo check; un solo host in CSP (`https://musicbrainz.org`). Nessuna modifica alla pipeline delle audio features né all'artwork |
+
 
 
 ===== FILE: docs/06-UX-FLOWS-STATES.md =====
@@ -34684,7 +34936,7 @@ Libreria consigliata: `i18next` + `react-i18next`.
 
 # 09 — Privacy & Security
 
-> Status: 🟡 DRAFT · Versione 0.8 · Sessione 68 (2026-10-31, issue #205)
+> Status: 🟡 DRAFT · Versione 0.9 · Sessione 111 (2026-12-04, issue #339)
 > ⚠️ **AVVISO**: Questo documento è una bozza tecnica-legale. La privacy policy
 > (§7) DEVE essere revisionata da un professionista legale qualificato prima
 > del lancio pubblico. Questo documento non costituisce consulenza legale.
@@ -34781,7 +35033,7 @@ Definire:
 
 | Dato | Destinazione | Trigger | Contenuto inviato |
 |------|--------------|---------|-------------------|
-| Nome brano + artista | MusicBrainz / iTunes Search API | `enrichMetadata` ON | Solo stringhe titolo/artista, nessun dato utente |
+| Nome brano + artista | iTunes Search API / **`musicbrainz.org`** (lookup) | `enrichMetadata` ON | Solo stringhe titolo/artista, nessun dato utente: **mai** il nome dell'album, mai la cronologia di ascolto, mai l'IP (`28§11.1`) |
 | Recording MBID | AcousticBrainz | `enrichMetadata` ON | Solo l'identificatore della registrazione (non un dato utente) |
 | Anteprima audio 30 s | iTunes Search API | `enrichMetadata` ON | I **byte dell'audio** vengono scaricati e analizzati **in locale**: non escono e non vengono persistiti |
 | Brano + timestamp ascolto | Last.fm / ListenBrainz | `scrobbleHubs` configurato (consenso **per-hub**) | **Payload di scrobbling chiuso per costruzione** (`05§4.2` V8): `idempotencyKey`, `startedAt`, `durationMs` (opzionale), `recordingMbid` (opzionale), `isrc` (opzionale), `artistName`, `trackName`, `albumName` (opzionale). **Nessun** campo per contesto, device, IP o insight: non è una policy, è il *tipo* |
@@ -34801,7 +35053,7 @@ Definire:
 | **Database geo locale** (`.mmdb`, DB-IP Lite City) | **Non è dato personale** | File pubblico scaricato dall'utente | Sì (locale, Cache Storage) | — |
 | Inferenze mood/ere/eventi | Dati derivati (potenzialmente sensibili) | Calcolo locale | Sì (locale) | Consenso esplicito |
 | **Audio features** (valence, energy, danceability, BPM, tonalità) | Dati derivati (potenzialmente sensibili) | Calcolo locale (Essentia.js) o dataset pubblico (AcousticBrainz) o stima euristica | Sì (locale, tabella `features`) | Consenso esplicito (toggle `enrichMetadata`) |
-| **Query di ricerca per l'arricchimento** (nome brano + artista) | Dati personali | Ricerca su servizi pubblici | **No** — solo nel log di rete, senza PII | Consenso esplicito (toggle `enrichMetadata`) |
+| **Query di ricerca per l'arricchimento** (nome brano + artista) | Dati personali | Ricerca su servizi pubblici | **No** — la query **non è persistita**: nel cursore in `settings` (`musicbrainz.cursor`, `28§10.2`) sta solo una **fingerprint** a senso unico (`sha1` dei nomi normalizzati, 16 hex), **non reversibile**, che non contiene né titolo né artista in chiaro | Consenso esplicito (toggle `enrichMetadata`) |
 | Playlist e libreria | Dati personali | Export utente | Sì (locale) | Consenso esplicito |
 | Ricerche effettuate | Dati personali | Export Spotify | Sì (locale, opzionale) | Consenso esplicito |
 | Username ListenBrainz | Dati personali | Export ListenBrainz | **No** — letto da `user.json` e mai persistito | Consenso esplicito (art. 6.1.a) |
@@ -35057,8 +35309,9 @@ L2 (protocollo) a L3 (applicazione).
 | 0.4 | 2026-10-26 (issue #144) | §4: cinque righe nuove per Last.fm (username, API key, shared secret, session key `sk`, URL del proxy) — tutte locali (Dexie), mai nel bundle, mai nei log. §7.2: nota sul **proxy** — è di fiducia dell'utente, vede la sua API key, e l'import da file ne evita l'esposizione |
 | 0.5 | 2026-10-27 (issue #172) | **Story 1.5 — percorso di scrittura ratificato** (`20-SCROBBLING-HUB.md` v1.0 🟢 APPROVED, `05§4.2` ADR-0011 🟢 v1.0): §3.3 — la riga "Brano + timestamp ascolto" dichiara il **payload esatto** e il fatto che sia **chiuso per costruzione** (nessun campo per contesto, device, IP o insight: `retainIp` non è applicabile alla scrittura); §4 — tre righe nuove (payload di scrobbling, coda `scrobbleOutbox`, User Token e `sk` **in scrittura**) e una nota che chiarisce dove stanno i segreti (storage locale, mai nel payload né nei log) e cosa succede alla coda quando il consenso viene revocato. Header allineato (era fermo a v0.2 dal Sessione 6, mentre il changelog era già alla 0.4) |
 | 0.6 | 2026-10-28 (issue #187) | Allineata alla spec `21-AUDIO-FEATURES.md` (v1.0 🟢 APPROVED): §3.1 il diagramma del flusso di rete non cita più **FreqBlog** (provider mai esistito, già rimosso da `02§3.4` e dalla CSP) ma i tre host reali (MusicBrainz, iTunes Search API, AcousticBrainz), e dichiara che l'anteprima audio di 30 s viene **analizzata in locale e non persiste**; §3.3 le tre righe di "cosa esce" (query per nome brano + artista, MBID, anteprima audio elaborata in locale); §4 le due righe mancanti dell'inventario (**audio features** e **query di ricerca** per l'arricchimento); §7.4 il testo pubblico della privacy policy aggiorna i servizi e dichiara il trattamento locale dell'anteprima. La riga **0.1** ("Prima versione completa") è stata riposizionata **in cima** alla tabella: era stata appesa fra la 0.4 e la 0.5 |
-| 0.8 | Sessione 68 (2026-10-31, issue #205) | **Story 1.6 — fondazione geo e contesto di ascolto**: §4 — la riga «Tipo dispositivo» dichiara il toggle etainDeviceType (default **true**: 8 valori granulari, nessun identificativo) e nasce la riga «**Stringa del dispositivo**» (deviceDetail, es. «iPhone di Mario»): dato **identificante**, quindi **opt-in** (etainDeviceDetail, default **false**) — prima era conservato senza consenso. Il country resta derivato e conservato indipendentemente da etainIp (opzione A, issue #108), ma il toggle etainCountry (default **true**) lo dichiara esplicitamente |
 | 0.7 | Sessione 67 (2026-10-30, issue #201) | **Story 1.6 ratificata** (`19-GEO-CONTEXT.md` v1.0 🟢 APPROVED): §3.1 — la nota sulla derivazione della **città** (derivata dall'IP prima dello scarto, conservata solo come dato derivato, condizionata al database MMDB scaricato on-demand, sempre stimata); §4 — tre righe di inventario nuove (`city`/`citySource`/`cityConfidence`, `ContextPeriod` con l'etichetta dell'utente, database geo locale che **non è dato personale**); §7.2 — il paragrafo pubblico sulla città stimata e sul suo essere «circa *X*». |
+| 0.8 | Sessione 68 (2026-10-31, issue #205) | **Story 1.6 — fondazione geo e contesto di ascolto**: §4 — la riga «Tipo dispositivo» dichiara il toggle `retainDeviceType (default **true**: 8 valori granulari, nessun identificativo) e nasce la riga «**Stringa del dispositivo**» (deviceDetail, es. «iPhone di Mario»): dato **identificante**, quindi **opt-in** (`retainDeviceDetail, default **false**) — prima era conservato senza consenso. Il country resta derivato e conservato indipendentemente da `retainIp (opzione A, issue #108), ma il toggle `retainCountry (default **true**) lo dichiara esplicitamente |
+| 0.9 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED): §3.3 — la riga «Nome brano + artista» dichiara la destinazione del lookup (`musicbrainz.org`) e ciò che **non** esce: mai il nome dell'album, mai la cronologia, mai l'IP (`28§11.1`); §4 — la riga «Query di ricerca per l'arricchimento» dice ora che la query **non è persistita** e che nel cursore in `settings` (`musicbrainz.cursor`) sta solo una **fingerprint** a senso unico (sha1 dei nomi normalizzati, 16 hex), non reversibile (`28§10.2`): la riga precedente diceva «solo nel log di rete», che era vero ma non diceva che cosa resta **in locale**. **Riparata anche la riga 0.8**, spezzata da quattro caratteri CR sciolti che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la riga della tabella non era renderizzabile. Le righe 0.6, 0.8 e 0.7 sono state riordinate per versione (l'ordine della tabella dei changelog è parte del formato) |
 
 
 
@@ -35261,7 +35514,7 @@ Ogni bug fixato deve avere un test di regressione. Il test va aggiunto al fixtur
 
 # 11 — Backlog Strutturato
 
-> Status: 🟢 APPROVED · Versione 1.6.39 · Sessione 109 (2026-12-04, spec 4.2) · l'**EPIC 3** (UI) ha **chiuso il percorso end-to-end**: la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77 — schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app), la **3.2** (Ricordi + Share, Sessione 97 — schermata ⑪ e ShareSheet ⑫, card 1080×1350 su canvas, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103 — schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104 — il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'app non è più solo onboarding: la scelta fra onboarding e app è legata ai **dati**. L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Restano la **5.2/5.1** (export e purge, privacy), il **lookup MusicBrainz** (4.2, P2) e la **6.1** (upgrade stack, post-implementazione). Il buco rilevato il 2026-11-02 — i **motori di analisi dell'EPIC 2 scritti e testati in core ma mai eseguiti dall'app** — è **chiuso**: la **2.5** (collegamento del pipeline di analisi all'app) è **mergata in `main`** (issue #266, PR #295, merge `265fa50`). Fuori perimetro e dichiarato: la **session segmentation** (`04§2`) e il **pattern analyzer** (`04§4`)
+> Status: 🟢 APPROVED · Versione 1.6.40 · Sessione 111 (2026-12-04, ratifica della spec 4.2) · l'**EPIC 3** (UI) ha **chiuso il percorso end-to-end**: la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77 — schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app), la **3.2** (Ricordi + Share, Sessione 97 — schermata ⑪ e ShareSheet ⑫, card 1080×1350 su canvas, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103 — schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104 — il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'app non è più solo onboarding: la scelta fra onboarding e app è legata ai **dati**. L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Restano la **5.2/5.1** (export e purge, privacy), il **lookup MusicBrainz** (4.2, P2) e la **6.1** (upgrade stack, post-implementazione). Il buco rilevato il 2026-11-02 — i **motori di analisi dell'EPIC 2 scritti e testati in core ma mai eseguiti dall'app** — è **chiuso**: la **2.5** (collegamento del pipeline di analisi all'app) è **mergata in `main`** (issue #266, PR #295, merge `265fa50`). Fuori perimetro e dichiarato: la **session segmentation** (`04§2`) e il **pattern analyzer** (`04§4`)
 > Formato: Epic → Story → Task con acceptance criteria verificabili
 
 ---
@@ -35845,18 +36098,27 @@ Consegnato: il nastro (`apps/web/src/components/ContextRibbon.tsx`) con un segme
 
 ### Story 4.2 — MusicBrainz lookup `[PHASE-2]` `[AREA:enrichment]` `[PRI:I]` `[SIZE:M]`
 
-**Stato**: 🟡 **IN LAVORAZIONE — specifica scritta** (Sessione 109, issue **#331**): la specifica dedicata `docs/28-MUSICBRAINZ-LOOKUP.md` è **v0.1 🟡 DRAFT**. Le **quattordici decisioni** D-MB.1…D-MB.14 sono chiuse come proposte e **vanno ratificate** (il merge della PR di ratifica, come per `21` e `20`). Finché la spec non è 🟢 APPROVED la story **non è implementabile**: l'issue di implementazione **#245** resta `needs-spec`.
+**Stato**: ⬚ **IMPLEMENTABILE** — la specifica dedicata `docs/28-MUSICBRAINZ-LOOKUP.md` è **v1.0 🟢 APPROVED** (ratificata dal project owner nella Sessione 111, issue **#339**): le **quattordici decisioni** D-MB.1…D-MB.14 sono **ratificate** e quindi vincolanti, e gli acceptance criteria sono quelli **riscritti e ratificati** in `28§17` (i tre originali, non verificabili, sono superati). L'issue di implementazione **#245** è `agent-ready`.
 
 **Descrizione**: Popolare il catalogo con gli identificativi MusicBrainz: il **recording MBID** e l'**ISRC** del brano, il **release MBID** dell'album e i **generi**. È ciò che permette alla dedup di salire da `fuzzy:` a `isrc:`/`mbid:` (`02§5`), al ramo AcousticBrainz della pipeline audio di partire (`21§7.1`) e alla firma delle ere di avere una distribuzione di generi (`04§5`). **Non** è più il prerequisito dell'artwork: la cascata iTunes → Cover Art Archive → placeholder funziona anche senza MBID (D-22.4).
 
-**Acceptance criteria** (originali; la versione **riscritta e verificabile** è in `docs/28-MUSICBRAINZ-LOOKUP.md` §17, da applicare alla ratifica):
-- [ ] Lookup per track name + artist
-- [ ] Cache locale MBID
-- [ ] Rispetto rate limit MB (1 req/s)
+**Acceptance criteria** (ratificati, `28§17` — sono la fonte della verità; i tre originali erano non verificabili e sono superati):
+- [ ] Il lookup cerca per **titolo + artista** e sceglie il brano solo con **criterio lato client** (titolo normalizzato identico ∧ artista normalizzato identico ∧ durata ±2 s ∧ `score ≥ 95`); in caso di **ambiguità non sceglie** e dichiara `ambiguous`
+- [ ] La query a due clausole ha il **fallback** a una sola clausola quando la risposta è vuota; il fallback è condizionato e non ripete richieste
+- [ ] `Track.mbid` (recording), `Artist.mbid` e `Track.isrc` sono persistiti **solo** a match univoco, e **non sovrascrivono** valori già presenti
+- [ ] `Track.genres` è popolato dai generi del **recording** con soglia di voti, **unito** ai generi esistenti e senza sovrascriverli
+- [ ] `Album.mbid` è un **release** MBID, scelto per corrispondenza di titolo; resta `null` quando non c'è corrispondenza
+- [ ] `rekey()` promuove anche **`mbid:` → `isrc:`**
+- [ ] **Nessuna tabella nuova**: il positivo sta nei campi, il negativo in un cursore in `settings` con TTL e cap; **nessuna query persistita**
+- [ ] Il rate limit è **1 req/s** (limiter già consegnato); il **503** con `Retry-After` è rispettato e non scrive il cursore negativo
+- [ ] `PrivacySettings.enrichMetadata` è rispettato in tutte le forme: zero uscite, zero scritture, **zero letture** della cache
+- [ ] Il consumo di rete è limitato all'host dichiarato (`https://musicbrainz.org`): nessun altro host, nessun proxy
+- [ ] Il ramo AcousticBrainz riceve l'MBID quando il lookup ha prodotto un match (`21§7.1`)
+- [ ] I test coprono almeno i **22 casi minimi** con i mock delle API esterne, **mai** chiamate reali
 
-**Spec**: **`docs/28-MUSICBRAINZ-LOOKUP.md`** (v0.1 🟡 DRAFT, Sessione 109, issue #331) · `02-DATA-SCHEMA.md` §3.3, §5, §6 · `05-ARCHITECTURE.md` §6 · `09-PRIVACY-SECURITY.md` §3.3, §4 · `21-AUDIO-FEATURES.md` §7.1, §10, §11 · `24-ARTWORK-ENRICHMENT.md` §2
+**Spec**: **`docs/28-MUSICBRAINZ-LOOKUP.md`** (v1.0 🟢 APPROVED, Sessione 111, issue #339) · `02-DATA-SCHEMA.md` §3.3, §5, §6 · `05-ARCHITECTURE.md` §6, §6.4 · `09-PRIVACY-SECURITY.md` §3.3, §4 · `12-DEVOPS.md` §2.1 · `14-GLOSSARY.md` (MBID) · `21-AUDIO-FEATURES.md` §7.1, §10, §11 · `24-ARTWORK-ENRICHMENT.md` §2
 
-**Issue**: **#331** (specifica, in corso) · **#245** (implementazione, `needs-spec` fino alla ratifica)
+**Issue**: **#339** (ratifica della spec, chiusa) · **#331** (stesura, chiusa) · **#245** (implementazione, `agent-ready`)
 
 ---
 
@@ -35993,7 +36255,7 @@ Quando un agente arriva sul repo, deve **tentare** le story in questo ordine di 
 16. **4.3** Artwork enrichment — **completata** (Sessione 107, issue #242, PR #326 merged `c277aba`, 2026-11-09): l'ancora visiva del diario, e il moltiplicatore delle story vicine (colore dell'era, card condivisibile, lettura del mood). **Non dipende più dal lookup MusicBrainz** (D-22.4) e **non usa Spotify**: la cascata ratificata è **iTunes → Cover Art Archive → placeholder** (D-24.2), con il cursore `artwork.cursor` in `settings` al posto di una migrazione (D-24.3). Dettagli: `docs/state/stories/4.3-artwork-enrichment.md`
 17. **3.2, 3.3, 3.5** UI — la **3.1** (Home + Timeline) è **completata** (Sessione 77, issue #233), la **3.4** (nastro contesto) pure (Sessione 76, issue #231) e la **3.2** (Ricordi + Share) **completata** (Sessione 97, issue #241: il feed ⑪, il ShareSheet ⑫, la card 1080×1350 su canvas e il capitolo HTML autonomo — un **capitolo statico**, mai un dump del database — e il tagging manuale). Restano la **3.3** (Esplora + Analisi: insight **in prosa**, non un grafico in più) e la **3.5** (anteprima/demo in onboarding): le due chiudono il percorso end-to-end. La 3.3 consuma l'output della **2.5**
 18. **5.2, 5.1** privacy — nell'ordine **5.2 → 5.1**: export e purge sono l'atto di fiducia che rende vera la promessa della privacy (pulsanti **prominenti**, non nascosti in un menu), la pagina «Come trattiamo i tuoi dati» ne è la traduzione in linguaggio utente (D-22.7)
-19. **4.2** Lookup MusicBrainz — **P2**: utile per la precisione dei metadati, non per l'esperienza; non è più il prerequisito dell'artwork (D-22.4). **La specifica è scritta** (`docs/28-MUSICBRAINZ-LOOKUP.md` v0.1 🟡 DRAFT, Sessione 109, issue #331) e **va ratificata**: le 14 decisioni D-MB.1…D-MB.14 sono chiuse come proposte
+19. **4.2** Lookup MusicBrainz — **P2**: utile per la precisione dei metadati, non per l'esperienza; non è più il prerequisito dell'artwork (D-22.4). **La specifica è ratificata** (`docs/28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**, Sessione 111, issue #339): le 14 decisioni D-MB.1…D-MB.14 sono **vincolanti** e l'implementazione (issue **#245**) è `agent-ready`
 20. **6.1** Upgrade stack a ultime major — **solo al termine dell'implementazione** (D.10.2): non blocca le fasi 0-5
 
 **Regola di selezione per agenti paralleli (ADR-0006)**: l'ordine sopra è l'ordine di **tentativo**, non una scelta automatica. Un agente lavora la prima story dell'ordine che sia **libera** — issue `agent-ready` senza label `in-progress` (o con claim stantio oltre le 12h). Se la prima è già claimata da un altro agente, passa alla successiva. La procedura obbligatoria — claim, riverifica, cascata, TTL — è definita in `AGENTS.md` §"🎫 Presa in carico delle story (claim)". **Nessuna selezione di story avviene senza quella procedura.**
@@ -36098,7 +36360,8 @@ Ogni story deve avere label GitHub:
 
 
 | 1.6.37 | Sessione 104 (2026-11-06, issue #270) | **Story 3.5 implementata** (anteprima e modalità demo in onboarding): la CTA «Scopri come funziona» sul primo passo dell'onboarding apre il **diario di esempio** — il fixture `fixtures/demo-user.json` (75 album + 200 feature deterministiche) caricato in un **database separato** (`life-soundtrack-demo`), senza scritture nel database dell'utente e con uscita che lo cancella. La schermata è la **stessa Home** (nessun renderer parallelo) con un banner dichiarativo; il **reveal** post-import mostra le prime righe della timeline reale (≥3) e l'anno calcolato dal span dei dati. **19 test** nuovi (10 in `@ls/core`, 9 in `@ls/web`) e i18n IT/EN per le 12 chiavi nuove. Documenti allineati: `06-UX-FLOWS-STATES.md` v0.7, `07-UI-SPEC.md` v0.4, `08-COPY-I18N.md` v0.16, `10-TESTING.md` v1.3, `18-DEV-LOG.md` v2.32 (§55), `docs/state/stories/3.5-anteprima-onboarding-demo.md` e `docs/state/sessions/104-story-3-5-anteprima-demo.md`. *(Riga recuperata in questa sessione: l'header dichiarava v1.6.37 ma la riga di changelog mancava — drift chiuso insieme alla 1.6.38)* |
-| 1.6.39 | Sessione 109 (2026-12-04, issue #331) | **Story 4.2 — la specifica dedicata è scritta** (`docs/28-MUSICBRAINZ-LOOKUP.md` **v0.1 🟡 DRAFT**): la sezione Story 4.2 passa da «tre acceptance criteria generici» a una sezione con `**Stato**:` 🟡 (spec scritta, da ratificare), `**Descrizione**`, `**Spec**:` e `**Issue**:`; i tre AC originali restano visibili e **la versione riscritta e verificabile** (11 criteri) è in `28§17`, da applicare alla ratifica. Le **14 decisioni** D-MB.1…D-MB.14 sono chiuse come proposte: host canonico `musicbrainz.org/ws/2` (l'`api.musicbrainz.org` dichiarato nella CSP non è un endpoint), **due** richieste per brano (search + lookup: la search non dà ISRC né generi), query a due clausole con **fallback** a una clausola (la clausola `artist` può azzerare i risultati: misurato), matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, con `ambiguous` → nessun match: `score=100` per tre recording diversi è misurato), release MBID in `Album.mbid` per corrispondenza di titolo, generi dal **recording** con soglia di voti, cache **senza tabelle nuove** (positivo nei campi, negativo in `settings`), delta di `rekey()` (`mbid:` → `isrc:`), ramo lookup **prima** di AcousticBrainz, rate limit 1 req/s con il **503** di MusicBrainz e il limite dichiarato sulla `User-Agent`. La voce **#19** della lista di priorità è allineata. L'issue di implementazione **#245** resta `needs-spec`; il blocco aggregato `AGGREGATE-STORIES-*` non è stato toccato |
+| 1.6.39 | Sessione 109 (2026-12-04, issue #331) | **Story 4.2 — la specifica dedicata è scritta** (`docs/28-MUSICBRAINZ-LOOKUP.md` **v0.1 🟡 DRAFT**): la sezione Story 4.2 passa da «tre acceptance criteria generici» a una sezione con `**Stato**:` 🟡 (spec scritta, da ratificare), `**Descrizione**`, `**Spec**:` e `**Issue**:`; i tre AC originali restano visibili e **la versione riscritta e verificabile** (12 criteri) è in `28§17`, da applicare alla ratifica. Le **14 decisioni** D-MB.1…D-MB.14 sono chiuse come proposte: host canonico `musicbrainz.org/ws/2` (l'`api.musicbrainz.org` dichiarato nella CSP non è un endpoint), **due** richieste per brano (search + lookup: la search non dà ISRC né generi), query a due clausole con **fallback** a una clausola (la clausola `artist` può azzerare i risultati: misurato), matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, con `ambiguous` → nessun match: `score=100` per tre recording diversi è misurato), release MBID in `Album.mbid` per corrispondenza di titolo, generi dal **recording** con soglia di voti, cache **senza tabelle nuove** (positivo nei campi, negativo in `settings`), delta di `rekey()` (`mbid:` → `isrc:`), ramo lookup **prima** di AcousticBrainz, rate limit 1 req/s con il **503** di MusicBrainz e il limite dichiarato sulla `User-Agent`. La voce **#19** della lista di priorità è allineata. L'issue di implementazione **#245** resta `needs-spec`; il blocco aggregato `AGGREGATE-STORIES-*` non è stato toccato |
+| 1.6.40 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 — la specifica è ratificata**: `docs/28-MUSICBRAINZ-LOOKUP.md` passa da **v0.1 🟡 DRAFT** a **v1.0 🟢 APPROVED** e le **quattordici decisioni** D-MB.1…D-MB.14 diventano **vincolanti**. La sezione Story 4.2 passa da «🟡 specifica scritta, da ratificare» a **⬚ IMPLEMENTABILE**: gli **12 acceptance criteria** ratificati (`28§17`) sostituiscono i tre originali, che erano non verificabili. L'issue di implementazione **#245** passa da `needs-spec` a **`agent-ready`**. Allineati i documenti che la spec tocca: `02-DATA-SCHEMA.md` **v1.9** (§3.3 la semantica dei tre MBID: `Track.mbid` recording, `Artist.mbid` artista, `Album.mbid` **release**; §5 la promozione `rekey()` anche dalle chiavi `mbid:`), `05-ARCHITECTURE.md` **v1.7** (§6.4 il ramo di arricchimento **metadati**, prima del ramo AcousticBrainz), `09-PRIVACY-SECURITY.md` **v0.9** (§3.3 cosa esce e §4 la **fingerprint** non reversibile al posto della query), `12-DEVOPS.md` **v1.10** (§2.1 la CSP dichiarata: `https://musicbrainz.org` esplicito, via l'host che non è un endpoint e il wildcard che non copre il dominio nudo — misurato il 2026-12-04: l'host canonico **non era ammesso** e ogni chiamata sarebbe stata bloccata), `14-GLOSSARY.md` **v1.2** (voci Recording MBID / Artist MBID / **Release MBID**) e `21-AUDIO-FEATURES.md` **v1.3** (§7.1 il prerequisito del ramo AcousticBrainz diventa una specifica approvata). **Riparata anche la riga 0.8** del changelog di `09`, spezzata da quattro caratteri CR sciolti che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la riga della tabella non era renderizzabile. La voce **#19** della lista di priorità è allineata. **Allineata anche la CSP applicata** (`apps/web/src/security/csp.ts`, `hosts.ts` con la costante `MUSICBRAINZ_HOST`, il `<meta>` di `index.html` e il test `csp.test.ts`): il test confronta la `connect-src` applicata con quella dichiarata in `12§2.1` e **fallisce se divergono**, quindi la dichiarazione non si poteva correggere da sola. Il blocco aggregato `AGGREGATE-STORIES-*` non è stato toccato |
 
 
 <!-- AGGREGATE-STORIES-START -->
@@ -36324,11 +36587,13 @@ Content-Security-Policy:
   script-src 'self' 'wasm-unsafe-eval'; 
   style-src 'self' 'unsafe-inline'; 
   img-src 'self' data: https:; 
-  connect-src 'self' https://api.musicbrainz.org https://*.musicbrainz.org https://acousticbrainz.org https://audio-ssl.itunes.apple.com https://itunes.apple.com https://coverartarchive.org https://download.db-ip.com; 
+  connect-src 'self' https://musicbrainz.org https://acousticbrainz.org https://audio-ssl.itunes.apple.com https://itunes.apple.com https://coverartarchive.org https://download.db-ip.com; 
   worker-src 'self' blob:;
   frame-ancestors 'none';
 ```
 *Nota*: `'wasm-unsafe-eval'` è necessario per Essentia.js (WebAssembly). `connect-src` limita le chiamate di rete ai **provider approvati**: MusicBrainz (enrichment + bonus audio features su MBID) e, dal Sessione 62, i **quattro** host delle audio features e artwork (D-AF.9 + D-24.1). **Rimosso** `https://freqblog.com` (D.A.6: provider non più usato).
+
+**Correzione (Sessione 111, issue #339, `28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED)**: la CSP dichiarava `https://api.musicbrainz.org` e `https://*.musicbrainz.org`. Il primo **non è un endpoint** (misurato il 2026-12-04: risponde `500` e non è un host API); il secondo, per la grammatica CSP, **non copre il dominio nudo** (il wildcard `*.musicbrainz.org` matcha i sottodomini, non `musicbrainz.org`) — quindi l'host canonico dell'API, `https://musicbrainz.org/ws/2`, **non era ammesso** e ogni chiamata di lookup sarebbe stata bloccata. La dichiarazione è quindi `https://musicbrainz.org`, **esplicito e senza wildcard**: l'API è servita dal dominio nudo, e il principio del minor privilegio dice di non aprire tutti i sottodomini. **Il codice applicato è stato allineato nella stessa sessione** (`apps/web/src/security/csp.ts`, `apps/web/index.html`, costante `MUSICBRAINZ_HOST` in `hosts.ts`, test della CSP): il test `csp.test.ts` confronta la `connect-src` applicata con quella dichiarata qui e **fallisce se divergono** — la lezione imparata con la issue #196 è che **la CSP applicata e la dichiarazione devono dire la stessa cosa**, e non si può correggere una delle due da sola. Per l'implementazione della Story 4.2 il vincolo residuo è **non introdurre altri host** (`28§18`, T4.2.9).
 
 **Aggiornamento (Sessione 62, spec `21-AUDIO-FEATURES.md` v1.0 🟢 APPROVED)**: la pipeline delle audio features ha due host in più, entrambi dichiarati nella spec (D-AF.9): `https://acousticbrainz.org` per il bonus sui MBID e `https://audio-ssl.itunes.apple.com` per il **download dell'anteprima audio di 30 s**, che viene analizzata in locale e non esce dal dispositivo. Sono gli unici due host aggiunti: nessun altro servizio entra in `connect-src`.
 
@@ -39001,7 +39266,7 @@ Le regole vincolanti sono:
 
 # 14 — Glossario di Dominio
 
-> Status: 🟢 APPROVED · Versione 1.1 · Sessione 62 (2026-10-28, issue #187)
+> Status: 🟢 APPROVED · Versione 1.2 · Sessione 111 (2026-12-04, issue #339)
 > Definizioni univoche. In caso di conflitto tra un documento e questo glossario, vale questo glossario (finché non viene aggiornato).
 
 ## Termini di dominio
@@ -39026,7 +39291,10 @@ Le regole vincolanti sono:
 | Termine | Definizione |
 |---------|-------------|
 | **ISRC** | International Standard Recording Code: identificativo univoco di una *registrazione* (12 caratteri) |
-| **MBID** | MusicBrainz Identifier: UUID di un'entità MusicBrainz (recording, artist, release) |
+| **MBID** | MusicBrainz Identifier: UUID di un'entità MusicBrainz (recording, artist, release) — vedi le tre voci seguenti: **non sono interscambiabili** |
+| **Recording MBID** | MBID di un **recording** (la registrazione del brano): è il dato che identifica `Track.mbid` e che AcousticBrainz usa come chiave di lookup (`28§7`) |
+| **Artist MBID** | MBID di un **artista**: identifica `Artist.mbid` (`28§7`) |
+| **Release MBID** | MBID di un **release** (l'edizione dell'album): è il dato che il ramo Cover Art Archive chiama (`GET https://coverartarchive.org/release/{mbid}`). **Un recording MBID non identifica un release**: la richiesta riceve un 404. Da non confondere con il **release-group** (l'insieme delle edizioni) (`02§3.3`, `28§7`, `24§2`) |
 | **UPC** | Codice univoco di un *prodotto* (album/release) |
 | **canonicalKey** | Chiave di deduplicazione traccia: ISRC → MBID → fuzzy hash (regole DEDUP) |
 | **eventKey** | Chiave di idempotenza di un listen event (platform + sourceEventId o hash) |
@@ -39062,6 +39330,7 @@ Le regole vincolanti sono:
 | 0.1 | Sessione 1 | Prima versione |
 | 1.0 | Sessione 1 | 🟢 APPROVED · Versione 1.0 · Sessione 1 |
 | 1.1 | 2026-10-28 (issue #187) | **§"Termini di dominio" — voce `Audio features`**: la ratifica della spec `21-AUDIO-FEATURES.md` (v1.0 🟢 APPROVED) introduce la distinzione che il glossario non aveva: una feature è **misurata** (calcolata dal segnale audio), **derivata** (ricavata da altri predittori, es. le classi `mood_*` di AcousticBrainz) o **stimata** (euristica dai soli metadata). Solo le misurate e le derivate alimentano il mood tracker (`21§12`, D-AF.4): il fallback euristico copre il catalogo per la UI, ma è un segnale inventato e non entra nell'analisi. Header allineato (era fermo a v1.0 dalla Sessione 1) |
+| 1.2 | 2026-12-04 (issue #339) | **§"Identificatori" — i tre MBID distinti**: la ratifica della spec `28-MUSICBRAINZ-LOOKUP.md` (v1.0 🟢 APPROVED) rende necessaria la distinzione che il glossario non aveva: **recording** (la registrazione del brano → `Track.mbid`, la chiave di lookup di AcousticBrainz), **artist** (→ `Artist.mbid`) e **release** (l'edizione dell'album → `Album.mbid`, il dato che il ramo Cover Art Archive chiama con `/release/{mbid}`). I tre **non sono interscambiabili**: un recording MBID passato a quel endpoint riceve un 404 (`02§3.3`, `28§2.7`, `28§7`, `24§2`). La voce «MBID» ora rinvia alle tre voci specifiche |
 
 
 ===== FILE: docs/15-DESIGN-SYSTEM.md =====
@@ -40343,7 +40612,7 @@ Cosa l'issue di implementazione (da aprire all'approvazione di questa spec, come
 
 # 21 — Pipeline audio features (provider, privacy, stoccaggio, costi)
 
-> Status: 🟢 APPROVED · Versione 1.2 · Sessione 67 (2026-10-30)
+> Status: 🟢 APPROVED · Versione 1.3 · Sessione 111 (2026-12-04)
 > Issue: #187 (spec, ratificata) · #188 (implementazione della Story 4.1) · #196 (ratifica del terzo host della CSP) · #201 (D-AF.2: la licenza passa ad AGPL-3.0) · #180 (la Story 2.1 che questa spec sblocca) · Story: 4.1 (`11-BACKLOG.md`)
 > Spec collegata a: `04-ANALYSIS-ALGORITHMS.md` §3, §11, §12 · `05-ARCHITECTURE.md` §6, §6.1, §6.2, §9, §10 · `02-DATA-SCHEMA.md` §3.4, §3.8, §6 · `09-PRIVACY-SECURITY.md` §3, §4, §7.4, §10 · `10-TESTING.md` §2, §7, §8 · `12-DEVOPS.md` §2.1
 > Precedente di struttura: `20-SCROBBLING-HUB.md` (una spec di protocollo, non un adapter)
@@ -40676,8 +40945,10 @@ Tre precisazioni:
 - **Il ramo Essentia è condizionato dall'audio**, non dal brano: senza
   preview il ramo salta, e non è un errore (§2.1).
 - **Il ramo AcousticBrainz è condizionato dall'MBID**: senza MBID salta. La
-  Story 4.2 è il prerequisito; senza di lei il ramo non parte mai e la
-  pipeline degrada al ramo 4.
+  Story 4.2 (il lookup) è **specificata e ratificata**
+  (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED, Sessione 111) ma **non ancora
+  implementata**: finché non lo è, il ramo non parte mai e la pipeline degrada
+  al ramo 4.
 - **Il ramo euristico è sempre disponibile** (copre il 100% del catalogo,
   `05§6`): è l'unico ramo che non può fallire.
 
@@ -40848,9 +41119,11 @@ l'esecuzione è locale.
 - **verifica del 28/10/2026**: l'endpoint risponde **200** con il documento
   `high-level` (classificatori `mood_*`, `danceable`, generi, `timbre`,
   `tonal_atonal`, `voice_instrumental`) e gli header di rate limit;
-- **prequisito**: un **MBID di recording**. È la Story 4.2 a procurarlo
-  (lookup per nome brano + artista, cache locale dell'MBID). Senza MBID il
-  ramo salta;
+- **prequisito**: un **MBID di recording**. Lo procura la Story 4.2, il cui
+  lookup (per nome brano + artista) è **specificato e ratificato** in
+  `28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED** (Sessione 111, issue #339):
+  senza MBID il ramo salta. Finché la 4.2 non è implementata, il ramo AB
+  **non parte mai** e la pipeline degrada al ramo 4 (euristico);
 - **dati congelati**: il dataset è congelato a **giugno 2022**: un brano
   pubblicato dopo non ha feature. È il motivo del TTL di 90 giorni
   (`05§6.2`) e del fatto che il ramo AB è un **bonus**, non la spina dorsale;
@@ -41350,6 +41623,7 @@ versione riscritta, verificabile:
 | 1.0 | 2026-10-28 (Sessione 62, issue #187, PR #190 `b1dd83e`) | **Ratificata**: da 🟡 DRAFT v0.1 a **🟢 APPROVED v1.0**. Le nove decisioni **D-AF.1…D-AF.9** sono chiuse come proposte e **ratificate al merge della PR #190** (`b1dd83e`, 2026-10-29T16:09:16Z). La stessa PR allinea i documenti che la spec tocca: `05§6`, `05§8` e `05§9` (v1.4), `10§8` (v1.1, la riga dei mock reali), `14-GLOSSARY.md` (v1.1, la voce **Audio features** con la distinzione *misurata / derivata / stimata*), `09§3.1`, `09§3.3`, `09§4`, `09§7.4` (v0.6, le righe mancanti dell'inventario e la rimozione di FreqBlog), `12§2.1` (v1.0, la CSP con i due host) e `08§2.17` (v0.8, il namespace `enrichment.*` con le 8 chiavi); `11-BACKLOG.md` Story 4.1 (v1.6.22, gli AC riscritti di §16 e la riga `**Stato**:`) e il nuovo `docs/state/stories/4.1-audio-features.md` (`status: todo`). **§18**: la colonna «Quando» è allineata alla realtà (l'allineamento dei documenti che la spec tocca è alla ratifica, non all'implementazione: vedi la nota sotto la tabella) e i deliverable `T4.1.11` e `T4.1.12` dichiarano il confine fra ciò che la ratifica fa (i documenti) e ciò che resta all'implementazione (i fixture, la CSP applicata al bundle, i locale). **Riferimenti corretti**: il namespace `enrichment.*` sta in `08§2.17` (la v0.1 indicava `08§2.16`, che è il namespace `scrobble.*` della Story 1.5). L'issue **#188** (implementazione della Story 4.1) passa da `needs-spec` a **`agent-ready`**: la spec è APPROVED e gli AC sono verificabili. **Il cambio di licenza (D-AF.2) non è applicato qui**: è un atto del Boss sul file `LICENSE` |
 | 1.1 | 2026-10-30 (Sessione 66, issue #196) | **Emendamento di D-AF.9 (ratifica del terzo host della CSP)**. La v1.0 elencava in `connect-src` due host — l'API di AcousticBrainz e il **CDN** dei file audio — mentre D-AF.1 prescrive la ricerca `GET https://itunes.apple.com/search`: l'host che **risponde** alla ricerca è un **terzo** host, non in lista. La contraddizione (due AC della stessa spec) è stata dichiarata dall'implementazione della Story 4.1 (Sessione 64, issue #188) all'issue **#196** (`needs-spec`), che chiedeva di ratificare A (confermare il terzo host) o B (rivedere D-AF.1). **Il project owner ha ratificato A** (Sessione 66): la pipeline degraderebbe *sempre* ad AcousticBrainz/euristico senza l'host della ricerca (Essentia mai chiamabile, `valence`/`energy` mai misurate, mood tracker senza dati — D.A.1). Modifiche: §2.1 (i **due** host iTunes: ricerca e CDN), §3 (la decisione D-AF.9 emendata e la nota della ratifica), §10.2 (la CSP dichiarata con i **tre** host), §16 (l'AC «consumo di rete limitato ai **tre** host dichiarati») e §18 (la riga di `12-DEVOPS.md`). Allineati i documenti che la ratifica rende falsi: `12-DEVOPS.md` §2.1 (v1.1, la CSP con i tre host), `11-BACKLOG.md` (v1.6.27, l'AC della Story 4.1), `docs/INDEX.md` (le righe `12` e `21`, il "Prossimo passo tecnico"), `docs/state/stories/4.1-audio-features.md` (l'AC e i limiti dichiarati) e il codice applicato (`apps/web/src/security/{hosts,csp}.ts` + il test: i commenti che dichiaravano la contraddizione sono sostituiti dalla ratifica). **La CSP applicata al bundle non cambia**: l'host della ricerca era già in `connect-src` dal merge della PR #197 (Sessione 64) — questa ratifica allinea la **dichiarazione** al codice, non il codice alla dichiarazione |
 | 1.2 | 2026-10-30 (Sessione 67, issue #201) | **D-AF.2 ratificata e applicata**: il project owner ha scelto l'opzione (a) — il repository passa da Apache-2.0 ad **AGPL-3.0** (`LICENSE` con il testo canonico, `package.json` con il campo `license`, `README.md` §"Licenza"). §2.4 dichiara l'avvenuta esecuzione e segnala l'obbligo del **§13** come requisito aperto (issue **#202**); §19 punto 1 è **chiuso**. Il provider acustico locale **resta**: la rinuncia a Essentia (opzione b) è scartata, perché la cascata avrebbe perso l'unico provider che misura `valence`/`energy` davvero (AcousticBrainz è congelato a giugno 2022 e copre solo i brani con MBID) e il mood tracker sarebbe rimasto senza dati misurati (D-A.1). Nessuna modifica al codice della pipeline. |
+| 1.3 | 2026-12-04 (issue #339, Sessione 111) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**): §7.1 — il **prerequisito** del ramo AcousticBrainz cessa di essere una promessa e diventa una specifica approvata: il lookup che procura l'MBID di recording è definito (query a due clausole con fallback, matching lato client con «in ambiguità nessun match», cache senza tabelle nuove, rate limit 1 req/s) e la sua issue di implementazione (**#245**) diventa `agent-ready`. Il ramo resta **condizionato all'MBID** e, **finché la 4.2 non è implementata**, non parte mai: la pipeline degrada al ramo 4 (euristico), come prima. Nessuna modifica alla pipeline delle audio features né alle nove decisioni D-AF.1…D-AF.9 |
 
 
 
@@ -42749,12 +43023,12 @@ Da `08-COPY-I18N.md` ma assenti dai locale:
 
 # 28 — Lookup MusicBrainz (query, matching, cache, persistenza)
 
-> Status: 🟡 **DRAFT** · Versione 0.1 · Sessione 109 (2026-12-04)
-> Issue: **#331** (questa spec, `agent-ready`) · **#245** (implementazione della Story 4.2, `needs-spec` fino alla ratifica)
+> Status: 🟢 **APPROVED** · Versione 1.0 · **Ratificata** dal project owner il 2026-12-04 (Sessione 111, issue #339) · Prima stesura: Sessione 109 (2026-12-04, issue #331)
+> Issue: **#331** (stesura, chiusa) · **#339** (ratifica) · **#245** (implementazione della Story 4.2, `agent-ready` dal 2026-12-04)
 > Story: **4.2 — MusicBrainz lookup** (`11-BACKLOG.md`)
 > Spec collegata a: `02-DATA-SCHEMA.md` §3.3, §5, §6 · `05-ARCHITECTURE.md` §6, §6.1, §6.2 · `09-PRIVACY-SECURITY.md` §3.1, §3.3, §4 · `10-TESTING.md` §2, §8 · `12-DEVOPS.md` §2.1 · `14-GLOSSARY.md` · `21-AUDIO-FEATURES.md` §7.1, §7.2, §10, §11 · `24-ARTWORK-ENRICHMENT.md` · `03-ADAPTERS/lastfm.md`, `03-ADAPTERS/listenbrainz.md`
 > Precedente di struttura: `21-AUDIO-FEATURES.md` (una pipeline di arricchimento), `24-ARTWORK-ENRICHMENT.md` (una cascata con fonti esterne)
-> **Decisioni proposte**: **D-MB.1 … D-MB.14** (§3) — chiuse come proposte, ratificate al merge
+> **Decisioni ratificate**: **D-MB.1 … D-MB.14** (§3) — ratificate dal project owner il 2026-12-04 (Sessione 111, issue #339): da questo momento sono **vincolanti** per l'implementazione della Story 4.2
 
 ---
 
@@ -42918,10 +43192,26 @@ unico), mai il titolo né l'artista in chiaro (D-MB.9).
 
 ---
 
-## 3. Le decisioni proposte (D-MB.1 … D-MB.14)
+### 2.10 La CSP dichiarata **non** ammette l'host canonico
 
-Sono **proposte**: diventano vincolanti alla ratifica (il merge della PR di
-ratifica, come per `21` §3 e `20` §2.1). Ogni riga dichiara anche
+`12§2.1` (e il codice applicato, `apps/web/src/security/csp.ts`) dichiarano
+`connect-src` con `https://api.musicbrainz.org` e `https://*.musicbrainz.org`.
+Entrambe le voci sono sbagliate per l'host canonico:
+
+- `https://api.musicbrainz.org` **non è un endpoint** (§2.1);
+- `https://*.musicbrainz.org`, per la grammatica CSP, **non copre il dominio
+  nudo**: il wildcard matcha i **sottodomini**, non `musicbrainz.org`.
+
+Quindi `GET https://musicbrainz.org/ws/2/recording` — l'unica chiamata che la
+4.2 deve fare — sarebbe **bloccata** dalla CSP così com'è. La dichiarazione
+corretta è `https://musicbrainz.org` **esplicito e senza wildcard**: l'API è
+servita dal dominio nudo, e il minor privilegio dice di non aprire tutti i
+sottodomini (D-MB.1, §11.5).
+
+## 3. Le decisioni ratificate (D-MB.1 … D-MB.14)
+
+Sono **ratificate** (Sessione 111, issue #339): il merge della PR di ratifica le rende
+vincolanti, come per `21` §3, `20` §2.1 e `24` §3. Ogni riga dichiara anche
 l'alternativa scartata: una decisione senza alternative dichiarate è una
 decisione non pensata.
 
@@ -43365,11 +43655,24 @@ può soddisfare la richiesta. Le conseguenze sono dichiarate qui, non nascoste:
 
 ### 11.5 La CSP
 
-`connect-src` ammette già `https://*.musicbrainz.org`, che copre
-`https://musicbrainz.org`: **nessun host nuovo**. In compenso `12§2.1`
-dichiara anche `https://api.musicbrainz.org`, che non è un endpoint usato
-(§2.1): la dichiarazione va allineata alla ratifica (§19). Il codice applicato
-(`apps/web/src/security/csp.ts`) è modificato solo dall'implementazione.
+`connect-src` deve ammettere **un solo** host: `https://musicbrainz.org`, in
+forma **esplicita e senza wildcard**. La dichiarazione corrente
+(`12§2.1`) elenca `https://api.musicbrainz.org` (che non è un endpoint,
+§2.1) e `https://*.musicbrainz.org` (che **non** copre il dominio nudo,
+§2.10): l'host canonico **non era ammesso**, e ogni chiamata di lookup sarebbe
+stata bloccata. Il codice applicato (`apps/web/src/security/csp.ts`) va
+allineato nella Story 4.2 (T4.2.9), con il test della CSP: vale la lezione
+imparata con la issue #196 — **la CSP applicata e la specifica devono dire la
+stessa cosa**.
+
+Nessun altro host entra: nessun proxy, nessun CDN, nessun tracker.
+
+Il **codice applicato** (`apps/web/src/security/csp.ts`, `apps/web/index.html`) è
+stato allineato nella **Sessione 111**, insieme alla dichiarazione: il test
+`csp.test.ts` confronta la `connect-src` applicata con quella dichiarata in
+`12§2.1` e **fallisce se divergono** (la lezione imparata con la issue #196).
+Non si può correggere la dichiarazione da sola: l'host canonico era ammesso in
+nessuno dei due posti.
 
 ---
 
@@ -43558,7 +43861,7 @@ verifica che non contengano dati reali.
 
 ---
 
-## 17. I criteri di accettazione della Story 4.2 (riscritti)
+## 17. I criteri di accettazione della Story 4.2 (riscritti e ratificati)
 
 Gli AC originali sono tre e non verificabili. La versione riscritta:
 
@@ -43604,7 +43907,7 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
 | **T4.2.6** | L'integrazione: il ramo lookup prima di AcousticBrainz + il job con i tre trigger | `packages/core/src/enrichment/` |
 | **T4.2.7** | I mock e i fixture delle API esterne | `fixtures/api-mocks/musicbrainz/` |
 | **T4.2.8** | I test (unit, integrazione, property-based sul matching) | `packages/core/src/enrichment/__tests__/` |
-| **T4.2.9** | L'implementazione HTTP del client (fetch) e la CSP allineata | `apps/web/src/` |
+| **T4.2.9** | L'implementazione HTTP del client (fetch). La **CSP è già allineata** (Sessione 111: `connect-src` con `https://musicbrainz.org` esplicito e senza wildcard, in `csp.ts`, `index.html` e nel test): il deliverable residuo è **non introdurre altri host** — il test `csp.test.ts` confronta la `connect-src` applicata con quella dichiarata in `12§2.1` | `apps/web/src/` |
 | **T4.2.10** | Le chiavi i18n `enrichment.musicbrainz.*` in `it`/`en` | `apps/web/src/i18n/locales/` |
 
 ---
@@ -43613,21 +43916,21 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
 
 | Documento | Cosa cambia | Quando |
 |-----------|-------------|--------|
-| `docs/28-MUSICBRAINZ-LOOKUP.md` | questo documento: v0.1 🟡 → **v1.0 🟢 APPROVED** | **Alla ratifica** |
-| `docs/11-BACKLOG.md` | Sezione Story 4.2: `**Stato**:` 🟡, `**Spec**:` nuova, gli **AC riscritti** (§17) al posto dei tre originali | **Alla ratifica** |
-| `docs/02-DATA-SCHEMA.md` | §3.3: il significato di `Album.mbid` = **release** MBID; `Album.upc` non popolato dalla 4.2. §5: il delta di `rekey()` (`mbid:` → `isrc:`) | **Alla ratifica** |
-| `docs/05-ARCHITECTURE.md` | §6: il ramo «lookup MusicBrainz» nella pipeline di arricchimento, prima del ramo AcousticBrainz | **Alla ratifica** |
-| `docs/09-PRIVACY-SECURITY.md` | §3.3 e §4: cosa esce (titolo + artista), la **fingerprint** del cursore come dato locale, la riga sulle query di ricerca | **Alla ratifica** |
-| `docs/12-DEVOPS.md` | §2.1: la CSP dichiarata perde `https://api.musicbrainz.org` (host non usato, §2.1) | **Alla ratifica** |
-| `docs/14-GLOSSARY.md` | Voce «Release MBID» (distinguere recording, release, release-group) | **Alla ratifica** |
-| `docs/21-AUDIO-FEATURES.md` | §7.1: la riga «la Story 4.2 è il prerequisito» diventa un fatto (il ramo AcousticBrainz ha un fornitore) | **Alla ratifica** |
+| `docs/28-MUSICBRAINZ-LOOKUP.md` | questo documento: v0.1 🟡 → **v1.0 🟢 APPROVED** | **Ratificata** (Sessione 111) |
+| `docs/11-BACKLOG.md` | Sezione Story 4.2: `**Stato**:` 🟡, `**Spec**:` nuova, gli **AC riscritti** (§17) al posto dei tre originali | **Ratificata** (Sessione 111) |
+| `docs/02-DATA-SCHEMA.md` | §3.3: il significato di `Album.mbid` = **release** MBID; `Album.upc` non popolato dalla 4.2. §5: il delta di `rekey()` (`mbid:` → `isrc:`) | **Ratificata** (Sessione 111) |
+| `docs/05-ARCHITECTURE.md` | §6: il ramo «lookup MusicBrainz» nella pipeline di arricchimento, prima del ramo AcousticBrainz | **Ratificata** (Sessione 111) |
+| `docs/09-PRIVACY-SECURITY.md` | §3.3 e §4: cosa esce (titolo + artista), la **fingerprint** del cursore come dato locale, la riga sulle query di ricerca | **Ratificata** (Sessione 111) |
+| `docs/12-DEVOPS.md` | §2.1: la CSP dichiarata perde `https://api.musicbrainz.org` (host non usato, §2.1) **e** il wildcard `https://*.musicbrainz.org` (non copre il dominio nudo, §2.10) e dichiara `https://musicbrainz.org` esplicito | **Ratificata** (Sessione 111) |
+| `docs/14-GLOSSARY.md` | Voce «Release MBID» (distinguere recording, release, release-group) | **Ratificata** (Sessione 111) |
+| `docs/21-AUDIO-FEATURES.md` | §7.1: la riga «la Story 4.2 è il prerequisito» diventa un fatto (il ramo AcousticBrainz ha un fornitore) | **Ratificata** (Sessione 111) |
 | `docs/10-TESTING.md` | §8: **nessuna modifica** — la riga «MusicBrainz: mock con risposte predefinite da `fixtures/api-mocks/musicbrainz/`» è già vera e la directory nasce nell'implementazione | — |
 | `docs/24-ARTWORK-ENRICHMENT.md` | §2: la nota che il ramo Cover Art Archive vuole un **release** MBID (è già dichiarata) | — |
 | `docs/03-ADAPTERS/listenbrainz.md` | il `caa_release_mbid` resta scartato: fuori perimetro, tracciato come issue **#338** | — |
-| `docs/INDEX.md` | riga `28` (documento DRAFT) e il conteggio legacy dei documenti DRAFT | **In questa PR** |
-| `docs/18-DEV-LOG.md` | §60: la entry della sessione | **In questa PR** |
-| `docs/state/sessions/109-musicbrainz-lookup-spec.md` | il file di sessione | **In questa PR** |
-| `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` | `$files` += la spec e la sessione; bundle rigenerato | **In questa PR** |
+| `docs/INDEX.md` | riga `28` (documento DRAFT) e il conteggio legacy dei documenti DRAFT | **Sessione 109 (PR #334)** |
+| `docs/18-DEV-LOG.md` | §60: la entry della sessione | **Sessione 109 (PR #334)** |
+| `docs/state/sessions/109-musicbrainz-lookup-spec.md` | il file di sessione | **Sessione 109 (PR #334)** |
+| `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` | `$files` += la spec e la sessione; bundle rigenerato | **Sessione 109 (PR #334)** |
 
 ---
 
@@ -43659,7 +43962,8 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
 
 | Versione | Data | Modifiche |
 |----------|------|-----------|
-| 0.1 | 2026-12-04 (issue #331) | **Prima stesura** 🟡 DRAFT. Il contratto `MusicBrainzLookupProvider`, la query a due clausole con fallback a una clausola (misurata: la clausola `artist` può azzerare i risultati), il criterio di matching lato client (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, con `score=100` per tre recording diversi misurati come non disambiguante), la release MBID in `Album.mbid` scelta per corrispondenza di titolo, i generi dal recording con soglia di voti, la cache senza tabelle nuove (positivo nei campi, negativo in `settings`), il delta di `rekey()` (`mbid:` → `isrc:`), l'integrazione prima del ramo AcousticBrainz, il rate limit 1 req/s con il 503 di MusicBrainz e il limite dichiarato sulla `User-Agent`, 18 edge case, 22 casi di test minimi e gli 11 AC riscritti della Story 4.2. Le **14 decisioni** D-MB.1…D-MB.14 sono chiuse come proposte e da ratificare |
+| 1.0 | 2026-12-04 (issue #339, Sessione 111) | **Ratifica**: `🟡 DRAFT v0.1` → **`🟢 APPROVED v1.0`**. Le **quattordici decisioni D-MB.1…D-MB.14** (§3) sono **ratificate** dal project owner e diventano vincolanti per l'implementazione della Story 4.2; i **12 acceptance criteria** (§17) sono ratificati. Il testo normativo della spec (contratto, query, matching, cache, persistenza, generi, errori, privacy, integrazione, edge case, test) è **invariato rispetto alla v0.1**: la ratifica chiude le decisioni, non le riscrive. **Correzioni rispetto alla v0.1**, entrambe da un errore di fatto: (a) il conteggio degli AC nella riga 0.1 (12, non 11: i bullet della §17 erano 12 fin dalla prima stesura); (b) **la premessa sulla CSP**: la v0.1 diceva che `https://*.musicbrainz.org` coprisse `https://musicbrainz.org`, ma per la grammatica CSP il wildcard **non** copre il dominio nudo — l'host canonico **non era ammesso** e ogni chiamata sarebbe stata bloccata (§2.10, §11.5): la dichiarazione corretta è `https://musicbrainz.org` esplicito e senza wildcard, e **il codice applicato è stato allineato nella stessa sessione** (`csp.ts`, `index.html`, test della CSP: il test confronta la `connect-src` applicata con quella dichiarata e **fallisce se divergono** — la lezione della issue #196); per l'implementazione resta il vincolo di **non introdurre altri host** (T4.2.9). La tabella §19 (impatto sui documenti) passa da «alla ratifica» a «ratificata», con i documenti allineati nella stessa sessione: `02` (semantica di `Album.mbid` = release MBID e delta di `rekey()`), `05` (§6.4, il ramo lookup prima di AcousticBrainz), `09` (cosa esce e la fingerprint del cursore), `12` (la CSP dichiarata), `14` (voce «Release MBID»), `21` (§7.1: il prerequisito diventa un fatto), `11-BACKLOG.md` (la Story 4.2 diventa implementabile con i 12 AC) e `docs/INDEX.md` |
+| 0.1 | 2026-12-04 (issue #331) | **Prima stesura** 🟡 DRAFT. Il contratto `MusicBrainzLookupProvider`, la query a due clausole con fallback a una clausola (misurata: la clausola `artist` può azzerare i risultati), il criterio di matching lato client (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, con `score=100` per tre recording diversi misurati come non disambiguante), la release MBID in `Album.mbid` scelta per corrispondenza di titolo, i generi dal recording con soglia di voti, la cache senza tabelle nuove (positivo nei campi, negativo in `settings`), il delta di `rekey()` (`mbid:` → `isrc:`), l'integrazione prima del ramo AcousticBrainz, il rate limit 1 req/s con il 503 di MusicBrainz e il limite dichiarato sulla `User-Agent`, 18 edge case, 22 casi di test minimi e gli 12 AC riscritti della Story 4.2. Le **14 decisioni** D-MB.1…D-MB.14 sono chiuse come proposte e da ratificare |
 
 
 

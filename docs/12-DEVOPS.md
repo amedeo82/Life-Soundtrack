@@ -178,11 +178,13 @@ Content-Security-Policy:
   script-src 'self' 'wasm-unsafe-eval'; 
   style-src 'self' 'unsafe-inline'; 
   img-src 'self' data: https:; 
-  connect-src 'self' https://api.musicbrainz.org https://*.musicbrainz.org https://acousticbrainz.org https://audio-ssl.itunes.apple.com https://itunes.apple.com https://coverartarchive.org https://download.db-ip.com; 
+  connect-src 'self' https://musicbrainz.org https://acousticbrainz.org https://audio-ssl.itunes.apple.com https://itunes.apple.com https://coverartarchive.org https://download.db-ip.com; 
   worker-src 'self' blob:;
   frame-ancestors 'none';
 ```
 *Nota*: `'wasm-unsafe-eval'` è necessario per Essentia.js (WebAssembly). `connect-src` limita le chiamate di rete ai **provider approvati**: MusicBrainz (enrichment + bonus audio features su MBID) e, dal Sessione 62, i **quattro** host delle audio features e artwork (D-AF.9 + D-24.1). **Rimosso** `https://freqblog.com` (D.A.6: provider non più usato).
+
+**Correzione (Sessione 111, issue #339, `28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED)**: la CSP dichiarava `https://api.musicbrainz.org` e `https://*.musicbrainz.org`. Il primo **non è un endpoint** (misurato il 2026-12-04: risponde `500` e non è un host API); il secondo, per la grammatica CSP, **non copre il dominio nudo** (il wildcard `*.musicbrainz.org` matcha i sottodomini, non `musicbrainz.org`) — quindi l'host canonico dell'API, `https://musicbrainz.org/ws/2`, **non era ammesso** e ogni chiamata di lookup sarebbe stata bloccata. La dichiarazione è quindi `https://musicbrainz.org`, **esplicito e senza wildcard**: l'API è servita dal dominio nudo, e il principio del minor privilegio dice di non aprire tutti i sottodomini. **Il codice applicato è stato allineato nella stessa sessione** (`apps/web/src/security/csp.ts`, `apps/web/index.html`, costante `MUSICBRAINZ_HOST` in `hosts.ts`, test della CSP): il test `csp.test.ts` confronta la `connect-src` applicata con quella dichiarata qui e **fallisce se divergono** — la lezione imparata con la issue #196 è che **la CSP applicata e la dichiarazione devono dire la stessa cosa**, e non si può correggere una delle due da sola. Per l'implementazione della Story 4.2 il vincolo residuo è **non introdurre altri host** (`28§18`, T4.2.9).
 
 **Aggiornamento (Sessione 62, spec `21-AUDIO-FEATURES.md` v1.0 🟢 APPROVED)**: la pipeline delle audio features ha due host in più, entrambi dichiarati nella spec (D-AF.9): `https://acousticbrainz.org` per il bonus sui MBID e `https://audio-ssl.itunes.apple.com` per il **download dell'anteprima audio di 30 s**, che viene analizzata in locale e non esce dal dispositivo. Sono gli unici due host aggiunti: nessun altro servizio entra in `connect-src`.
 

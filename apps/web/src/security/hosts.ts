@@ -16,6 +16,23 @@
  * entra nessun altro host**.
  */
 
+/**
+ * L'host dell'API di **MusicBrainz** — `28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢
+ * (Story 4.2, D-MB.1).
+ *
+ * L'API è servita dal **dominio nudo**: `https://musicbrainz.org/ws/2`.
+ *
+ * La dichiarazione precedente elencava `https://api.musicbrainz.org` e
+ * `https://*.musicbrainz.org`, ed era sbagliata in entrambi i modi: il primo
+ * **non è un endpoint** (misurato il 2026-12-04: risponde `500` e non è un
+ * host API), e il secondo, per la grammatica CSP, **non copre il dominio
+ * nudo** — il wildcard matcha i **sottodomini**, non `musicbrainz.org`.
+ * L'host canonico **non era dunque ammesso**, e ogni chiamata di lookup
+ * sarebbe stata bloccata. Dichiarato **esplicito e senza wildcard**: il minor
+ * privilegio dice di non aprire tutti i sottodomini.
+ */
+export const MUSICBRAINZ_HOST = 'https://musicbrainz.org';
+
 /** L'host dell'API di AcousticBrainz. */
 export const ACOUSTICBRAINZ_HOST = 'https://acousticbrainz.org';
 
