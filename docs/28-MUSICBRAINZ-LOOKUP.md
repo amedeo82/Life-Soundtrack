@@ -53,7 +53,7 @@ la pipeline esistente, i test e i fixture, e gli acceptance criteria
 - **l'UPC**: la risposta del lookup non lo contiene (§7.3);
 - **i generi dell'artista**: «Queen» non è un genere, e un genere di artista
   entrerebbe nella firma dell'era come se fosse il genere dei brani (§8.2);
-- **la correzione del codice dell'artwork**: è un difetto separato (§2.7), che
+- **la correzione del codice dell'artwork**: è un difetto separato (§2.7, issue **#337**), che
   questa spec rende sanabile ma non corregge da sola;
 - **i mood-by-genere**: non esistono (`21§8.2`, D-A.6) — i generi servono
   all'EraDetector e alla tab «Generi» di Esplora, **non** al mood tracker.
@@ -144,7 +144,7 @@ identifica un release**: il ramo Cover Art Archive riceve un 404 e si cade al
 placeholder. È un difetto **del codice**, non della documentazione (`24` §2
 chiede esplicitamente un *release* MBID): questa spec non lo corregge, ma
 declara il significato di `Album.mbid` in modo che la correzione abbia una
-sede (D-MB.8).
+sede (D-MB.8, issue **#337**).
 
 ### 2.8 `rekey()` promuove solo le chiavi `fuzzy:`
 
@@ -874,7 +874,7 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
 | `docs/21-AUDIO-FEATURES.md` | §7.1: la riga «la Story 4.2 è il prerequisito» diventa un fatto (il ramo AcousticBrainz ha un fornitore) | **Alla ratifica** |
 | `docs/10-TESTING.md` | §8: **nessuna modifica** — la riga «MusicBrainz: mock con risposte predefinite da `fixtures/api-mocks/musicbrainz/`» è già vera e la directory nasce nell'implementazione | — |
 | `docs/24-ARTWORK-ENRICHMENT.md` | §2: la nota che il ramo Cover Art Archive vuole un **release** MBID (è già dichiarata) | — |
-| `docs/03-ADAPTERS/listenbrainz.md` | il `caa_release_mbid` resta scartato: fuori perimetro, tracciato come issue separata | — |
+| `docs/03-ADAPTERS/listenbrainz.md` | il `caa_release_mbid` resta scartato: fuori perimetro, tracciato come issue **#338** | — |
 | `docs/INDEX.md` | riga `28` (documento DRAFT) e il conteggio legacy dei documenti DRAFT | **In questa PR** |
 | `docs/18-DEV-LOG.md` | §60: la entry della sessione | **In questa PR** |
 | `docs/state/sessions/109-musicbrainz-lookup-spec.md` | il file di sessione | **In questa PR** |
@@ -893,11 +893,11 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
    fatto per Essentia (`21§19`).
 3. **Il difetto dell'artwork**: `artwork.ts` passa un recording MBID a
    `/release/{mbid}` (§2.7). È un bug **del codice**, tracciato come issue
-   separata; la 4.2 rende disponibile `Album.mbid`, ma la correzione non
-   avviene qui.
+   **#337**: la 4.2 rende disponibile `Album.mbid` = release, ma la correzione
+   non avviene qui.
 4. **`caa_release_mbid` di ListenBrainz**: l'adapter lo scarta. Popolarlo
-   eliminerebbe una richiesta di lookup per i brani che lo hanno già: issue
-   separata, fuori perimetro.
+   eliminerebbe metà delle richieste di lookup per i brani che vengono da
+   ListenBrainz (issue **#338**): fuori perimetro.
 5. **L'UPC**: non popolato (§7.3).
 6. **Il release-group**: escluso (§1).
 7. **I mood-by-genere**: non esistono e non sono introdotti qui (`21§8.2`).

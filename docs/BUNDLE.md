@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 14:23
+> Data: 2026-12-04 14:44
 > Totale file: 208
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -15886,7 +15886,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 | 109-6 | L | La `User-Agent` è un header **forbidden**: il browser non può impostarla, e MusicBrainz la pretende per il throttling | Vincolo del browser, non del progetto: aggirarlo richiederebbe un proxy, cioè un server opzionale (contro `ADR-0002`) | Il limite è **dichiarato** (§11.4) e il ramo è limitato a 1 req/s; l'eventuale proxy è un punto aperto con issue separata | `docs/28` §11.4, §20.1, D-MB.11 |
 | 109-7 | P | La cache positiva non è una cache: è **lo stato del brano** (`Track.mbid`, `Track.isrc`, `Track.genres`, `Artist.mbid`, `Album.mbid`); `searchQueries` non ha un modello di esito né un TTL | `searchQueries` è nato per gli adapter (`platform`, `query`, `timestamp`), non per i provider di arricchimento | D-MB.9: **nessuna tabella nuova**; il negativo sta in un cursore in `settings` (`musicbrainz.cursor`, TTL 30 giorni, cap 5.000) con una **fingerprint** a senso unico — mai la query in chiaro (`09§4`) | `docs/28` §10, D-MB.9 |
 | 109-8 | P | `rekey()` promuove **solo** le chiavi `fuzzy:`: una track già `mbid:` che riceve l'ISRC dal lookup non sale a `isrc:` e resta in DEDUP-2 | Il filtro di `rekey()` è nato quando l'unica promozione possibile era da `fuzzy:` | D-MB.10: il delta `mbid:` → `isrc:` è un deliverable della 4.2 (e tocca `02§5`, che è APPROVED: da allineare alla ratifica) | `docs/28` §2.8, §9.4, D-MB.10 |
-| 109-9 | P | `artwork.ts` passa il **recording** MBID a `GET https://coverartarchive.org/release/{mbid}`, che vuole un **release**: il ramo Cover Art Archive riceve un 404 e cade al placeholder | `Track.mbid` è dichiarato come recording (`02§3.3`) e nessuno ne aveva ricavato la conseguenza sul ramo artwork | Difetto **del codice**, fuori dal perimetro della spec: la 4.2 rende disponibile `Album.mbid` = release, la correzione è un'issue separata | `docs/28` §2.7, §7, §20.3 |
+| 109-9 | P | `artwork.ts` passa il **recording** MBID a `GET https://coverartarchive.org/release/{mbid}`, che vuole un **release**: il ramo Cover Art Archive riceve un 404 e cade al placeholder | `Track.mbid` è dichiarato come recording (`02§3.3`) e nessuno ne aveva ricavato la conseguenza sul ramo artwork | Difetto **del codice**, fuori dal perimetro della spec: la 4.2 rende disponibile `Album.mbid` = release, la correzione è l'issue **#337** | `docs/28` §2.7, §7, §20.3 |
 
 **Lesson learned**: un punteggio alto non è un'identità — `score=100` per tre recording diversi della stessa query. Il segnale «quanto è simile» (lo dà l'indice) e il segnale «è questo» (lo dà solo il confronto dei campi) sono due fatti diversi, e una specifica che li confonde produce un errore permanente invece di un errore visibile. Da qui la regola asimmetrica della 4.2: **nessun match è un esito legittimo, un match sbagliato no**. E la lezione operativa che viene con essa: la cache positiva di un provider di metadati **non è una cache** — è lo stato del brano; una tabella parallela lo duplicherebbe, mentre il solo caso che serve ricordare davvero ( «l'ho già cercato, non c'era ») sta in un cursore in `settings`, come ha fatto `artwork.cursor`.
 
@@ -25120,9 +25120,10 @@ contro il codice, non opinioni:
 
 Due difetti emersi leggendo il codice sono **fuori perimetro** e dichiarati:
 `artwork.ts` passa un *recording* MBID a `/release/{mbid}` (che vuole un
-*release*), e `rekey()` promuove solo le chiavi `fuzzy:` (una track già
-`mbid:` che riceve l'ISRC non sale a `isrc:`). Il secondo diventa un
-deliverable della 4.2; il primo è tracciato come issue separata.
+*release*) — issue **#337** — e `rekey()` promuove solo le chiavi `fuzzy:` (una
+track già `mbid:` che riceve l'ISRC non sale a `isrc:`). Il secondo diventa un
+deliverable della 4.2; il primo è tracciato a parte. Anche il
+`caa_release_mbid` scartato da ListenBrainz è tracciato (issue **#338**).
 
 ## Decisioni
 
@@ -25177,6 +25178,7 @@ l'ownership della worktree verificato.
 - `docs/state/sessions/109-musicbrainz-lookup-spec.md` — questo file
 - `scripts/generate-bundle.ps1` — `$files` += la spec e la sessione 109
 - `docs/BUNDLE.md` — rigenerato
+- issue fuori perimetro aperte: **#337** (il ramo artwork usa un recording MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da ListenBrainz)
 
 ---
 
@@ -42444,7 +42446,7 @@ la pipeline esistente, i test e i fixture, e gli acceptance criteria
 - **l'UPC**: la risposta del lookup non lo contiene (§7.3);
 - **i generi dell'artista**: «Queen» non è un genere, e un genere di artista
   entrerebbe nella firma dell'era come se fosse il genere dei brani (§8.2);
-- **la correzione del codice dell'artwork**: è un difetto separato (§2.7), che
+- **la correzione del codice dell'artwork**: è un difetto separato (§2.7, issue **#337**), che
   questa spec rende sanabile ma non corregge da sola;
 - **i mood-by-genere**: non esistono (`21§8.2`, D-A.6) — i generi servono
   all'EraDetector e alla tab «Generi» di Esplora, **non** al mood tracker.
@@ -42535,7 +42537,7 @@ identifica un release**: il ramo Cover Art Archive riceve un 404 e si cade al
 placeholder. È un difetto **del codice**, non della documentazione (`24` §2
 chiede esplicitamente un *release* MBID): questa spec non lo corregge, ma
 declara il significato di `Album.mbid` in modo che la correzione abbia una
-sede (D-MB.8).
+sede (D-MB.8, issue **#337**).
 
 ### 2.8 `rekey()` promuove solo le chiavi `fuzzy:`
 
@@ -43265,7 +43267,7 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
 | `docs/21-AUDIO-FEATURES.md` | §7.1: la riga «la Story 4.2 è il prerequisito» diventa un fatto (il ramo AcousticBrainz ha un fornitore) | **Alla ratifica** |
 | `docs/10-TESTING.md` | §8: **nessuna modifica** — la riga «MusicBrainz: mock con risposte predefinite da `fixtures/api-mocks/musicbrainz/`» è già vera e la directory nasce nell'implementazione | — |
 | `docs/24-ARTWORK-ENRICHMENT.md` | §2: la nota che il ramo Cover Art Archive vuole un **release** MBID (è già dichiarata) | — |
-| `docs/03-ADAPTERS/listenbrainz.md` | il `caa_release_mbid` resta scartato: fuori perimetro, tracciato come issue separata | — |
+| `docs/03-ADAPTERS/listenbrainz.md` | il `caa_release_mbid` resta scartato: fuori perimetro, tracciato come issue **#338** | — |
 | `docs/INDEX.md` | riga `28` (documento DRAFT) e il conteggio legacy dei documenti DRAFT | **In questa PR** |
 | `docs/18-DEV-LOG.md` | §60: la entry della sessione | **In questa PR** |
 | `docs/state/sessions/109-musicbrainz-lookup-spec.md` | il file di sessione | **In questa PR** |
@@ -43284,11 +43286,11 @@ Gli AC originali sono tre e non verificabili. La versione riscritta:
    fatto per Essentia (`21§19`).
 3. **Il difetto dell'artwork**: `artwork.ts` passa un recording MBID a
    `/release/{mbid}` (§2.7). È un bug **del codice**, tracciato come issue
-   separata; la 4.2 rende disponibile `Album.mbid`, ma la correzione non
-   avviene qui.
+   **#337**: la 4.2 rende disponibile `Album.mbid` = release, ma la correzione
+   non avviene qui.
 4. **`caa_release_mbid` di ListenBrainz**: l'adapter lo scarta. Popolarlo
-   eliminerebbe una richiesta di lookup per i brani che lo hanno già: issue
-   separata, fuori perimetro.
+   eliminerebbe metà delle richieste di lookup per i brani che vengono da
+   ListenBrainz (issue **#338**): fuori perimetro.
 5. **L'UPC**: non popolato (§7.3).
 6. **Il release-group**: escluso (§1).
 7. **I mood-by-genere**: non esistono e non sono introdotti qui (`21§8.2`).

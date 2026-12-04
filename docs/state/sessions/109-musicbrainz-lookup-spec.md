@@ -54,9 +54,10 @@ contro il codice, non opinioni:
 
 Due difetti emersi leggendo il codice sono **fuori perimetro** e dichiarati:
 `artwork.ts` passa un *recording* MBID a `/release/{mbid}` (che vuole un
-*release*), e `rekey()` promuove solo le chiavi `fuzzy:` (una track già
-`mbid:` che riceve l'ISRC non sale a `isrc:`). Il secondo diventa un
-deliverable della 4.2; il primo è tracciato come issue separata.
+*release*) — issue **#337** — e `rekey()` promuove solo le chiavi `fuzzy:` (una
+track già `mbid:` che riceve l'ISRC non sale a `isrc:`). Il secondo diventa un
+deliverable della 4.2; il primo è tracciato a parte. Anche il
+`caa_release_mbid` scartato da ListenBrainz è tracciato (issue **#338**).
 
 ## Decisioni
 
@@ -111,6 +112,7 @@ l'ownership della worktree verificato.
 - `docs/state/sessions/109-musicbrainz-lookup-spec.md` — questo file
 - `scripts/generate-bundle.ps1` — `$files` += la spec e la sessione 109
 - `docs/BUNDLE.md` — rigenerato
+- issue fuori perimetro aperte: **#337** (il ramo artwork usa un recording MBID dove serve un release) e **#338** (`caa_release_mbid` scartato da ListenBrainz)
 
 ---
 
