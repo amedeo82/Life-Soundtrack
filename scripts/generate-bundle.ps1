@@ -223,6 +223,9 @@ $files = @(
     # Sessione 108 (issue #332): il protocollo post-merge rifiuta il
     # self-reference e i target che sono pull request.
     "docs/state/sessions/108-protocol-post-merge-target-non-issue.md",
+    # Sessione 109 (issue #331): la specifica del lookup MusicBrainz
+    # (Story 4.2) — 14 decisioni D-MB.1..D-MB.14 chiuse come proposte.
+    "docs/state/sessions/109-musicbrainz-lookup-spec.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",
@@ -294,6 +297,9 @@ $files = @(
     "docs/25-MEMORIES-SHARE-EXPLORE.md",
     "docs/26-ONBOARDING-DEMO.md",
     "docs/27-PRIVACY-DATA-SETTINGS.md",
+    # Sessione 109 (issue #331): la specifica del lookup MusicBrainz
+    # (Story 4.2) — v0.1 DRAFT, da ratificare.
+    "docs/28-MUSICBRAINZ-LOOKUP.md",
     # Fixture (small/foundational) — i file di grandi dimensioni (medium/large/scenarios/demo-user)
     # sono generati da scripts/generate-fixtures.mjs su richiesta, e NON inclusi nel bundle
     # (vedi 10-TESTING §3.5). Lo script generator è incluso.
