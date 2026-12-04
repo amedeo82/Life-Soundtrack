@@ -1973,7 +1973,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/342-apply-merge-state-mjs-scrive-merged-date`
 **Issue di tracking**: **#342**
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — il writer è corretto e il suo percorso di produzione è coperto da un test; PR in apertura
+✅ **MERGED** (PR #343, merge commit `3d3a495` — il writer è corretto e il suo percorso di produzione è coperto da un test; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|

@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 17:15
+> Data: 2026-12-04 17:19
 > Totale file: 213
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -9,14 +9,14 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Il contenuto del bundle (sezioni FILE) e generato da `scripts/generate-bundle.ps1` separatamente.
 
-- Totale file: 211 (incluso 4 file aggregator-managed)
-- Dimensione totale: 3058 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
-- Ultima aggregazione: 2026-12-04 16:39
+- Totale file: 212 (incluso 4 file aggregator-managed)
+- Dimensione totale: 3071.9 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
+- Ultima aggregazione: 2026-12-04 17:19
 - Generatori: 'scripts/aggregate-state.ps1' (V2) + 'scripts/generate-bundle.ps1' (content)
 
 | Categoria | File |
 |-----------|------|
-| docs/ | 140 |
+| docs/ | 141 |
 | scripts/ | 45 |
 | fixtures/ | 15 |
 | .githooks/ | 4 |
@@ -1361,27 +1361,16 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S112)
+**Analisi della sessione corrente** (S113)
 
-L'EPIC 4 ha ora la sua ultima story implementata: con il lookup MusicBrainz il
-catalogo smette di essere un elenco di stringhe. La catena si chiude:
-`Track.mbid` (recording) e `Track.isrc` fanno salire la dedup da `fuzzy:` a
-`isrc:`/`mbid:` (`02§5`), il ramo **AcousticBrainz** della pipeline audio ha
-finalmente il suo prerequisite (`21§7.1`), e `Track.genres` dà alla firma delle
-ere una distribuzione di generi (`04§5`).
+Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
+test che copre il percorso che il workflow usa davvero. La lezione che resta
+non è sul writer ma sul **metodo**: la suite passava perché simulava
+l'invocazione che le faceva comodo, non quella che il protocollo usa.
 
-Restano **fuori perimetro**, tracciati e non implementati: **#337** (il ramo
-Cover Art Archive riceve un *recording* MBID dove serve un *release*: il dato
-giusto ora esiste in `Album.mbid`, ma la correzione del codice è un'altra
-issue) e **#338** (`caa_release_mbid` scartato da ListenBrainz, che
-risparmierebbe metà delle richieste per i brani che vengono da lì).
-
-Salute tecnica: `pnpm verify` verde su lint, typecheck e build; **730 test**
-del core verdi (più i 2 di performance) e 216/224 del web — gli 8 falliti sono
-i test del `localStorage`, **preesistenti** e riprodotti anche senza le
-modifiche di questa sessione: su Node 26 il `globalThis.localStorage`
-sperimentale (che vale `undefined` senza `--localstorage-file`) **ombreggia**
-quello di jsdom, mentre la CI gira su Node 24.
+Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
+falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
+6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -2288,6 +2277,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
 | 111 | La ratifica della spec del lookup MusicBrainz (issue #339) | 🟢 | ✅ | #340 |
 | 112 | Story 4.2: il lookup MusicBrainz (issue #245) | 🟢 | ✅ | #341 |
+| 113 | apply-merge-state.mjs: la data di merge delle story era vuota (issue #342) | 🟢 | ✅ | #343 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -2327,9 +2317,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **89** (merge: 88)
+- Sessioni migrate in state/sessions: **90** (merge: 89)
 - Stories migrate in state/stories: **29** (done: 27)
-- Ultima sessione migrata: **S112** - Story 4.2: il lookup MusicBrainz (issue #245)
+- Ultima sessione migrata: **S113** - apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
@@ -2372,27 +2362,16 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S112)
+**Analisi della sessione corrente** (S113)
 
-L'EPIC 4 ha ora la sua ultima story implementata: con il lookup MusicBrainz il
-catalogo smette di essere un elenco di stringhe. La catena si chiude:
-`Track.mbid` (recording) e `Track.isrc` fanno salire la dedup da `fuzzy:` a
-`isrc:`/`mbid:` (`02§5`), il ramo **AcousticBrainz** della pipeline audio ha
-finalmente il suo prerequisite (`21§7.1`), e `Track.genres` dà alla firma delle
-ere una distribuzione di generi (`04§5`).
+Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
+test che copre il percorso che il workflow usa davvero. La lezione che resta
+non è sul writer ma sul **metodo**: la suite passava perché simulava
+l'invocazione che le faceva comodo, non quella che il protocollo usa.
 
-Restano **fuori perimetro**, tracciati e non implementati: **#337** (il ramo
-Cover Art Archive riceve un *recording* MBID dove serve un *release*: il dato
-giusto ora esiste in `Album.mbid`, ma la correzione del codice è un'altra
-issue) e **#338** (`caa_release_mbid` scartato da ListenBrainz, che
-risparmierebbe metà delle richieste per i brani che vengono da lì).
-
-Salute tecnica: `pnpm verify` verde su lint, typecheck e build; **730 test**
-del core verdi (più i 2 di performance) e 216/224 del web — gli 8 falliti sono
-i test del `localStorage`, **preesistenti** e riprodotti anche senza le
-modifiche di questa sessione: su Node 26 il `globalThis.localStorage`
-sperimentale (che vale `undefined` senza `--localstorage-file`) **ombreggia**
-quello di jsdom, mentre la CI gira su Node 24.
+Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
+falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
+6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -14059,6 +14038,116 @@ quello di jsdom, mentre la CI gira su Node 24.
 **Claim**: `kilo-hp-elitebook-a0ba` (UTC 2026-12-04)
 ```
 
+### Sessione 113 - apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)
+
+- **Data**: 2026-12-04
+- **Stato**: 🟢
+- **Merged**: ✅ PR #343 (3d3a495dbdc655c76fc252459bff44bce0ca4ea6, 2026-12-04T17:19:19Z)
+- **Claim**: `kilo-hp-elitebook-a0ba`
+
+```
+
+# Sessione 113 — apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)
+
+> **Issue di tracking**: **#342**
+> **Branch**: `feat/342-apply-merge-state-mjs-scrive-merged-date`
+> **Numero di sessione**: **113** — il massimo su `origin/main` era 112 (Sessione 112, il lookup MusicBrainz).
+
+## Sintesi
+
+Dopo il merge della PR #341 (Story 4.2 — il lookup MusicBrainz) la **CI su `main` è
+diventata rossa**: il job `gates-docs` e l'aggregatore `quality` fallivano con
+
+```
+[FAIL] 4.2-musicbrainz-lookup.md: `merged_date` non coincide con la data di merge della PR #341
+       (dichiarato: "(vuoto)", reale: "2026-12-04T16:39:21Z")
+```
+
+La causa non era lo state file: era **il writer**. `scripts/apply-merge-state.mjs`
+calcolava la data delle story **a livello di modulo**:
+
+```js
+const mergedDate = mergedAt ? mergedAt.slice(0, 10) : '';
+```
+
+La riga viene valutata **quando il modulo viene caricato**, e in quel momento
+`mergedAt` è ancora `null`: il valore della data arriva dopo, dalla API, dentro
+`ensurePrData()`. Nel percorso di produzione — il workflow chiama il writer
+**senza** `--sha`/`--date` — la data delle story era quindi **sempre vuota**. Le
+**sessioni** non ne risentono: leggono `mergedAt` al momento della scrittura.
+
+Il fix è una riga di sostanza: la data delle story è ora **letta al momento della
+scrittura** (`storyMergedDate()`), dopo `ensurePrData()`. Il valore dipende da
+*quando* la PR è stata letta, non da *quando* il modulo è stato valutato.
+
+## Il perché la suite non lo aveva visto
+
+Gli scenari di `scripts/test-apply-merge-state.mjs` invocavano il writer con
+`--sha SHA --date DATE`: con la data **da riga di comando**, `mergedAt` è
+valorizzata al caricamento e la data delle story risultava corretta. Il
+**percorso di produzione non era mai stato esercitato**.
+
+Ora lo è: il nuovo scenario **T10** gira il writer **senza** `--sha`/`--date`
+contro un **server HTTP finto** che fa da API, e lo story file deve ricevere una
+`merged_date` **non vuota**. La suite passa da 36 a **37 assert**.
+
+Lo scenario, alla prima esecuzione, si è bloccato: e il sintomo sembrava un
+altro bug. La causa era nel **test**: `execFileSync` **blocca** il process loop
+del padre — che è il server — e il figlio non veniva mai servito (deadlock: il
+figlio aspetta la connessione, il padre non accetta finché il figlio non
+esce). Il test ora esegue il writer in modo asincrono (`spawn`).
+
+## Decisioni
+
+| Scelta | Perché |
+|--------|--------|
+| Leggere la data **al momento della scrittura** invece di correggere l'ordine di inizializzazione | Il modulo non deve conoscere il momento in cui la PR verrà letta: la dipendenza è implicita e fragile |
+| Non cambiare il **formato** (`YYYY-MM-DD` per le story, ISO-8601 per le sessioni) | È lo schema (`docs/state/_index.md`): il bug era il *valore*, non il formato |
+| Aggiungere il caso di regressione con una **API finta** | Un test che simula solo la riga di comando non copre il percorso che il workflow usa davvero |
+| Sanare anche lo **state file** della 4.2 (rimuovere il campo `merged:`, che lo schema delle story non prevede) | Io avevo copiato i campi in stile *sessione*: il drift veniva da lì, e il gate l'ha segnalato correttamente |
+
+## Analisi di avanzamento
+
+Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
+test che copre il percorso che il workflow usa davvero. La lezione che resta
+non è sul writer ma sul **metodo**: la suite passava perché simulava
+l'invocazione che le faceva comodo, non quella che il protocollo usa.
+
+Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
+falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
+6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
+
+## Lesson learned
+
+- **Un test che simula solo il modo felice dell'invocazione non copre il
+  percorso di produzione**: il writer ha due modi di imparare il merge commit e la
+  data (riga di comando o API) e la suite ne esercitava uno solo.
+- **Un deadlock fra processo padre e figlio si presenta come un bug nel
+  prodotto**: il sintomo («il writer è appeso») puntava al writer, la causa
+  era nel test. Quando un test si blocca, la prima domanda è *dove si blocca*,
+  non *chi è buggato*.
+- **Il gate che segnala il drift ha ragione**: il `check-merge-state.mjs` ha
+  visto che la data dichiarata non coincideva con quella reale, e la causa era
+  il writer. La regola del protocollo («se un gate segnala un drift, il drift si
+  corregge nel file che il gate indica — non nel gate») ha indicato il file
+  giusto.
+
+## Documenti aggiornati
+
+- `scripts/apply-merge-state.mjs` — la data delle story letta al momento della scrittura
+- `scripts/test-apply-merge-state.mjs` — lo scenario **T10** (percorso di produzione, API finta) e l'esecuzione asincrona
+- `docs/state/stories/4.2-musicbrainz-lookup.md` — il drift sanato (`merged_date` reale, campo `merged:` rimosso)
+- `docs/11-BACKLOG.md` — la Story 4.2 passa a **✅ DONE** e la riga dell'EPIC 4 nella tabella delle roadmap, changelog 1.6.42
+- `docs/INDEX.md` — il «Prossimo passo tecnico» e la versione del DEV-LOG
+- `docs/18-DEV-LOG.md` — entry §64 + changelog 2.47
+- `docs/state/sessions/113-apply-merge-state-merged-date.md` — questo file
+- `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+
+---
+
+**Claim**: `kilo-hp-elitebook-a0ba` (UTC 2026-12-04)
+```
+
 <!-- AGGREGATE-SESSIONS-END -->
 
 
@@ -16457,7 +16546,7 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Branch**: `feat/342-apply-merge-state-mjs-scrive-merged-date`
 **Issue di tracking**: **#342**
 **Data**: 2026-12-04
-**Stato**: 🟡 IN PROGRESS — il writer è corretto e il suo percorso di produzione è coperto da un test; PR in apertura
+✅ **MERGED** (PR #343, merge commit `3d3a495` — il writer è corretto e il suo percorso di produzione è coperto da un test; PR in apertura
 
 | # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
 |---|------|---------|-------|-------------------|------|
@@ -26146,10 +26235,10 @@ quello di jsdom, mentre la CI gira su Node 24.
 number: 113
 title: "apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "3d3a495dbdc655c76fc252459bff44bce0ca4ea6"
+merged_date: "2026-12-04T17:19:19Z"
 branch: feat/342-apply-merge-state-mjs-scrive-merged-date
 pr: 343
 claim: kilo-hp-elitebook-a0ba

@@ -89,27 +89,16 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S112)
+**Analisi della sessione corrente** (S113)
 
-L'EPIC 4 ha ora la sua ultima story implementata: con il lookup MusicBrainz il
-catalogo smette di essere un elenco di stringhe. La catena si chiude:
-`Track.mbid` (recording) e `Track.isrc` fanno salire la dedup da `fuzzy:` a
-`isrc:`/`mbid:` (`02§5`), il ramo **AcousticBrainz** della pipeline audio ha
-finalmente il suo prerequisite (`21§7.1`), e `Track.genres` dà alla firma delle
-ere una distribuzione di generi (`04§5`).
+Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
+test che copre il percorso che il workflow usa davvero. La lezione che resta
+non è sul writer ma sul **metodo**: la suite passava perché simulava
+l'invocazione che le faceva comodo, non quella che il protocollo usa.
 
-Restano **fuori perimetro**, tracciati e non implementati: **#337** (il ramo
-Cover Art Archive riceve un *recording* MBID dove serve un *release*: il dato
-giusto ora esiste in `Album.mbid`, ma la correzione del codice è un'altra
-issue) e **#338** (`caa_release_mbid` scartato da ListenBrainz, che
-risparmierebbe metà delle richieste per i brani che vengono da lì).
-
-Salute tecnica: `pnpm verify` verde su lint, typecheck e build; **730 test**
-del core verdi (più i 2 di performance) e 216/224 del web — gli 8 falliti sono
-i test del `localStorage`, **preesistenti** e riprodotti anche senza le
-modifiche di questa sessione: su Node 26 il `globalThis.localStorage`
-sperimentale (che vale `undefined` senza `--localstorage-file`) **ombreggia**
-quello di jsdom, mentre la CI gira su Node 24.
+Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
+falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
+6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

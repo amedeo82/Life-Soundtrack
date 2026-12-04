@@ -2,10 +2,10 @@
 number: 113
 title: "apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)"
 date: 2026-12-04
-state: 🟡
-merged: false
-merged_commit: ""
-merged_date: ""
+state: 🟢
+merged: true
+merged_commit: "3d3a495dbdc655c76fc252459bff44bce0ca4ea6"
+merged_date: "2026-12-04T17:19:19Z"
 branch: feat/342-apply-merge-state-mjs-scrive-merged-date
 pr: 343
 claim: kilo-hp-elitebook-a0ba
