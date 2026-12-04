@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 17:13
+> Data: 2026-12-04 17:15
 > Totale file: 213
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -26151,7 +26151,7 @@ merged: false
 merged_commit: ""
 merged_date: ""
 branch: feat/342-apply-merge-state-mjs-scrive-merged-date
-pr: 0
+pr: 343
 claim: kilo-hp-elitebook-a0ba
 tags: [devops, protocol, ci, testing]
 ---
