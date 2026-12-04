@@ -1,6 +1,6 @@
 # 21 — Pipeline audio features (provider, privacy, stoccaggio, costi)
 
-> Status: 🟢 APPROVED · Versione 1.2 · Sessione 67 (2026-10-30)
+> Status: 🟢 APPROVED · Versione 1.3 · Sessione 111 (2026-12-04)
 > Issue: #187 (spec, ratificata) · #188 (implementazione della Story 4.1) · #196 (ratifica del terzo host della CSP) · #201 (D-AF.2: la licenza passa ad AGPL-3.0) · #180 (la Story 2.1 che questa spec sblocca) · Story: 4.1 (`11-BACKLOG.md`)
 > Spec collegata a: `04-ANALYSIS-ALGORITHMS.md` §3, §11, §12 · `05-ARCHITECTURE.md` §6, §6.1, §6.2, §9, §10 · `02-DATA-SCHEMA.md` §3.4, §3.8, §6 · `09-PRIVACY-SECURITY.md` §3, §4, §7.4, §10 · `10-TESTING.md` §2, §7, §8 · `12-DEVOPS.md` §2.1
 > Precedente di struttura: `20-SCROBBLING-HUB.md` (una spec di protocollo, non un adapter)
@@ -333,8 +333,10 @@ Tre precisazioni:
 - **Il ramo Essentia è condizionato dall'audio**, non dal brano: senza
   preview il ramo salta, e non è un errore (§2.1).
 - **Il ramo AcousticBrainz è condizionato dall'MBID**: senza MBID salta. La
-  Story 4.2 è il prerequisito; senza di lei il ramo non parte mai e la
-  pipeline degrada al ramo 4.
+  Story 4.2 (il lookup) è **specificata e ratificata**
+  (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED, Sessione 111) ma **non ancora
+  implementata**: finché non lo è, il ramo non parte mai e la pipeline degrada
+  al ramo 4.
 - **Il ramo euristico è sempre disponibile** (copre il 100% del catalogo,
   `05§6`): è l'unico ramo che non può fallire.
 
@@ -505,9 +507,11 @@ l'esecuzione è locale.
 - **verifica del 28/10/2026**: l'endpoint risponde **200** con il documento
   `high-level` (classificatori `mood_*`, `danceable`, generi, `timbre`,
   `tonal_atonal`, `voice_instrumental`) e gli header di rate limit;
-- **prequisito**: un **MBID di recording**. È la Story 4.2 a procurarlo
-  (lookup per nome brano + artista, cache locale dell'MBID). Senza MBID il
-  ramo salta;
+- **prequisito**: un **MBID di recording**. Lo procura la Story 4.2, il cui
+  lookup (per nome brano + artista) è **specificato e ratificato** in
+  `28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED** (Sessione 111, issue #339):
+  senza MBID il ramo salta. Finché la 4.2 non è implementata, il ramo AB
+  **non parte mai** e la pipeline degrada al ramo 4 (euristico);
 - **dati congelati**: il dataset è congelato a **giugno 2022**: un brano
   pubblicato dopo non ha feature. È il motivo del TTL di 90 giorni
   (`05§6.2`) e del fatto che il ramo AB è un **bonus**, non la spina dorsale;
@@ -1007,3 +1011,4 @@ versione riscritta, verificabile:
 | 1.0 | 2026-10-28 (Sessione 62, issue #187, PR #190 `b1dd83e`) | **Ratificata**: da 🟡 DRAFT v0.1 a **🟢 APPROVED v1.0**. Le nove decisioni **D-AF.1…D-AF.9** sono chiuse come proposte e **ratificate al merge della PR #190** (`b1dd83e`, 2026-10-29T16:09:16Z). La stessa PR allinea i documenti che la spec tocca: `05§6`, `05§8` e `05§9` (v1.4), `10§8` (v1.1, la riga dei mock reali), `14-GLOSSARY.md` (v1.1, la voce **Audio features** con la distinzione *misurata / derivata / stimata*), `09§3.1`, `09§3.3`, `09§4`, `09§7.4` (v0.6, le righe mancanti dell'inventario e la rimozione di FreqBlog), `12§2.1` (v1.0, la CSP con i due host) e `08§2.17` (v0.8, il namespace `enrichment.*` con le 8 chiavi); `11-BACKLOG.md` Story 4.1 (v1.6.22, gli AC riscritti di §16 e la riga `**Stato**:`) e il nuovo `docs/state/stories/4.1-audio-features.md` (`status: todo`). **§18**: la colonna «Quando» è allineata alla realtà (l'allineamento dei documenti che la spec tocca è alla ratifica, non all'implementazione: vedi la nota sotto la tabella) e i deliverable `T4.1.11` e `T4.1.12` dichiarano il confine fra ciò che la ratifica fa (i documenti) e ciò che resta all'implementazione (i fixture, la CSP applicata al bundle, i locale). **Riferimenti corretti**: il namespace `enrichment.*` sta in `08§2.17` (la v0.1 indicava `08§2.16`, che è il namespace `scrobble.*` della Story 1.5). L'issue **#188** (implementazione della Story 4.1) passa da `needs-spec` a **`agent-ready`**: la spec è APPROVED e gli AC sono verificabili. **Il cambio di licenza (D-AF.2) non è applicato qui**: è un atto del Boss sul file `LICENSE` |
 | 1.1 | 2026-10-30 (Sessione 66, issue #196) | **Emendamento di D-AF.9 (ratifica del terzo host della CSP)**. La v1.0 elencava in `connect-src` due host — l'API di AcousticBrainz e il **CDN** dei file audio — mentre D-AF.1 prescrive la ricerca `GET https://itunes.apple.com/search`: l'host che **risponde** alla ricerca è un **terzo** host, non in lista. La contraddizione (due AC della stessa spec) è stata dichiarata dall'implementazione della Story 4.1 (Sessione 64, issue #188) all'issue **#196** (`needs-spec`), che chiedeva di ratificare A (confermare il terzo host) o B (rivedere D-AF.1). **Il project owner ha ratificato A** (Sessione 66): la pipeline degraderebbe *sempre* ad AcousticBrainz/euristico senza l'host della ricerca (Essentia mai chiamabile, `valence`/`energy` mai misurate, mood tracker senza dati — D.A.1). Modifiche: §2.1 (i **due** host iTunes: ricerca e CDN), §3 (la decisione D-AF.9 emendata e la nota della ratifica), §10.2 (la CSP dichiarata con i **tre** host), §16 (l'AC «consumo di rete limitato ai **tre** host dichiarati») e §18 (la riga di `12-DEVOPS.md`). Allineati i documenti che la ratifica rende falsi: `12-DEVOPS.md` §2.1 (v1.1, la CSP con i tre host), `11-BACKLOG.md` (v1.6.27, l'AC della Story 4.1), `docs/INDEX.md` (le righe `12` e `21`, il "Prossimo passo tecnico"), `docs/state/stories/4.1-audio-features.md` (l'AC e i limiti dichiarati) e il codice applicato (`apps/web/src/security/{hosts,csp}.ts` + il test: i commenti che dichiaravano la contraddizione sono sostituiti dalla ratifica). **La CSP applicata al bundle non cambia**: l'host della ricerca era già in `connect-src` dal merge della PR #197 (Sessione 64) — questa ratifica allinea la **dichiarazione** al codice, non il codice alla dichiarazione |
 | 1.2 | 2026-10-30 (Sessione 67, issue #201) | **D-AF.2 ratificata e applicata**: il project owner ha scelto l'opzione (a) — il repository passa da Apache-2.0 ad **AGPL-3.0** (`LICENSE` con il testo canonico, `package.json` con il campo `license`, `README.md` §"Licenza"). §2.4 dichiara l'avvenuta esecuzione e segnala l'obbligo del **§13** come requisito aperto (issue **#202**); §19 punto 1 è **chiuso**. Il provider acustico locale **resta**: la rinuncia a Essentia (opzione b) è scartata, perché la cascata avrebbe perso l'unico provider che misura `valence`/`energy` davvero (AcousticBrainz è congelato a giugno 2022 e copre solo i brani con MBID) e il mood tracker sarebbe rimasto senza dati misurati (D-A.1). Nessuna modifica al codice della pipeline. |
+| 1.3 | 2026-12-04 (issue #339, Sessione 111) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**): §7.1 — il **prerequisito** del ramo AcousticBrainz cessa di essere una promessa e diventa una specifica approvata: il lookup che procura l'MBID di recording è definito (query a due clausole con fallback, matching lato client con «in ambiguità nessun match», cache senza tabelle nuove, rate limit 1 req/s) e la sua issue di implementazione (**#245**) diventa `agent-ready`. Il ramo resta **condizionato all'MBID** e, **finché la 4.2 non è implementata**, non parte mai: la pipeline degrada al ramo 4 (euristico), come prima. Nessuna modifica alla pipeline delle audio features né alle nove decisioni D-AF.1…D-AF.9 |

@@ -1,8 +1,8 @@
 # 05 — Architettura Tecnica
 
 > Status: 🟢 APPROVED
-> Versione: 1.6
-> Ultima modifica: Sessione 107 (2026-11-09) — §6.3 Arricchimento artwork: la pipeline ha due rami distinti (audio features e artwork) e il ramo artwork applica la cascata ratificata **iTunes → Cover Art Archive → placeholder** (D-24.2, D-24.3, D-24.4, D-24.6) (issue #242)
+> Versione: 1.7
+> Ultima modifica: Sessione 111 (2026-12-04) — §6.4: il ramo di arricchimento **metadati** (lookup MusicBrainz) è specificato e ratificato, e va **prima** del ramo AcousticBrainz, che ha bisogno dell'MBID (issue #339)
 > ADR collegati: 0001-pwa-first, 0002-local-first, 0003-adapter-pattern, 0005-sync-cloud (Fase 2), 0010-remote-source-adapter (🟢 APPROVED v1.0), 0011-scrobble-sink (🟢 APPROVED v1.0)
 
 ---
@@ -303,12 +303,13 @@ L'arricchimento **non blocca mai l'import**: se Essentia o AB falliscono, si cad
 
 ### 6.3 Arricchimento artwork
 
-La pipeline di arricchimento ha **due rami distinti**, che condividono la disciplina della coda (§6.1) ma non i dati:
+La pipeline di arricchimento ha **tre rami distinti**, che condividono la disciplina della coda (§6.1) ma non i dati:
 
 | Ramo | Dato | Specifica |
 |------|------|-----------|
 | **Audio features** | `AudioFeatures` (valence, energy, bpm, …) | `21-AUDIO-FEATURES.md` (v1.1 🟢 APPROVED) |
 | **Artwork** | `Track.artworkUrl` / `Album.artworkUrl` | `24-ARTWORK-ENRICHMENT.md` (v1.0 🟢 APPROVED) |
+| **Metadati (lookup MusicBrainz)** | `Track.mbid`, `Track.isrc`, `Track.genres`, `Artist.mbid`, `Album.mbid` | `28-MUSICBRAINZ-LOOKUP.md` (v1.0 🟢 APPROVED) |
 
 Il resolver (`packages/core/src/enrichment/artwork.ts`) applica la cascata **iTunes → Cover Art Archive → placeholder**:
 
@@ -328,6 +329,24 @@ Vincoli dichiarati:
 - **Cache**: si salva l'URL (o il data URI), non i byte (D-24.6); per gli album la deduplicazione avviene per `albumId`
 
 La specifica completa (contratti, persistenza, privacy, CSP, test) è **`24-ARTWORK-ENRICHMENT.md` (v1.0 🟢 APPROVED)**; l'implementazione è la Story 4.3 (Sessione 107, issue #242, PR #326).
+
+### 6.4 Arricchimento metadati: il lookup MusicBrainz
+
+Il terzo ramo è il **lookup MusicBrainz**: cerca il brano per titolo + artista e ne scrive gli
+identificativi e i generi — `Track.mbid` (recording), `Artist.mbid`, `Track.isrc`,
+`Track.genres` — e, con il release scelto per corrispondenza di titolo, anche `Album.mbid`
+(release) e `Album.releaseDate`. La specifica è **`28-MUSICBRAINZ-LOOKUP.md` (v1.0 🟢
+APPROVED)**; l'implementazione è la Story 4.2 (issue #245).
+
+| Aspetto | Valore | Fonte |
+|---------|--------|-------|
+| **Ordine** | **prima** del ramo AcousticBrainz: quel ramo ha bisogno di un recording MBID e senza l'MBID non parte mai (`21§7.1`) | `28§13.1` |
+| **Trigger** | gli stessi tre della coda (`on-import`, `on-demand`, `scheduled`), concurrency 1, budget 5 min/giorno, **mai bloccante** per l'import | `05§6.1`, `28§13.2` |
+| **Rete** | **due** richieste per brano (search + lookup), **1 req/s** per IP: il limiter MusicBrainz già consegnato non va riscritto, e il rifiuto è un **503** con `Retry-After` | `28§5.1`, `28§12.3` |
+| **Cache** | **nessuna tabella nuova**: il risultato positivo vive nei campi del brano, il negativo in un cursore in `settings` (`musicbrainz.cursor`, TTL 30 giorni) | D-MB.9, `28§10` |
+| **Cosa esce** | solo il **titolo e l'artista** del brano: mai il nome dell'album, mai gli ascolti, mai l'IP | `28§11.1`, `09§3.3` |
+| **Toggle** | `PrivacySettings.enrichMetadata` è il primo check: con il toggle spento zero uscite, zero scritture, **zero letture** della cache | `21§10.4`, `28§11.2` |
+| **CSP** | un solo host: `https://musicbrainz.org` (la CORS è aperta ⇒ nessun proxy) | `28§11.5`, `12§2.1` |
 
 ## 7. Analysis engine
 
@@ -600,3 +619,4 @@ Una migration che fallisce **non corrompe il DB**: la transazione Dexie fa rollb
 | 1.4 | Sessione 62 (2026-10-28, issue #187) | **§6 Pipeline di arricchimento** allineata alla spec `21-AUDIO-FEATURES.md` (v1.0 🟢 APPROVED): la fonte del preview audio per Essentia.js è dichiarata (**iTunes Search API**, D-AF.1: i preview di Spotify non esistono più per le app nuove e quelli di Apple Music costano 99 $/anno); i classification head sono **DEAM** con normalizzazione [1,9] → [0,1] (D-AF.3); AcousticBrainz fornisce classi `mood_*` e **non** `valence`/`energy`, che sono quindi **derivati** (D-AF.8); il fallback euristico **non alimenta il mood tracker** (D-AF.4): il layer di analisi legge solo `source ∈ {essentia, acousticbrainz, manual}`. **§9**: il modulo `enrichment/` è annotato come porte + orchestratore puri (**no React**: `§9.2` vieta React nel core, e React Query resta nel web — D-AF.5). **§8**: la riga delle audio features rimanda alla spec |
 | 1.5 | Sessione 65 (2026-10-30, issue #193) | **§6 Pipeline di arricchimento** allineata all'emendamento della **D-A.6** ratificato dal project owner: il fallback **mood-by-genre non esiste**. Il punto 5 della cascata non dice più che "le analisi degradano a mood-by-genre" ma che le analisi basate su valence/energy **non producono insight** e che il mood tracker segnala la copertura mancante con un **warning aggregato per periodo** (`04§1.4`); la motivazione (la mappa genre→valence/energy non è ratificata in nessun documento: inventarla sarebbe il "segnale inventato" che la D-A.1 esclude) è dichiarata inline con il rimando a `04§11.1`. **§6.2**: la riga «Disattivazione» (toggle `enrichMetadata` spento) dice la stessa cosa — niente feature, niente insight — invece di citare il fallback inesistente. Il riferimento alla spec passa a `21-AUDIO-FEATURES.md` **v1.1**. Nessuna modifica alla pipeline del codice: il comportamento era già quello (D.63.4); la modifica è il **warning aggregato** |
 | 1.6 | Sessione 107 (2026-11-09, issue #242) | **§6.3 Arricchimento artwork (nuova)**: la pipeline di arricchimento ha **due rami distinti** — le audio features (`21-AUDIO-FEATURES.md` v1.1 🟢) e l'artwork (`24-ARTWORK-ENRICHMENT.md` v1.0 🟢 APPROVED, Story 4.3, Sessione 107, PR #326). Il resolver `packages/core/src/enrichment/artwork.ts` applica la cascata **ratificata** **iTunes → Cover Art Archive → placeholder**: iTunes con match esatto e `artworkUrl100 → 600` (D-24.4, 20 req/min), Cover Art Archive solo con `mbid` (1 req/s, 404 ⇒ `not_found`, 429 ⇒ nessun retry), placeholder deterministico reso come **data URI SVG** (mai rete, funziona offline, D-24.6). Il ramo **Spotify Web API non esiste** (D-24.2: nessun OAuth, gli export non contengono URL di copertina). Il tracciato dei tentativi falliti sta in un **cursore in `settings`** (`artwork.cursor`), **non** in una migrazione dello schema (D-24.3); il trigger è un job in coda dopo l'import con la disciplina di §6.1 e l'import continua a scrivere `null`; la CSP ammette `https://coverartarchive.org` (quarto host, `12§2.1`). Nessuna modifica alla pipeline delle audio features |
+| 1.7 | Sessione 111 (2026-12-04, issue #339) | **§6.4 Arricchimento metadati (nuova)**: la pipeline di arricchimento ha **tre** rami distinti — audio features (`21` v1.1 🟢), artwork (`24` v1.0 🟢) e **metadati**: il **lookup MusicBrainz**, specificato e ratificato in `28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED** (Story 4.2, issue #245). Il ramo scrive `Track.mbid` (recording), `Artist.mbid`, `Track.isrc`, `Track.genres` e, con il release scelto per corrispondenza di titolo, `Album.mbid` (release) e `Album.releaseDate`. Va eseguito **prima** del ramo AcousticBrainz, che ha bisogno dell'MBID e senza l'MBID non parte mai (`21§7.1`); due richieste per brano a **1 req/s** (il limiter già consegnato non va riscritto); **nessuna tabella nuova** (positivo nei campi, negativo in un cursore in `settings`); toggle `enrichMetadata` come primo check; un solo host in CSP (`https://musicbrainz.org`). Nessuna modifica alla pipeline delle audio features né all'artwork |

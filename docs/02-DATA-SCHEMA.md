@@ -1,6 +1,6 @@
 # 02 — Schema Dati Unificato (eseguibile)
 
-> Status: 🟢 APPROVED · Versione 1.8 · Sessione 107 (2026-11-09)
+> Status: 🟢 APPROVED · Versione 1.9 · Sessione 111 (2026-12-04)
 > Vincolante per: adapter (03), analisi (04), db (core/db), test (10)
 
 ---
@@ -97,7 +97,7 @@ nullable, e hanno una provenance esplicita).
       albumId: string | null;
       durationMs: number | null;
       isrc: string | null;
-      mbid: string | null;     // MusicBrainz Recording ID
+      mbid: string | null;     // MusicBrainz **Recording** ID (mai un release — vedi la nota sotto)
       explicit: boolean | null;
       genres: string[];        // popolato da enrichment (MusicBrainz) o dall'adapter
       /** URL immagine di copertina (lato). vedi §11 fonti */
@@ -111,7 +111,7 @@ nullable, e hanno una provenance esplicita).
     export interface Artist {
       id: string;
       name: string;
-      mbid: string | null;
+      mbid: string | null;           // MusicBrainz **Artist** ID
       genres: string[];        // popolato da enrichment (MusicBrainz) o dall'adapter
       platformIds: Partial<Record<PlatformId, string>>;
       listenCount: number;
@@ -121,13 +121,25 @@ nullable, e hanno una provenance esplicita).
       id: string;
       name: string;
       artistId: string;
-      mbid: string | null;
-      upc: string | null;
+      mbid: string | null;           // MusicBrainz **Release** ID (v1.9) — mai recording, mai release-group
+      upc: string | null;            // non popolato dalla Story 4.2: la risposta del lookup non lo contiene (28§7.3)
       releaseDate: string | null;   // 'YYYY' | 'YYYY-MM' | 'YYYY-MM-DD'
       /** URL immagine di copertina album (lato). vedi §11 fonti */
       artworkUrl: string | null;
       platformIds: Partial<Record<PlatformId, string>>;
     }
+
+> **I tre MBID non sono interscambiabili** (`28-MUSICBRAINZ-LOOKUP.md` §7, v1.0 🟢 APPROVED):
+> `Track.mbid` è il **recording** (il brano), `Artist.mbid` l'**artista**, `Album.mbid` il
+> **release** (l'edizione dell'album). Il ramo Cover Art Archive chiama
+> `GET https://coverartarchive.org/release/{mbid}`: **un recording MBID non identifica un
+> release**, e la richiesta riceve un 404 (`24§2`, `28§2.7`). La Story 4.2 popola
+> `Album.mbid` con il release **scelto per corrispondenza di titolo** con l'album locale
+> (D-MB.8): senza corrispondenza `Album.mbid` resta `null` — mai un dato inventato.
+>
+> `Album.upc` resta **non popolato**: la risposta del lookup del recording non contiene
+> l'UPC del release (`28§7.3`), e una richiesta aggiuntiva sul release non giustifica
+> il costo del rate limit (1 req/s, `28§12`).
 
 ### 3.4 AudioFeatures
 
@@ -455,6 +467,11 @@ applica queste regole:
 - **priorità DEDUP-1 su DEDUP-2**: con ISRC e MBID presenti vince l'ISRC, che
   è normalizzato in **maiuscole** per coincidere con la chiave che calcola la
   pipeline (`isrc:<ISRC upper>`);
+- **promozione anche da `mbid:`** (v1.9, `28§9.4`, D-MB.10): la promozione
+  post-enrichment esiste **sia** dalle chiavi `fuzzy:` **sia** dalle chiavi
+  `mbid:`. Prima la seconda non esisteva, e una track già `mbid:` che riceveva
+  l'ISRC dal lookup MusicBrainz restava in DEDUP-2 pur avendo l'ISRC — un
+  identificativo forte che la dedup non usava;
 - **atomicità**: l'operazione è interamente in una transazione Dexie (MIG-1): o
   la promozione avviene tutta, o non avviene;
 - **sopravvivenza deterministica**: sopravvive la track **più vecchia** (primo
@@ -667,3 +684,4 @@ Il campo `artworkUrl` su Track/Album (§3.3) **non è popolato dall'import**: l'
 | 1.6 | Sessione 57 (2026-10-27, issue #172) | **Story 1.5 ratificata** (`20-SCROBBLING-HUB.md` v1.0 🟢 APPROVED): **§3.8** — `scrobbleHubs` passa da `PlatformId[]` al **tipo dedicato** `ScrobbleHubId` (`'lastfm' \| 'listenbrainz'`), con la semantica del toggle (default `[]`, consenso per-hub indipendente dagli altri toggle, revoca che svuota la coda del hub, configurazione per-utente in `settings`); **§6.2 (nuova)** — tabella `scrobbleOutbox` nello schema Dexie **v5** (PK `hub\|eventKey`, indice per `hub`/`status`/`createdAt`/`nextAttemptAt`, payload senza segreti, write-ahead `in_flight`), con la garanzia di idempotenza per costruzione (G-SH.1) e il caso residuo dichiarato (doppio scrobble possibile, mai una perdita). Migrazione **non distruttiva** (MIG-1). Il tipo `ScrobblePayload` e il contratto `ScrobbleSink` sono in `05§4.2` (ADR-0011 🟢 v1.0) |
 | 1.7 | Sessione 68 (2026-10-31, issue #205) | **Story 1.6 — fondazione geo e contesto di ascolto** (`19-GEO-CONTEXT.md` v1.0 🟢 APPROVED): **§3.2** — tre campi derivati `city` / `citySource` / `cityConfidence` su `ListenEvent` (la città è una *stima* L2, non un fatto: la derivazione è la Story 4.4); **§3.8** — `PrivacySettings` con i toggle `retainCountry` (default **true**: il paese è derivato e non identificativo, decisione del project owner sull'issue #108), `retainCity` (default false), `retainDeviceType` (default true), `retainDeviceDetail` (default false: la stringa grezza del provider è identificante) e `deriveContext` (default true), con la semantica dichiarata che **il `country` è conservato indipendentemente da `retainIp`**; **§3.10 (nuova)** — `ContextPeriod` con la tassonomia vincolante `CONTEXT_KINDS` (`home`, `work`, `commute`, `car`, `travel`, `away`, `unknown`), il verdetto utente (`status` + `userLabel`) e la soglia 0.5 (E19); **§6.3 (nuova)** — tabella `contexts` nello schema Dexie **v6** (tabella derivata, ricostruibile con `recompute()`, MIG-2) con migrazione non distruttiva che azzera i campi città sugli ascolti esistenti; **§7** — MIG-5: il ricalcolo del contesto è **esplicito** e non azzera i campi già persistiti (E20) |
 | 1.8 | Sessione 107 (2026-11-09, issue #242) | **Story 4.3 — artwork enrichment** (`24-ARTWORK-ENRICHMENT.md` v1.0 🟢 APPROVED): **§11** riscritta sulla cascata **ratificata** — **iTunes → Cover Art Archive → placeholder** (D-24.2: il ramo **Spotify Web API non esiste**, perché il progetto non ha OAuth per Spotify e gli export non contengono URL di copertina); iTunes con match esatto e `artworkUrl100 → 600` (D-24.4), Cover Art Archive solo con `mbid` (404 ⇒ `not_found`, 429 ⇒ nessun retry), placeholder deterministico reso come **data URI SVG** (mai rete, D-24.6). Le regole di persistenza sono allineate al codice: l'arricchimento è un **job in coda dopo l'import** (l'import continua a scrivere `null`) e il tracciato dei tentativi falliti sta in un **cursore in `settings`** (`artwork.cursor`), **non** in una migrazione dello schema (D-24.3). **§10** — nota: l'arricchimento artwork **non** ha richiesto migrazioni (lo schema Dexie corrente resta quello di §6). Nessuna modifica a interfacce, regole DEDUP (§5) o schema Dexie (§6) |
+| 1.9 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED): **§3.3** — la semantica dei tre MBID è dichiarata e non è più implicita: `Track.mbid` è il **recording**, `Artist.mbid` l'**artista**, `Album.mbid` il **release** (il ramo Cover Art Archive chiama `/release/{mbid}`: un recording MBID non identifica un release e la richiesta riceve un 404 — `24§2`, `28§2.7`); `Album.mbid` viene popolato dalla 4.2 con il release **scelto per corrispondenza di titolo** con l'album locale (D-MB.8), e resta `null` senza corrispondenza; `Album.upc` **non** è popolato (la risposta del lookup non lo contiene, `28§7.3`). **§5** — la promozione post-enrichment esiste **anche dalle chiavi `mbid:`**, non solo dalle `fuzzy:` (D-MB.10): prima, una track già `mbid:` che riceveva l'ISRC dal lookup restava in DEDUP-2 pur avendo l'ISRC. Nessuna modifica a interfacce oltre i commenti di semantica né allo schema Dexie (§6): la 4.2 **non** introduce tabelle (il positivo vive nei campi, il negativo in un cursore in `settings`, D-MB.9)

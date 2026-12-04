@@ -232,6 +232,8 @@ $files = @(
     # una PR aperta, e due file con lo stesso `number:` renderebbero il
     # blocco aggregato formalmente in sync e semanticamente falso (issue #105).
     "docs/state/sessions/110-claim-state-gate-claim-rilasciati.md",
+    # Sessione 111 (issue #339): la ratifica della spec del lookup MusicBrainz.
+    "docs/state/sessions/111-ratifica-spec-28-musicbrainz.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",
@@ -256,6 +258,10 @@ $files = @(
     "docs/state/stories/3.3-esplora-analisi.md",
     "docs/state/stories/3.5-anteprima-onboarding-demo.md",
     "docs/state/stories/4.3-artwork-enrichment.md",
+    # Story 4.2 (issue #339): lo stato atomico della story, creato dalla
+    # ratifica della spec (status: todo — la story e' implementabile, non
+    # ancora implementata).
+    "docs/state/stories/4.2-musicbrainz-lookup.md",
     "docs/state/stories/5.1-privacy-spec-finale.md",
     "docs/state/stories/5.2-export-purge.md",
     "docs/state/stories/4.1-audio-features.md",
