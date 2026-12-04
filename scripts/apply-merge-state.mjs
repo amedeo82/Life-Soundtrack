@@ -386,7 +386,16 @@ async function ensurePrData(targetPr) {
 
 // Le story dichiarano la data di merge in formato `YYYY-MM-DD` (schema in
 // `docs/state/_index.md`), le sessioni in timestamp ISO-8601 completo.
-const mergedDate = mergedAt ? mergedAt.slice(0, 10) : '';
+//
+// La data delle story va **letta al momento della scrittura**, non calcolata
+// al caricamento del modulo: nel percorso di produzione (il workflow chiama il
+// writer **senza** `--sha`/`--date`, e i dati arrivano dalla API) `mergedAt` è
+// ancora `null` quando il modulo viene valutato, e la data risultava **vuota**
+// (issue #342: la CI su `main` restava rossa perche' il gate
+// `check-merge-state.mjs` confronta la data dichiarata con quella reale).
+function storyMergedDate() {
+  return mergedAt ? mergedAt.slice(0, 10) : '';
+}
 
 if (foundSessions) {
   await ensurePrData(prNumber);
@@ -440,7 +449,7 @@ if (foundStories) {
     const updates = {
       status: STORY_DONE,
       merged_commit: `"${sha}"`,
-      merged_date: mergedDate,
+      merged_date: storyMergedDate(),
     };
 
     const patched = patchFrontmatter(story.text, updates, STORY_ORDER);

@@ -1,8 +1,8 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 16:39
-> Totale file: 212
+> Data: 2026-12-04 17:13
+> Totale file: 213
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
 
@@ -2172,7 +2172,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | [`../LICENSE`](../LICENSE) | 🟢 AGPL-3.0 | Licenza del progetto (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201) |
 | [`AUDIT-2026-10-15.md`](AUDIT-2026-10-15.md) | 🟢 LIVE | Audit completo di documentazione e decisioni |
 | [`17-DEV-NOTES.md`](17-DEV-NOTES.md) | 🟡 DRAFT v0.2 | Note di sviluppo: comandi, struttura monorepo, pitfalls toolchain consolidati |
-| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.44 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §60: Sessione 109, la specifica del lookup MusicBrainz (issue #331); §61: Sessione 110, `check-claim-state.mjs` e i claim rilasciati (issue #335); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
+| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.47 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §62: Sessione 111, la ratifica della spec del lookup MusicBrainz (issue #339); §63: Sessione 112, l'implementazione del lookup (issue #245); §64: Sessione 113, `apply-merge-state.mjs` e la data di merge delle story (issue #342); §60: Sessione 109, la specifica del lookup MusicBrainz (issue #331); §61: Sessione 110, `check-claim-state.mjs` e i claim rilasciati (issue #335); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
 | [`CHECKLIST-PUBBLICAZIONE.md`](CHECKLIST-PUBBLICAZIONE.md) | 🟢 LIVE | Checklist operativa per il passaggio del repository da privato a pubblico (issue #309): ordine vincolante dei passi, protezione di `main` (ruleset `main-protection`: check `quality`, squash, deploy key per il writer post-merge), primo tag di release per l'offerta AGPL §13, metadata, cosa NON fare, verifica finale e rollback |
 
 ## Design & mockup
@@ -2400,8 +2400,8 @@ quello di jsdom, mentre la CI gira su Node 24.
 
 > **Questa sezione è legacy ma NON è aggregata**: a differenza dei blocchi `<!-- AGGREGATE-* -->` sopra, nessun script la rigenera. È quindi **responsabilità dell'agente** allinearla nella stessa PR che cambia i fatti che dichiara (vedi `AGENTS.md` §"Chi può scrivere cosa nei file globali"). Non duplicare qui informazioni già presenti in un blocco aggregato: generi solo drift.
 
-- **Documenti APPROVED**: 12 documenti (`02` v1.9, `03-ADAPTERS/`, `04` v1.2, `05` v1.7, `10` v1.3, `11` v1.6.40, `14` v1.2, `16-OPERATIONS`, `19` v1.0, `20` v1.0, `21` v1.3, **`28` v1.0**) + 13 ADR in `13-ADR/` (0001-0003, 0005-0013; **0014** 🟡 DRAFT, Sessione 99, issue #304 — in attesa di ratifica)
-- **Documenti DRAFT**: 10 (`00`, `01`, `06`, `07`, `08`, `09`, `12`, `15`, `17`, `18`) — il Boss ha deciso in S13 di non promuoverli (D.13.8); `06` ora v0.7, `07` ora v0.4, `08` ora v0.16, `09` ora v0.9, `12` ora v1.10, `17` ora v0.3, `18` ora v2.45; **`28` ora v1.0 🟢 APPROVED** (il lookup MusicBrainz, Sessione 111, issue #339: le 14 decisioni D-MB.1…D-MB.14 sono **ratificate** e l'implementazione, issue #245, è `agent-ready`); **`22`–`27` promossi a 🟢 APPROVED v1.0 nella Sessione 87** (ratifica del project owner al merge della PR #273): `22` (posizionamento competitivo) e `23`–`27` (pacchetto di specifiche implementabili delle 7 story rimanenti, D-23.1…D-27.6), ora **vincolanti** per gli agenti; **`19` promosso a 🟢 APPROVED v1.0** nella Sessione 67 (issue #201) e **uscito da questo elenco**, come l'**ADR-0009** (v1.0 🟢); `04` **promosso a 🟢 APPROVED v1.0** nella Sessione 59 (issue #178); `20` **promosso a 🟢 APPROVED v1.0** nella Sessione 57 (issue #172) e uscito da questo elenco; `21` **promosso a 🟢 APPROVED v1.0** nella Sessione 62 (issue #187) e uscito da questo elenco
+- **Documenti APPROVED**: 12 documenti (`02` v1.9, `03-ADAPTERS/`, `04` v1.2, `05` v1.7, `10` v1.3, `11` v1.6.42, `14` v1.2, `16-OPERATIONS`, `19` v1.0, `20` v1.0, `21` v1.3, **`28` v1.0**) + 13 ADR in `13-ADR/` (0001-0003, 0005-0013; **0014** 🟡 DRAFT, Sessione 99, issue #304 — in attesa di ratifica)
+- **Documenti DRAFT**: 10 (`00`, `01`, `06`, `07`, `08`, `09`, `12`, `15`, `17`, `18`) — il Boss ha deciso in S13 di non promuoverli (D.13.8); `06` ora v0.7, `07` ora v0.4, `08` ora v0.16, `09` ora v0.9, `12` ora v1.10, `17` ora v0.3, `18` ora v2.47; **`28` ora v1.0 🟢 APPROVED** (il lookup MusicBrainz, Sessione 111, issue #339: le 14 decisioni D-MB.1…D-MB.14 sono **ratificate** e l'implementazione, issue #245, è `agent-ready`); **`22`–`27` promossi a 🟢 APPROVED v1.0 nella Sessione 87** (ratifica del project owner al merge della PR #273): `22` (posizionamento competitivo) e `23`–`27` (pacchetto di specifiche implementabili delle 7 story rimanenti, D-23.1…D-27.6), ora **vincolanti** per gli agenti; **`19` promosso a 🟢 APPROVED v1.0** nella Sessione 67 (issue #201) e **uscito da questo elenco**, come l'**ADR-0009** (v1.0 🟢); `04` **promosso a 🟢 APPROVED v1.0** nella Sessione 59 (issue #178); `20` **promosso a 🟢 APPROVED v1.0** nella Sessione 57 (issue #172) e uscito da questo elenco; `21` **promosso a 🟢 APPROVED v1.0** nella Sessione 62 (issue #187) e uscito da questo elenco
 - **Documenti TODO**: 0
 - **Licenza**: **AGPL-3.0** (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201; l'obbligo del §13, offerta del sorgente agli utenti in rete, è il requisito aperto dell'issue **#202**)
 - **Business model**: Open-source puro, no monetizzazione
@@ -2419,7 +2419,7 @@ quello di jsdom, mentre la CI gira su Node 24.
 - **Sessione 97** — implementazione **Story 3.2 «Ricordi + Share»** (issue #241, branch `feat/241-story-3-2---ricordi-share`, claim `kilo-HP-ELITEBOOK-6e15`): la schermata ⑪ **Ricordi** (feed a pagine di 10 con infinite scroll, i `dismissed` esclusi dal feed ma **presenti** nel database, ordinamento per `Insight.confidence`), il foglio ⑫ **ShareSheet** (dialog accessibile con focus trap e stati `generating`/`ready`/`error`), la card **1080×1350** disegnata a mano su canvas e il **capitolo HTML autonomo** (export statico alternativo, nessuno script né stile esterno), le azioni di condivisione con **fallback** (Web Share API → download, clipboard → download) e il **tagging manuale** (nome e parole chiave dell'era, nota libera del ricordo) con la **conservazione dei campi dell'utente al ricalcolo** (`Insight.userNote` e `Insight.status` riportati dagli insight esistenti a quelli nuovi: senza, il nome di un'era sparisce al primo ricalcolo dell'analisi). **37 test** nuovi; i18n IT/EN per le nuove stringhe. Documenti allineati: `11-BACKLOG.md` v1.6.36, `06-UX-FLOWS-STATES.md` v0.5, `07-UI-SPEC.md` v0.2, `08-COPY-I18N.md` v0.14, `18-DEV-LOG.md` v2.30 (§53), `docs/state/stories/3.2-ricordi-share.md` e `docs/state/sessions/97-ricordi-share.md` (nuovi).
 - **Sessione 103** — implementazione **Story 3.3 «Esplora + Analisi»** (issue #240, branch `feat/240-story-3-3---esplora-analisi-schermate-9`, claim `kilo-hp-elitebook-d957`): la schermata ⑨ **Esplora** (ricerca sul **proprio** catalogo — artisti, brani, album, generi, mood — con **debounce di 300 ms**, risultati ordinati per `listenCount`, nessuna richiesta di rete) e la schermata ⑩ **Analisi** (il `QuadrantChart` valence/energy con un punto per mese, la **frase in prosa** che accompagna il grafico e gli **insight persistiti** — eventi e ricordi — con le tre azioni dell'utente). Il **deep-link interno** porta dal punto del quadrante alla Timeline (`AppSection` + `AppFocus`, senza router: D-25.1); il mood della settimana letto da `mood_week` è adesso **tradotto** nella shell. **20 test** nuovi; i18n IT/EN per le nuove stringhe (le chiavi già esistenti sono state usate, non duplicate). Documenti allineati: `11-BACKLOG.md` (sezione Story 3.3), `07-UI-SPEC.md` v0.3 (§2.8, §2.9), `08-COPY-I18N.md` v0.15 (§2.5, §2.6, §2.15), `18-DEV-LOG.md` v2.31 (§54), `docs/state/stories/3.3-esplora-analisi.md` e `docs/state/sessions/103-story-3-3-esplora-analisi.md`.
 - **Sessione 104** — implementazione **Story 3.5 «Anteprima e modalità demo in onboarding»** (issue #270, branch `feat/270-story-3-5---anteprima-e-modalita-demo-in`, claim `kilo-hp-elitebook-a320`): la CTA **«Scopri come funziona»** sul **primo passo** dell'onboarding apre il **diario di esempio** — il fixture `fixtures/demo-user.json` (rigenerato con **75 album** e **200 feature** deterministiche, tre fasi musicali su 366 giorni, `generatedAt` derivato dal seed) caricato in un **database separato** (`life-soundtrack-demo`): nessuna scrittura nel database dell'utente, e l'uscita lo cancella con un click. Lo schermo è la **stessa Home** degli altri utenti (nessun renderer parallelo), con un banner dichiarativo. Il **reveal** post-import mostra le prime righe della timeline **reale** (≥3) e l'anno **calcolato** dallo span dei dati. **19 test** nuovi (10 in `@ls/core`, 9 in `@ls/web`); i18n IT/EN per le 12 chiavi nuove. Documenti allineati: `11-BACKLOG.md` v1.6.37 (sezione Story 3.5), `06-UX-FLOWS-STATES.md` v0.7 (§2.5, §2.14), `07-UI-SPEC.md` v0.4 (§2.10c), `08-COPY-I18N.md` v0.16 (§2.1), `10-TESTING.md` v1.3 (§3.4), `18-DEV-LOG.md` v2.32 (§55), `docs/state/stories/3.5-anteprima-onboarding-demo.md` e `docs/state/sessions/104-story-3-5-anteprima-demo.md`.
-- **Prossimo passo tecnico** (aggiornato alla Sessione 107, issue #242): l'**EPIC 3** ha **chiuso il percorso end-to-end dell'app** — la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77: schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app, scelta onboarding/app legata ai dati), la **3.2** (Ricordi + Share, Sessione 97: schermata ⑪ e ShareSheet ⑫, card 1080×1350, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103: schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104: il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Dietro: il **lookup MusicBrainz** (Story 4.2, P2 — la cascata funziona anche senza; **la specifica è ratificata** in `28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**, Sessione 111, issue #339: l'implementazione **#245** è **in corso**, Sessione 112) e la **5.2/5.1** (privacy, export e purge), che è il gate per testare con dati personali reali. Fuori perimetro e dichiarato: il **pattern analyzer** (`04§4`) e la **session segmentation** (`04§2`).
+- **Prossimo passo tecnico** (aggiornato alla Sessione 107, issue #242): l'**EPIC 3** ha **chiuso il percorso end-to-end dell'app** — la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77: schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app, scelta onboarding/app legata ai dati), la **3.2** (Ricordi + Share, Sessione 97: schermata ⑪ e ShareSheet ⑫, card 1080×1350, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103: schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104: il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Il **lookup MusicBrainz** (Story 4.2) è **completato** (Sessione 112, issue #245, PR #341, merge `fa9f8f5`): il catalogo riconosce i propri brani per recording MBID, ISRC, release MBID e generi. Dietro: la **5.1** (la schermata Impostazioni, issue #244) e la **5.2** (export e purge, issue #246), che è il gate per testare con dati personali reali. Fuori perimetro e dichiarato: il **pattern analyzer** (`04§4`) e la **session segmentation** (`04§2`).
 
 ---
 *Questo file viene aggiornato ad ogni sessione. Non modificarlo senza aggiornare anche `SESSIONS.md`.*
@@ -16452,8 +16452,29 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 
 ---
 
+## 64. Issue #342 — `apply-merge-state.mjs` scriveva `merged_date` vuota nelle story (Sessione 113)
+
+**Branch**: `feat/342-apply-merge-state-mjs-scrive-merged-date`
+**Issue di tracking**: **#342**
+**Data**: 2026-12-04
+**Stato**: 🟡 IN PROGRESS — il writer è corretto e il suo percorso di produzione è coperto da un test; PR in apertura
+
+| # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
+|---|------|---------|-------|-------------------|------|
+| 342-1 | P | Dopo il merge della PR #341 la **CI su `main` è rossa** (`gates-docs` e `quality`): `4.2-musicbrainz-lookup.md: merged_date non coincide con la data di merge della PR #341 (dichiarato: "(vuoto)", reale: "2026-12-04T16:39:21Z")` | `apply-merge-state.mjs` calcolava la data delle story **a livello di modulo** (`const mergedDate = mergedAt ? mergedAt.slice(0, 10) : ''`), cioè **prima** che i dati della PR fossero scaricati: nel percorso di produzione `mergedAt` è ancora `null` a quel punto ⇒ la data era **sempre** vuota. Le **sessioni** non ne risentono (leggono `mergedAt` al momento della scrittura) | La data delle story è ora **letta al momento della scrittura** (`storyMergedDate()`), dopo `ensurePrData()`: il valore dipende da quando la PR è stata letta, non da quando il modulo è stato valutato | `scripts/apply-merge-state.mjs` (riga 389 e il ramo delle story) |
+| 342-2 | L | La suite del writer **passava**: il bug non era visibile | Gli scenari passavano `--sha` e `--date`: con la data **da riga di comando** `mergedAt` è valorizzata al caricamento del modulo, e la data delle story risultava corretta. Il workflow invece chiama il writer **senza** `--date` (i dati arrivano dalla API) ⇒ **il percorso di produzione non era mai stato esercitato** | Nuovo scenario **T10**: il writer gira **senza** `--sha`/`--date` contro un **server HTTP finto** (l'API), e lo story file deve ricevere una `merged_date` **non vuota**. La suite passa da 36 a **37 assert** | `scripts/test-apply-merge-state.mjs` |
+| 342-3 | L | Lo scenario T10 si è bloccato al primo tentativo, e il sintomo sembrava un altro bug | Il test usava `execFileSync`: **blocca** il process loop del padre — che è il server — e il figlio non veniva mai servito (deadlock: il figlio aspetta la connessione, il padre non accetta finché il figlio non esce) | Il test esegue il writer in modo **asincrono** (`spawn`), così il server accetta la connessione mentre il figlio è in volo | `scripts/test-apply-merge-state.mjs` |
+| 342-4 | P | Lo state file della Story 4.2 dichiarava `merged: false` e `merged_date:` vuota, e il gate `check-merge-state.mjs` lo segnalava come drift | Io avevo copiato nel file di state della story i campi **in stile sessione** (`merged`, `merged_commit`, `merged_date`): lo **schema delle story** non ha il campo `merged`, e il writer ha riempito `merged_commit` lasciando vuota la data | Lo state file è allineato allo schema: `status: done`, `merged_commit`, `merged_date` in formato `YYYY-MM-DD` (come lo schema delle story vuole), e il campo `merged:` — che lo schema non prevede — **rimosso** | `docs/state/_index.md` §"Schema frontmatter" · `docs/state/stories/4.2-musicbrainz-lookup.md` |
+
+**Lesson learned**: *un test che simula solo il modo felice dell'invocazione non copre il percorso di produzione*. Il writer ha due modi di imparare il merge commit e la data: dalla riga di comando (`--sha`/`--date`, usata dai test) o dalla API (usata dal workflow). La suite esercitava solo il primo, e il bug viveva esattamente nel secondo — la variabile era calcolata **al caricamento del modulo**, quando la API non era ancora stata interrogata. E *un deadlock fra processo padre e figlio si presenta come un bug nel prodotto*: il sintomo (il writer "appeso") puntava al writer, la causa era nel test (`execFileSync` che blocca l'event loop del server).
+
+**Verifica**: `node scripts/test-apply-merge-state.mjs` → **37 assert, 0 falliti** (da 36); `node scripts/check-merge-state.mjs` → 0 falliti; `node scripts/check-protocol-consistency.mjs` → 6 check; `node scripts/check-encoding.mjs` → 0 errori; `pwsh scripts/generate-bundle.ps1 -Check` → exit 0.
+
+---
+
 | Versione | Data | Modifiche |
 |----------|------|-----------|
+| 2.47 | 2026-12-04 (issue #342) | **§64 Sessione 113 — `apply-merge-state.mjs` scriveva `merged_date` vuota negli state file delle story**: dopo il merge della PR #341 la **CI su `main` è diventata rossa** (`gates-docs` e `quality`: «`merged_date` non coincide con la data di merge della PR #341 (dichiarato: "(vuoto)", reale: "2026-12-04T16:39:21Z")»). La causa era nel writer: la data delle story veniva calcolata **a livello di modulo** (`const mergedDate = mergedAt ? mergedAt.slice(0, 10) : ''`), cioè **prima** che i dati della PR arrivassero dalla API — nel percorso di produzione (il workflow chiama il writer **senza** `--sha`/`--date`) il valore era quindi **sempre** vuoto; le sessioni non ne risentono perché leggono `mergedAt` al momento della scrittura. Fix: la data delle story è ora **letta al momento della scrittura** (`storyMergedDate()`), dopo `ensurePrData()`. La suite non lo vedeva perché simulava la data **da riga di comando**: nuovo scenario **T10** (il writer **senza** `--sha`/`--date` contro un **server HTTP finto** che fa da API), da 36 a **37 assert**. Sanato anche il drift dello state file della 4.2 (`merged_date` reale, e rimosso il campo `merged:` che lo schema delle story non prevede). `scripts/apply-merge-state.mjs` · `scripts/test-apply-merge-state.mjs` · `docs/state/stories/4.2-musicbrainz-lookup.md` |
 | 2.46 | 2026-12-04 (issue #245) | **§63 Sessione 112 — Story 4.2 «Lookup MusicBrainz»: l’implementazione**: i **dieci deliverable** T4.2.1…T4.2.10 sono implementati (i tipi del provider, il provider con query a due clausole e fallback a una, il filtro lato client, la persistenza read-merge-write con la guardia sul conflitto, il cursore `musicbrainz.cursor` in `settings`, il delta di `rekey()`, il job con i tre trigger e il budget, i sette mock delle API esterne, i **42 test**, l’implementazione della porta `HttpClient`, le sei chiavi i18n `enrichment.musicbrainz.*`). La CSP era già stata allineata nella Sessione 111: il vincolo residuo è **non introdurre altri host**. **Tre scostamenti dalla spec, dichiarati** nello state file della story: (a) il client HTTP sta nel **core**, non in `apps/web` — le app non possono importare i tipi del core (i `types` del subpath risolvono su `dist/` e il `typecheck` di `@ls/web` gira **prima** del `build` del core); (b) `MusicBrainzQuery` ha un campo `albumName` **solo locale** (serve a scegliere il release per titolo e **non entra mai nella query**); (c) la persistenza verifica **da sé** la corrispondenza del titolo dell’album prima di scrivere `Album.mbid` (difesa in profondità). Aggiunto il delta di `rekey()`: la promozione esiste **anche** dalle chiavi `mbid:` (`mbid:` → `isrc:`), prima esclusiva delle `fuzzy:`. `pnpm verify` verde (lint, typecheck, build), **730 test** del core; gli 8 test del web che falliscono in locale sono i test del `localStorage`, **preesistenti** (Node 26 ombreggia il `localStorage` di jsdom: la CI gira su Node 24) |
 | 2.45 | 2026-12-04 (issue #339) | **§62 Sessione 111 — Story 4.2 «Lookup MusicBrainz»: la spec è ratificata**: `docs/28-MUSICBRAINZ-LOOKUP.md` passa da **v0.1 🟡 DRAFT** a **v1.0 🟢 APPROVED** e le **quattordici decisioni** D-MB.1…D-MB.14 diventano **vincolanti**; i **12 acceptance criteria** riscritti sostituiscono i tre originali e l'issue di implementazione **#245** passa da `needs-spec` a **`agent-ready`**. Allineate le sette sezioni legacy che la spec tocca: `02` **v1.9** (semantica dei tre MBID: `Track.mbid` recording, `Artist.mbid` artista, `Album.mbid` **release**; promozione `rekey()` anche dalle chiavi `mbid:`), `05` **v1.7** (§6.4 il ramo metadati, prima del ramo AcousticBrainz), `09` **v0.9** (cosa esce; la **fingerprint** non reversibile al posto della query), `12` **v1.10** (§2.1 la CSP dichiarata), `14` **v1.2** (Recording MBID / Artist MBID / **Release MBID**), `21` **v1.3** (§7.1 il prerequisito è approvato ma non ancora implementato), `11-BACKLOG.md` **v1.6.40** (la Story 4.2 è implementabile) e `docs/INDEX.md`; nuovo `docs/state/stories/4.2-musicbrainz-lookup.md` (`status: todo`). **Tre correzioni di fatto** fatte in ratifica: (a) il **conteggio degli AC** era dichiarato **11** in cinque documenti mentre la §17 ne ha **12** (verificato meccanicamente); (b) **la premessa sulla CSP** era falsa: il wildcard `https://*.musicbrainz.org` **non copre il dominio nudo**, e l'host che non è un endpoint era dichiarato al suo posto ⇒ l'host canonico **non era ammesso** e ogni chiamata sarebbe stata bloccata (misurato il 2026-12-04): nuova premessa §2.10 e allineamento del codice applicato come deliverable dell'implementazione; (c) **riparata** la riga 0.8 del changelog di `09`, spezzata da quattro caratteri **CR sciolti** che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry` (la riga della tabella non era renderizzabile e nessun gate lo segnalava) |
 | 2.44 | 2026-12-04 (issue #331) | **§60 Sessione 109 — Story 4.2 «Lookup MusicBrainz»: la specifica dedicata è scritta** (`docs/28-MUSICBRAINZ-LOOKUP.md` **v0.1 🟡 DRAFT**): la Story 4.2 aveva tre acceptance criteria generici e nessuna specifica. La spec dichiara il contratto `MusicBrainzLookupProvider`, la query a due clausole con il **fallback** a una clausola, il criterio di matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, in ambiguità **nessun match**), il **release MBID** in `Album.mbid`, i generi dal recording con soglia di voti, la cache **senza tabelle nuove**, il delta di `rekey()` (`mbid:` → `isrc:`), l'integrazione **prima** del ramo AcousticBrainz e il rate limit 1 req/s con il **503** di MusicBrainz. Le **14 decisioni D-MB.1…D-MB.14** sono chiuse come proposte e **da ratificare** (l'implementazione, issue #245, resta `needs-spec`). Le premesse sono **fatti misurati** il 2026-12-04: `musicbrainz.org/ws/2` con CORS aperta (l'host `api.musicbrainz.org` dichiarato nella CSP non è un endpoint), il rifiuto è **503 + `Retry-After`**, la search non restituisce ISRC né generi (⇒ due richieste per brano), **`score=100` per tre recording diversi** (il punteggio non disambigua) e la clausola `artist` che può azzerare i risultati. Documenti allineati: `docs/11-BACKLOG.md` v1.6.39 (sezione Story 4.2), `docs/INDEX.md` (riga `28` e conteggio legacy), `docs/state/sessions/109-musicbrainz-lookup-spec.md` (nuovo), `scripts/generate-bundle.ps1` `$files`, `docs/BUNDLE.md` rigenerato. *La riga è 2.44 e non 2.43: la 2.43 era già stata assegnata alla Sessione 110 (issue #335), mergiata prima* |
@@ -26119,6 +26140,124 @@ quello di jsdom, mentre la CI gira su Node 24.
 
 
 
+===== FILE: docs/state/sessions/113-apply-merge-state-merged-date.md =====
+
+---
+number: 113
+title: "apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)"
+date: 2026-12-04
+state: 🟡
+merged: false
+merged_commit: ""
+merged_date: ""
+branch: feat/342-apply-merge-state-mjs-scrive-merged-date
+pr: 0
+claim: kilo-hp-elitebook-a0ba
+tags: [devops, protocol, ci, testing]
+---
+
+# Sessione 113 — apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)
+
+> **Issue di tracking**: **#342**
+> **Branch**: `feat/342-apply-merge-state-mjs-scrive-merged-date`
+> **Numero di sessione**: **113** — il massimo su `origin/main` era 112 (Sessione 112, il lookup MusicBrainz).
+
+## Sintesi
+
+Dopo il merge della PR #341 (Story 4.2 — il lookup MusicBrainz) la **CI su `main` è
+diventata rossa**: il job `gates-docs` e l'aggregatore `quality` fallivano con
+
+```
+[FAIL] 4.2-musicbrainz-lookup.md: `merged_date` non coincide con la data di merge della PR #341
+       (dichiarato: "(vuoto)", reale: "2026-12-04T16:39:21Z")
+```
+
+La causa non era lo state file: era **il writer**. `scripts/apply-merge-state.mjs`
+calcolava la data delle story **a livello di modulo**:
+
+```js
+const mergedDate = mergedAt ? mergedAt.slice(0, 10) : '';
+```
+
+La riga viene valutata **quando il modulo viene caricato**, e in quel momento
+`mergedAt` è ancora `null`: il valore della data arriva dopo, dalla API, dentro
+`ensurePrData()`. Nel percorso di produzione — il workflow chiama il writer
+**senza** `--sha`/`--date` — la data delle story era quindi **sempre vuota**. Le
+**sessioni** non ne risentono: leggono `mergedAt` al momento della scrittura.
+
+Il fix è una riga di sostanza: la data delle story è ora **letta al momento della
+scrittura** (`storyMergedDate()`), dopo `ensurePrData()`. Il valore dipende da
+*quando* la PR è stata letta, non da *quando* il modulo è stato valutato.
+
+## Il perché la suite non lo aveva visto
+
+Gli scenari di `scripts/test-apply-merge-state.mjs` invocavano il writer con
+`--sha SHA --date DATE`: con la data **da riga di comando**, `mergedAt` è
+valorizzata al caricamento e la data delle story risultava corretta. Il
+**percorso di produzione non era mai stato esercitato**.
+
+Ora lo è: il nuovo scenario **T10** gira il writer **senza** `--sha`/`--date`
+contro un **server HTTP finto** che fa da API, e lo story file deve ricevere una
+`merged_date` **non vuota**. La suite passa da 36 a **37 assert**.
+
+Lo scenario, alla prima esecuzione, si è bloccato: e il sintomo sembrava un
+altro bug. La causa era nel **test**: `execFileSync` **blocca** il process loop
+del padre — che è il server — e il figlio non veniva mai servito (deadlock: il
+figlio aspetta la connessione, il padre non accetta finché il figlio non
+esce). Il test ora esegue il writer in modo asincrono (`spawn`).
+
+## Decisioni
+
+| Scelta | Perché |
+|--------|--------|
+| Leggere la data **al momento della scrittura** invece di correggere l'ordine di inizializzazione | Il modulo non deve conoscere il momento in cui la PR verrà letta: la dipendenza è implicita e fragile |
+| Non cambiare il **formato** (`YYYY-MM-DD` per le story, ISO-8601 per le sessioni) | È lo schema (`docs/state/_index.md`): il bug era il *valore*, non il formato |
+| Aggiungere il caso di regressione con una **API finta** | Un test che simula solo la riga di comando non copre il percorso che il workflow usa davvero |
+| Sanare anche lo **state file** della 4.2 (rimuovere il campo `merged:`, che lo schema delle story non prevede) | Io avevo copiato i campi in stile *sessione*: il drift veniva da lì, e il gate l'ha segnalato correttamente |
+
+## Analisi di avanzamento
+
+Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
+test che copre il percorso che il workflow usa davvero. La lezione che resta
+non è sul writer ma sul **metodo**: la suite passava perché simulava
+l'invocazione che le faceva comodo, non quella che il protocollo usa.
+
+Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
+falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
+6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
+
+## Lesson learned
+
+- **Un test che simula solo il modo felice dell'invocazione non copre il
+  percorso di produzione**: il writer ha due modi di imparare il merge commit e la
+  data (riga di comando o API) e la suite ne esercitava uno solo.
+- **Un deadlock fra processo padre e figlio si presenta come un bug nel
+  prodotto**: il sintomo («il writer è appeso») puntava al writer, la causa
+  era nel test. Quando un test si blocca, la prima domanda è *dove si blocca*,
+  non *chi è buggato*.
+- **Il gate che segnala il drift ha ragione**: il `check-merge-state.mjs` ha
+  visto che la data dichiarata non coincideva con quella reale, e la causa era
+  il writer. La regola del protocollo («se un gate segnala un drift, il drift si
+  corregge nel file che il gate indica — non nel gate») ha indicato il file
+  giusto.
+
+## Documenti aggiornati
+
+- `scripts/apply-merge-state.mjs` — la data delle story letta al momento della scrittura
+- `scripts/test-apply-merge-state.mjs` — lo scenario **T10** (percorso di produzione, API finta) e l'esecuzione asincrona
+- `docs/state/stories/4.2-musicbrainz-lookup.md` — il drift sanato (`merged_date` reale, campo `merged:` rimosso)
+- `docs/11-BACKLOG.md` — la Story 4.2 passa a **✅ DONE** e la riga dell'EPIC 4 nella tabella delle roadmap, changelog 1.6.42
+- `docs/INDEX.md` — il «Prossimo passo tecnico» e la versione del DEV-LOG
+- `docs/18-DEV-LOG.md` — entry §64 + changelog 2.47
+- `docs/state/sessions/113-apply-merge-state-merged-date.md` — questo file
+- `scripts/generate-bundle.ps1` + `docs/BUNDLE.md` — `$files` e bundle rigenerato
+
+---
+
+**Claim**: `kilo-hp-elitebook-a0ba` (UTC 2026-12-04)
+
+
+
 ===== FILE: docs/state/stories/1.3-adapter-lastfm-listenbrainz.md =====
 
 ---
@@ -27948,9 +28087,8 @@ title: "MusicBrainz lookup"
 phase: 2
 area: enrichment
 status: done
-merged: false
 merged_commit: "fa9f8f5ca4b3c8686c493ab237052b162bb95f8e"
-merged_date: 
+merged_date: 2026-12-04
 branch: feat/245-story-4-2-musicbrainz-lookup
 pr: 341
 claim: kilo-hp-elitebook-a0ba
@@ -35961,7 +36099,7 @@ Ogni bug fixato deve avere un test di regressione. Il test va aggiunto al fixtur
 
 # 11 — Backlog Strutturato
 
-> Status: 🟢 APPROVED · Versione 1.6.40 · Sessione 111 (2026-12-04, ratifica della spec 4.2) · l'**EPIC 3** (UI) ha **chiuso il percorso end-to-end**: la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77 — schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app), la **3.2** (Ricordi + Share, Sessione 97 — schermata ⑪ e ShareSheet ⑫, card 1080×1350 su canvas, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103 — schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104 — il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'app non è più solo onboarding: la scelta fra onboarding e app è legata ai **dati**. L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Restano la **5.2/5.1** (export e purge, privacy), il **lookup MusicBrainz** (4.2, P2) e la **6.1** (upgrade stack, post-implementazione). Il buco rilevato il 2026-11-02 — i **motori di analisi dell'EPIC 2 scritti e testati in core ma mai eseguiti dall'app** — è **chiuso**: la **2.5** (collegamento del pipeline di analisi all'app) è **mergata in `main`** (issue #266, PR #295, merge `265fa50`). Fuori perimetro e dichiarato: la **session segmentation** (`04§2`) e il **pattern analyzer** (`04§4`)
+> Status: 🟢 APPROVED · Versione 1.6.42 · Sessione 113 (2026-12-04, il writer post-merge) · l'**EPIC 3** (UI) ha **chiuso il percorso end-to-end**: la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77 — schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app), la **3.2** (Ricordi + Share, Sessione 97 — schermata ⑪ e ShareSheet ⑫, card 1080×1350 su canvas, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103 — schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104 — il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'app non è più solo onboarding: la scelta fra onboarding e app è legata ai **dati**. L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Restano la **5.2/5.1** (export e purge, privacy), il **lookup MusicBrainz** (4.2, P2) e la **6.1** (upgrade stack, post-implementazione). Il buco rilevato il 2026-11-02 — i **motori di analisi dell'EPIC 2 scritti e testati in core ma mai eseguiti dall'app** — è **chiuso**: la **2.5** (collegamento del pipeline di analisi all'app) è **mergata in `main`** (issue #266, PR #295, merge `265fa50`). Fuori perimetro e dichiarato: la **session segmentation** (`04§2`) e il **pattern analyzer** (`04§4`)
 > Formato: Epic → Story → Task con acceptance criteria verificabili
 
 ---
@@ -36545,7 +36683,7 @@ Consegnato: il nastro (`apps/web/src/components/ContextRibbon.tsx`) con un segme
 
 ### Story 4.2 — MusicBrainz lookup `[PHASE-2]` `[AREA:enrichment]` `[PRI:I]` `[SIZE:M]`
 
-**Stato**: 👀 **IN REVIEW** (Sessione 112, issue **#245**): l'implementazione è **completa** — i dieci deliverable T4.2.1…T4.2.10 e i **dodici acceptance criteria** ratificati in `28§17` sono coperti (42 test nuovi; `pnpm verify` verde). La specifica dedicata `docs/28-MUSICBRAINZ-LOOKUP.md` è **v1.0 🟢 APPROVED** (ratificata dal project owner nella Sessione 111, issue **#339**): le **quattordici decisioni** D-MB.1…D-MB.14 sono **ratificate** e vincolanti. I tre scostamenti dalla spec (il client HTTP nel core, il campo `albumName` solo locale, la verifica del titolo dell'album in persistenza) sono dichiarati in `docs/state/stories/4.2-musicbrainz-lookup.md`.
+**Stato**: ✅ **DONE** — **implementata nella Sessione 112 (issue #245, PR #341, merge `fa9f8f5`)**: i dieci deliverable T4.2.1…T4.2.10 e i **dodici acceptance criteria** ratificati in `28§17` sono coperti (42 test nuovi; `pnpm verify` verde). Il catalogo riconosce i propri brani per recording MBID, ISRC, release MBID e generi. La specifica dedicata `docs/28-MUSICBRAINZ-LOOKUP.md` è **v1.0 🟢 APPROVED** (ratificata dal project owner nella Sessione 111, issue **#339**): le **quattordici decisioni** D-MB.1…D-MB.14 sono **ratificate** e vincolanti. I tre scostamenti dalla spec (il client HTTP nel core, il campo `albumName` solo locale, la verifica del titolo dell'album in persistenza) sono dichiarati in `docs/state/stories/4.2-musicbrainz-lookup.md`.
 
 **Descrizione**: Popolare il catalogo con gli identificativi MusicBrainz: il **recording MBID** e l'**ISRC** del brano, il **release MBID** dell'album e i **generi**. È ciò che permette alla dedup di salire da `fuzzy:` a `isrc:`/`mbid:` (`02§5`), al ramo AcousticBrainz della pipeline audio di partire (`21§7.1`) e alla firma delle ere di avere una distribuzione di generi (`04§5`). **Non** è più il prerequisito dell'artwork: la cascata iTunes → Cover Art Archive → placeholder funziona anche senza MBID (D-22.4).
 
@@ -36702,7 +36840,7 @@ Quando un agente arriva sul repo, deve **tentare** le story in questo ordine di 
 16. **4.3** Artwork enrichment — **completata** (Sessione 107, issue #242, PR #326 merged `c277aba`, 2026-11-09): l'ancora visiva del diario, e il moltiplicatore delle story vicine (colore dell'era, card condivisibile, lettura del mood). **Non dipende più dal lookup MusicBrainz** (D-22.4) e **non usa Spotify**: la cascata ratificata è **iTunes → Cover Art Archive → placeholder** (D-24.2), con il cursore `artwork.cursor` in `settings` al posto di una migrazione (D-24.3). Dettagli: `docs/state/stories/4.3-artwork-enrichment.md`
 17. **3.2, 3.3, 3.5** UI — la **3.1** (Home + Timeline) è **completata** (Sessione 77, issue #233), la **3.4** (nastro contesto) pure (Sessione 76, issue #231) e la **3.2** (Ricordi + Share) **completata** (Sessione 97, issue #241: il feed ⑪, il ShareSheet ⑫, la card 1080×1350 su canvas e il capitolo HTML autonomo — un **capitolo statico**, mai un dump del database — e il tagging manuale). Restano la **3.3** (Esplora + Analisi: insight **in prosa**, non un grafico in più) e la **3.5** (anteprima/demo in onboarding): le due chiudono il percorso end-to-end. La 3.3 consuma l'output della **2.5**
 18. **5.2, 5.1** privacy — nell'ordine **5.2 → 5.1**: export e purge sono l'atto di fiducia che rende vera la promessa della privacy (pulsanti **prominenti**, non nascosti in un menu), la pagina «Come trattiamo i tuoi dati» ne è la traduzione in linguaggio utente (D-22.7)
-19. **4.2** Lookup MusicBrainz — **P2**: utile per la precisione dei metadati, non per l'esperienza; non è più il prerequisito dell'artwork (D-22.4). **La specifica è ratificata** (`docs/28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**, Sessione 111, issue #339): le 14 decisioni D-MB.1…D-MB.14 sono **vincolanti** e l'implementazione (issue **#245**) è `agent-ready`
+19. **4.2** Lookup MusicBrainz — **P2**: utile per la precisione dei metadati, non per l'esperienza; non è più il prerequisito dell'artwork (D-22.4). **Completata** (Sessione 112, issue #245, PR #341, merge `fa9f8f5`): la specifica ratificata (`docs/28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**, Sessione 111, issue #339) e le 14 decisioni D-MB.1…D-MB.14 sono **vincolanti**
 20. **6.1** Upgrade stack a ultime major — **solo al termine dell'implementazione** (D.10.2): non blocca le fasi 0-5
 
 **Regola di selezione per agenti paralleli (ADR-0006)**: l'ordine sopra è l'ordine di **tentativo**, non una scelta automatica. Un agente lavora la prima story dell'ordine che sia **libera** — issue `agent-ready` senza label `in-progress` (o con claim stantio oltre le 12h). Se la prima è già claimata da un altro agente, passa alla successiva. La procedura obbligatoria — claim, riverifica, cascata, TTL — è definita in `AGENTS.md` §"🎫 Presa in carico delle story (claim)". **Nessuna selezione di story avviene senza quella procedura.**
@@ -36718,7 +36856,7 @@ Quando un agente arriva sul repo, deve **tentare** le story in questo ordine di 
 | EPIC | Story | Stato | Note |
 |------|-------|-------|------|
 | 2-3 | 2.x analisi, 3.x UI | ⬚ TODO | dipendono da 0.2 ✅ · l'**EPIC 2** ha implementato 2.1 (mood), 2.2 (ere), 2.3 (eventi) e 2.4 (ricordi), e la **2.5** li ha **collegati all'app** (issue #266, PR #295, merge `265fa50`): l'orchestratore gira in coda dopo l'import e la Home/Timeline leggono gli insight dal DB · nell'**EPIC 3** sono completate la **3.4** (nastro contesto, Sessione 76, issue #231), la **3.1** (Home + Timeline, Sessione 77, issue #233) e la **3.2** (Ricordi + Share, Sessione 97, issue #241): l'app ha ora le sue prime tre schermate vere e il tagging manuale. Restano la **3.3** (Esplora + Analisi) e la **3.5** (anteprima/demo in onboarding, nuova, Sessione 85) |
-| 4 | 4.x enrichment (audio features, artwork, generi) | ⬚ TODO | dipende da 0.2 ✅ · **4.1 completata** (Sessione 64, issue #188, PR #197, merge `7458220`) e **4.3 completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): restano **4.2** (lookup MusicBrainz, P2 — la cascata dell'artwork funziona anche senza MBID), i generi e la **4.4** (DB IP→città, specificata dalla ratifica dell'ADR-0009 nella Sessione 67) |
+| 4 | 4.x enrichment (audio features, artwork, generi) | ⬚ TODO | dipende da 0.2 ✅ · **4.1 completata** (Sessione 64, issue #188, PR #197, merge `7458220`) e **4.3 completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): la **4.2 è completata** (lookup MusicBrainz, Sessione 112, issue #245, PR #341, merge `fa9f8f5`); restano i generi come dati aggregati e la **4.4** (DB IP→città, specificata dalla ratifica dell'ADR-0009 nella Sessione 67) |
 | 1-3 | **1.6, 4.4, 3.4** geo e contesto di ascolto | ✅ **DONE** (tranche chiusa) | la specifica è **ratificata** (`19-GEO-CONTEXT.md` v1.0 🟢, `13-ADR/0009` v1.0 🟢, Sessione 67, issue #201): la **1.6** fonda lo schema e il classificatore L1 — **completata** (Sessione 68, issue #205, PR #209, merge `68c27e5`) — la **4.4** porta il DB MMDB on-demand e la derivazione della città (opt-in) — **completata** (issue #221) — la **3.4** disegna il nastro contesto — **completata** (Sessione 76, issue #231). L2 è il «condimento»: L0/L1 reggono da sole |
 | 5 | 5.x privacy | ⬚ TODO | — |
 | 6 | 6.1 Upgrade stack a ultime major | ⬚ SCHEDULED (post-impl) | D.10.2: solo a implementazione conclusa |
@@ -53703,7 +53841,8 @@ docs/BUNDLE.md                             # snapshot di tutto il repository (in
  * Uso: node scripts/test-apply-merge-state.mjs
  * Exit code: 0 = tutti gli scenari passano, 1 = almeno uno fallisce.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -53767,6 +53906,34 @@ function runTool(dir, prNumber) {
       stdout: `${err.stdout ?? ''}${err.stderr ?? ''}`,
     };
   }
+}
+
+/**
+ * Esegue il writer **senza** `--sha`/`--date` (il percorso di produzione: i
+ * dati arrivano dalla API), con un server HTTP finto.
+ *
+ * Asincrona per una ragione precisa: `execFileSync` **bloccherebbe** il
+ * process loop del padre — che è il server — e il figlio non verrebbe mai
+ * servito (deadlock: il figlio aspetta la connessione, il padre non accetta
+ * finche' il figlio non esce).
+ */
+function runToolAgainstApi(dir, prNumber, apiUrl) {
+  return new Promise((resolve) => {
+    const child = spawn(
+      'node',
+      [TOOL, '--pr', String(prNumber), '--root', dir, '--api', apiUrl],
+      { env: { ...process.env }, stdio: ['pipe', 'pipe', 'pipe'] },
+    );
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.on('close', (code) => resolve({ code, stdout: `${stdout}${stderr}` }));
+  });
 }
 
 const session = (number, pr) =>
@@ -53927,6 +54094,49 @@ const story = (id, pr, status = 'in_review', branch = 'feat/test-story') =>
   assert(res.code === 0, `T9: seconda esecuzione -> exit 0 (ottenuto ${res.code})`);
   assert(first === second, 'T9: la seconda esecuzione non cambia il file (idempotente)');
   assert(res.stdout.includes('gia\' in sync'), 'T9: il log dichiara lo stato gia\' in sync');
+}
+
+// --- T10: il percorso di PRODUZIONE: la data arriva dalla API --------------
+// Il workflow chiama il writer **senza** `--sha`/`--date`: i dati della PR
+// arrivano dalla API, DOPO la valutazione del modulo. Prima del fix la story
+// riceveva una `merged_date` **vuota** (issue #342): la CI su `main` restava
+// rossa perche' il gate `check-merge-state.mjs` confronta la data dichiarata
+// con quella reale della PR.
+//
+// Gli scenari precedenti passavano `--date` e quindi non esercitavano mai
+// questo percorso: il bug era invisibile alla suite.
+{
+  const server = createServer((req, res) => {
+    // `Connection: close` — senza, il keep-alive di undici tiene vivo il
+    // processo del writer (che non esce) e il test si blocca.
+    res.writeHead(200, { 'Content-Type': 'application/json', Connection: 'close' });
+    res.end(
+      JSON.stringify({
+        number: 341,
+        merged_at: DATE,
+        merge_commit_sha: SHA,
+      }),
+    );
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  const dir = makeRepo({}, { '4.2-musicbrainz-lookup.md': story('4.2', 341) });
+  dirs.push(dir);
+  const res = await runToolAgainstApi(dir, 341, `http://127.0.0.1:${port}`);
+  server.close();
+
+  assert(res.code === 0, `T10: percorso API -> exit 0 (ottenuto ${res.code}: ${res.stdout.slice(0, 200)})`);
+  const content = readFileSync(
+    join(dir, 'docs', 'state', 'stories', '4.2-musicbrainz-lookup.md'),
+    'utf8',
+  );
+  assert(content.includes('status: done'), 'T10: status: done applicato');
+  assert(content.includes(`merged_commit: "${SHA}"`), 'T10: merged_commit applicato');
+  assert(
+    content.includes('merged_date: 2026-11-02'),
+    'T10: merged_date NON vuota (la data arriva dalla API, non da --date)',
+  );
 }
 
 console.log('');
