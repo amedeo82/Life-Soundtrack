@@ -51,7 +51,7 @@
 | [`../LICENSE`](../LICENSE) | 🟢 AGPL-3.0 | Licenza del progetto (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201) |
 | [`AUDIT-2026-10-15.md`](AUDIT-2026-10-15.md) | 🟢 LIVE | Audit completo di documentazione e decisioni |
 | [`17-DEV-NOTES.md`](17-DEV-NOTES.md) | 🟡 DRAFT v0.2 | Note di sviluppo: comandi, struttura monorepo, pitfalls toolchain consolidati |
-| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.42 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
+| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.44 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §60: Sessione 109, la specifica del lookup MusicBrainz (issue #331); §61: Sessione 110, `check-claim-state.mjs` e i claim rilasciati (issue #335); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
 | [`CHECKLIST-PUBBLICAZIONE.md`](CHECKLIST-PUBBLICAZIONE.md) | 🟢 LIVE | Checklist operativa per il passaggio del repository da privato a pubblico (issue #309): ordine vincolante dei passi, protezione di `main` (ruleset `main-protection`: check `quality`, squash, deploy key per il writer post-merge), primo tag di release per l'offerta AGPL §13, metadata, cosa NON fare, verifica finale e rollback |
 
 ## Design & mockup
@@ -163,6 +163,7 @@
 | 106 | DEV-LOG stato merge: una regola, un gate, un writer | 🟢 | ✅ | - |
 | 107 | Artwork enrichment: la cascata iTunes → Cover Art Archive → placeholder | 🟢 | ✅ | #326 |
 | 108 | Protocollo post-merge: rifiuto dei target non-issue | 🟢 | ✅ | #333 |
+| 110 | check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335) | 🟢 | ✅ | #336 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -202,9 +203,9 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **85** (merge: 84)
+- Sessioni migrate in state/sessions: **86** (merge: 85)
 - Stories migrate in state/stories: **28** (done: 26)
-- Ultima sessione migrata: **S108** - Protocollo post-merge: rifiuto dei target non-issue
+- Ultima sessione migrata: **S110** - check-claim-state.mjs: il claim vincente ignora i claim rilasciati (issue #335)
 - Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 4.4
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
@@ -248,11 +249,17 @@
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S108)
+**Analisi della sessione corrente** (S110)
 
-Il protocollo ora distingue formalmente tre casi: issue reale, pull request e self-reference. Il comportamento è verificato sia prima dell'apertura della PR sia dopo il merge, coprendo il caso scoperto sulla PR #330 e impedendo transizioni parziali su target non-issue.
-
-**Claim**: `kilo-HP-EliteBook-a7c9` (UTC 2026-11-13T10:19:44Z)
+Il protocollo è diventato **eseguibile** nella sua parte più difficile: prima
+d'ora la procedura `-Stale` di `agent-claim.ps1` poteva dichiarare un claim
+vinto e la sua PR risultare **non mergeabile** — l'unico percorso che aggirava
+il difetto era non fare il takeover, cioè lasciare l'issue bloccata. Ora il
+takeover produce una PR che la CI valuta correttamente. La lezione è di
+coerenza fra gate: due gate che implementano la stessa regola in due modi
+diversi non sono due gate, sono un gate e un its opposite — e il secondo parla
+solo quando il primo tace. Salute tecnica: nessun codice applicativo toccato,
+19/19 scenari del gate verdi in locale (Git Bash), i gate di protocollo verdi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

@@ -226,6 +226,12 @@ $files = @(
     # Sessione 109 (issue #331): la specifica del lookup MusicBrainz
     # (Story 4.2) — 14 decisioni D-MB.1..D-MB.14 chiuse come proposte.
     "docs/state/sessions/109-musicbrainz-lookup-spec.md",
+    # Sessione 110 (issue #335): il gate di claim ignora i claim rilasciati.
+    # Il numero 110 e' successivo al 109 della Sessione 109 (issue #331):
+    # quando la Sessione 110 e' stata scritta, la 109 era gia' impegnata da
+    # una PR aperta, e due file con lo stesso `number:` renderebbero il
+    # blocco aggregato formalmente in sync e semanticamente falso (issue #105).
+    "docs/state/sessions/110-claim-state-gate-claim-rilasciati.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",
