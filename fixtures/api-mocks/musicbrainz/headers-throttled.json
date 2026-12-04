@@ -1,0 +1,9 @@
+{
+  "_comment": "Gli header del rifiuto di MusicBrainz: 503 con Retry-After (28 2.3). I valori sono sintetici.",
+  "status": 503,
+  "headers": {
+    "retry-after": "1",
+    "x-ratelimit-zone": "global",
+    "x-mb-rate-limiter": "lua"
+  }
+}

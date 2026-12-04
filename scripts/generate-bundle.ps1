@@ -234,6 +234,8 @@ $files = @(
     "docs/state/sessions/110-claim-state-gate-claim-rilasciati.md",
     # Sessione 111 (issue #339): la ratifica della spec del lookup MusicBrainz.
     "docs/state/sessions/111-ratifica-spec-28-musicbrainz.md",
+    # Sessione 112 (issue #245): l'implementazione del lookup MusicBrainz.
+    "docs/state/sessions/112-musicbrainz-lookup.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",

@@ -218,6 +218,120 @@ export interface RateLimiter {
   acquire(): Promise<void>;
   /** Aggiorna lo stato del limiter con gli header di una risposta. */
   observe(headers: Readonly<Record<string, string>>): void;
-  /** Blocca il limiter per un tempo determinato (es. dopo un 429). */
+  /** Blocca il limiter per un tempo deterministico (es. dopo un 429). */
   cooldown(ms: number): void;
+}
+
+/* ------------------------------------------------------------------ *
+ * MusicBrainz — Story 4.2 (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED)
+ * ------------------------------------------------------------------ */
+
+/**
+ * Una domanda di lookup: il minimo che serve per cercare un brano.
+ *
+ * `albumName` è **solo locale**: serve a scegliere il release fra quelli
+ * restituiti dal lookup (§7.2) e **non entra mai nella query** — il nome
+ * dell'album non esce dal dispositivo (`28§11.1`).
+ */
+export interface MusicBrainzQuery {
+  /** Nome del brano, come lo conosce l'utente (non vuoto). */
+  readonly trackName: string;
+  /** Nome dell'artista, come lo conosce l'utente (non vuoto, non "Unknown"). */
+  readonly artistName: string;
+  /** Durata del brano in ms, se nota e *affidabile* (§6.3). */
+  readonly durationMs?: number | null;
+  /** Nome dell'album locale: **non esce**, serve solo alla scelta del release. */
+  readonly albumName?: string | null;
+}
+
+/**
+ * Un candidato, prima del filtro: ciò che la search restituisce.
+ */
+export interface MusicBrainzCandidate {
+  /** MBID del recording. */
+  readonly recordingMbid: string;
+  /** Titolo, come lo restituisce MusicBrainz. */
+  readonly title: string;
+  /** Credito artista (il **primo** credit, `28§14` E-MB.11). */
+  readonly artistCredit: string;
+  /** Durata in ms, se la search la espone. */
+  readonly lengthMs?: number | null;
+  /** Punteggio della search (0..100). */
+  readonly score: number;
+}
+
+/**
+ * Il release associato al recording, scelto per titolo (`28§7.2`).
+ */
+export interface MusicBrainzReleaseMatch {
+  /** MBID del release → `Album.mbid`. */
+  readonly releaseMbid: string;
+  /** Titolo del release. */
+  readonly title: string;
+  /** Data di release, se nota ('YYYY' | 'YYYY-MM' | 'YYYY-MM-DD'). */
+  readonly date: string | null;
+  /** Stato del release in MusicBrainz (es. 'Official'). */
+  readonly status: string | null;
+}
+
+/**
+ * Il risultato definitivo di un lookup, con i dati che si persistono.
+ */
+export interface MusicBrainzMatch {
+  /** MBID del **recording** → `Track.mbid`. */
+  readonly recordingMbid: string;
+  /** MBID dell'artista → `Artist.mbid` (null se non disponibile). */
+  readonly artistMbid: string | null;
+  /** ISRC del recording, normalizzato in maiuscolo → `Track.isrc`. */
+  readonly isrc: string | null;
+  /** Generi del recording, normalizzati → `Track.genres`. */
+  readonly genres: readonly string[];
+  /** Il release scelto → `Album.mbid` / `Album.releaseDate`. */
+  readonly release: MusicBrainzReleaseMatch | null;
+}
+
+/**
+ * I codici d'errore: mai PII, mai testo libero.
+ *
+ * `throttled` copre sia il **503** (la forma del rifiuto di MusicBrainz,
+ * `28§2.3`) sia il 429.
+ */
+export type MusicBrainzErrorCode =
+  | 'throttled'
+  | 'http-error'
+  | 'network'
+  | 'invalid-response';
+
+/**
+ * L'esito del lookup: tre stati, mai uno ambiguo.
+ *
+ * `ambiguous` significa che **più** candidati sopravvissuti ai quattro
+ * predicati di `28§6.2`: in quel caso **non si sceglie** (`28§6.4`).
+ */
+export type MusicBrainzLookupResult =
+  | { readonly status: 'matched'; readonly match: MusicBrainzMatch }
+  | { readonly status: 'no-match'; readonly reason: 'not-found' | 'ambiguous' }
+  | { readonly status: 'error'; readonly code: MusicBrainzErrorCode };
+
+/**
+ * Il provider di lookup MusicBrainz (`28§4`).
+ *
+ * È una **porta**: non conosce il toggle, non scrive sul DB e non produce
+ * `ListenEvent`. Il chiamante verifica `enrichMetadata` **prima** di
+ * invocarlo (`28§11.2`, come la cascata in `21§10.4`).
+ */
+export interface MusicBrainzLookupProvider {
+  /** Identificatore stabile del provider. */
+  readonly id: 'musicbrainz';
+  /**
+   * Cerca il brano e ne restituisce i dati.
+   *
+   * @param query - il brano da cercare.
+   * @param options - opzioni (abort).
+   * @returns l'esito: `matched`, `no-match` o `error`.
+   */
+  lookup(
+    query: MusicBrainzQuery,
+    options?: { readonly signal?: AbortSignal },
+  ): Promise<MusicBrainzLookupResult>;
 }
