@@ -106,9 +106,16 @@ function compareForSurvival(a: Track, b: Track): number {
 }
 
 /**
- * Promuove le chiavi `fuzzy:` a `isrc:`/`mbid:` e unisce i duplicati.
+ * Promuove le chiavi `fuzzy:` a `isrc:`/`mbid:` **e** le chiavi `mbid:` a
+ * `isrc:`, e unisce i duplicati.
  *
  * Una sola transazione: o la promozione avviene tutta, o non avviene.
+ *
+ * La promozione da `mbid:` (D-MB.10, `02§5` v1.9) è nata con il lookup
+ * MusicBrainz: una track che aveva già l'MBID (per esempio da ListenBrainz,
+ * `03-ADAPTERS/listenbrainz.md`) e che riceve l'ISRC dal lookup restava in
+ * DEDUP-2 **pur avendo l'ISRC**: un identificativo forte che la dedup non
+ * usava.
  */
 export async function rekey(db: LifeSoundtrackDB): Promise<RekeyReport> {
   const report: RekeyReport = {
@@ -127,7 +134,9 @@ export async function rekey(db: LifeSoundtrackDB): Promise<RekeyReport> {
   // Gruppo per chiave di destinazione: `isrc:X` → [track...].
   const groups = new Map<string, Track[]>();
   for (const track of tracks) {
-    if (!track.canonicalKey.startsWith('fuzzy:')) {
+    const isPromotable =
+      track.canonicalKey.startsWith('fuzzy:') || track.canonicalKey.startsWith('mbid:');
+    if (!isPromotable) {
       // Già promossa: non si tocca.
       continue;
     }

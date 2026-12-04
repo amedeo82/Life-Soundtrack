@@ -1,0 +1,21 @@
+{
+  "_comment": "Un recording con titolo diverso: nessun candidato sopravvive ai quattro predicati (28 6.2).",
+  "count": 1,
+  "recordings": [
+    {
+      "id": "55555555-5555-4555-8555-555555555555",
+      "title": "A Completely Different Song",
+      "score": 42,
+      "length": 210000,
+      "artist-credit": [
+        {
+          "name": "Someone Else Entirely",
+          "artist": {
+            "id": "66666666-6666-4666-8666-666666666666",
+            "name": "Someone Else Entirely"
+          }
+        }
+      ]
+    }
+  ]
+}

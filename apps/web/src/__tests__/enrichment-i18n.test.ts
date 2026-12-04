@@ -93,3 +93,69 @@ describe('namespace enrichment.* (08§2.17, 21§14)', () => {
     expect(en.t('enrichment.error.aggregate', { count: 5 })).toBe('5 tracks could not be analyzed');
   });
 });
+
+/**
+ * Le chiavi del lookup MusicBrainz — `28-MUSICBRAINZ-LOOKUP.md` §15
+ * (Story 4.2, T4.2.10).
+ *
+ * Sono sei stati, e uno di loro dice una cosa che le altre no: in
+ * `ambiguous` **nessun brano è stato scelto**. Il testo non deve far pensare
+ * che sia stato trovato un brano: è il caso in cui l'helper ha rinunciato a
+ * scegliere (`28§6.4`).
+ */
+const MUSICBRAINZ_KEYS = [
+  'enrichment.musicbrainz.status.matched',
+  'enrichment.musicbrainz.status.noMatch',
+  'enrichment.musicbrainz.status.ambiguous',
+  'enrichment.musicbrainz.status.throttled',
+  'enrichment.musicbrainz.status.error',
+  'enrichment.musicbrainz.status.disabled',
+] as const;
+
+describe('namespace enrichment.musicbrainz.* (28§15)', () => {
+  it('le sei chiavi esistono in it ed en', () => {
+    for (const key of MUSICBRAINZ_KEYS) {
+      expect(itLocale).toHaveProperty(key);
+      expect(enLocale).toHaveProperty(key);
+    }
+  });
+
+  it('IT: i testi sono quelli dichiarati in 28§15', () => {
+    expect(itLocale['enrichment.musicbrainz.status.matched']).toBe('Arricchito da MusicBrainz');
+    expect(itLocale['enrichment.musicbrainz.status.noMatch']).toBe(
+      'Nessun brano corrispondente su MusicBrainz',
+    );
+    expect(itLocale['enrichment.musicbrainz.status.ambiguous']).toBe(
+      'Più brani corrispondenti: nessuno scelto',
+    );
+    expect(itLocale['enrichment.musicbrainz.status.throttled']).toBe(
+      'Limite di MusicBrainz raggiunto: si riprova dopo',
+    );
+    expect(itLocale['enrichment.musicbrainz.status.error']).toBe(
+      'Errore durante il lookup su MusicBrainz',
+    );
+    expect(itLocale['enrichment.musicbrainz.status.disabled']).toBe('Arricchimento spento');
+  });
+
+  it('EN: i testi sono quelli dichiarati in 28§15', () => {
+    expect(enLocale['enrichment.musicbrainz.status.matched']).toBe('Enriched from MusicBrainz');
+    expect(enLocale['enrichment.musicbrainz.status.noMatch']).toBe(
+      'No matching track on MusicBrainz',
+    );
+    expect(enLocale['enrichment.musicbrainz.status.ambiguous']).toBe(
+      'Several matching tracks: none selected',
+    );
+    expect(enLocale['enrichment.musicbrainz.status.throttled']).toBe(
+      'MusicBrainz rate limit reached: retrying later',
+    );
+    expect(enLocale['enrichment.musicbrainz.status.error']).toBe(
+      'Error while looking up MusicBrainz',
+    );
+    expect(enLocale['enrichment.musicbrainz.status.disabled']).toBe('Enrichment is off');
+  });
+
+  it('l’ambiguità non dice che un brano è stato trovato', () => {
+    expect(itLocale['enrichment.musicbrainz.status.ambiguous']).toContain('nessuno scelto');
+    expect(enLocale['enrichment.musicbrainz.status.ambiguous']).toContain('none selected');
+  });
+});

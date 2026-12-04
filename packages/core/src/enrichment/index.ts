@@ -8,6 +8,11 @@
  */
 
 export {
+  type FetchHttpClientOptions,
+  createFetchHttpClient,
+} from './http-client';
+
+export {
   type AudioFeatureProvider,
   type Clock,
   type EnrichmentOutcome,
@@ -22,6 +27,13 @@ export {
   type HttpClient,
   type HttpRequestInit,
   type HttpResponse,
+  type MusicBrainzCandidate,
+  type MusicBrainzErrorCode,
+  type MusicBrainzLookupProvider,
+  type MusicBrainzLookupResult,
+  type MusicBrainzMatch,
+  type MusicBrainzQuery,
+  type MusicBrainzReleaseMatch,
   type RateLimiter,
   type Sleep,
 } from './types';
@@ -151,3 +163,43 @@ export {
   persistArtwork,
   upgradeArtworkUrl,
 } from './artwork';
+
+/**
+ * Il lookup MusicBrainz (Story 4.2, `28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢).
+ */
+export {
+  MUSICBRAINZ_API_BASE,
+  MUSICBRAINZ_DEFAULT_MIN_GENRE_VOTES,
+  MUSICBRAINZ_DURATION_TOLERANCE_MS,
+  MUSICBRAINZ_MIN_SCORE,
+  MUSICBRAINZ_SEARCH_LIMIT,
+  type MusicBrainzProviderOptions,
+  buildMusicBrainzFallbackUrl,
+  buildMusicBrainzLookupUrl,
+  buildMusicBrainzSearchUrl,
+  createMusicBrainzProvider,
+  escapeLucenePhrase,
+  isSurvivingCandidate,
+  normalizeForComparison,
+  normalizeGenreName,
+  pickGenres,
+  pickIsrc,
+  selectRelease,
+  selectUniqueCandidate,
+  toCandidates,
+} from './musicbrainz';
+
+export {
+  type MusicBrainzPersistResult,
+  type MusicBrainzPersistTarget,
+  mergeMusicBrainzGenres,
+  musicBrainzFingerprint,
+  persistMusicBrainzMatch,
+} from './musicbrainz-store';
+
+export {
+  type MusicBrainzJobDeps,
+  type MusicBrainzJobReport,
+  type MusicBrainzJobStopReason,
+  runMusicBrainzJob,
+} from './musicbrainz-job';

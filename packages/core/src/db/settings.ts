@@ -132,6 +132,141 @@ export async function setSetting<T>(db: LifeSoundtrackDB, key: string, value: T)
   await db.settings.put({ key, value, updatedAt: Date.now() });
 }
 
+/* ---------------------------------------------------------------------------
+ * Il cursore del lookup MusicBrainz (Story 4.2, D-MB.9)
+ *
+ * Il cursore ricorda i brani **senza match** per non interrogare
+ * MusicBrainz ogni volta (1 req/s per IP): il risultato **positivo** non ha
+ * bisogno di una cache, perché vive già nei campi del brano (`Track.mbid`,
+ * `Track.isrc`, `Track.genres`, `Artist.mbid`, `Album.mbid`).
+ *
+ * La chiave è una **fingerprint** a senso unico del brano (`sha1` dei nomi
+ * normalizzati, 16 caratteri hex): **non** è la query, che non viene
+ * persistita (`09§4`, `28§10.2`).
+ * ------------------------------------------------------------------------- */
+
+/** Chiave del cursore in `settings`. */
+export const MUSICBRAINZ_CURSOR_KEY = 'musicbrainz.cursor';
+
+/** Il TTL del cursore: 30 giorni (`28§10.2`). */
+export const MUSICBRAINZ_CURSOR_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** Il cap di voci del cursore: un cursore senza limite è un leak (`28§10.2`). */
+export const MUSICBRAINZ_CURSOR_MAX_ENTRIES = 5000;
+
+/** Perché il brano è stato scartato. */
+export type MusicBrainzCursorReason = 'not-found' | 'ambiguous';
+
+/** Una voce del cursore. */
+export interface MusicBrainzCursorEntry {
+  /** Quando il tentativo è avvenuto (unix ms). */
+  readonly at: number;
+  /** Perché il brano è stato scartato. */
+  readonly reason: MusicBrainzCursorReason;
+}
+
+/** Il cursore dei tentativi di lookup. */
+export interface MusicBrainzCursor {
+  /** La versione del formato (per una migrazione futura). */
+  readonly version: 1;
+  /** Le voci, indicizzate per fingerprint. */
+  readonly entries: Record<string, MusicBrainzCursorEntry>;
+}
+
+/** Cursore vuoto. */
+export const EMPTY_MUSICBRAINZ_CURSOR: MusicBrainzCursor = {
+  version: 1,
+  entries: {},
+};
+
+/**
+ * Carica il cursore dei tentativi (vuoto se assente o malformato).
+ *
+ * @param db - il database Dexie.
+ * @returns il cursore.
+ */
+export async function loadMusicBrainzCursor(db: LifeSoundtrackDB): Promise<MusicBrainzCursor> {
+  const stored = await getSetting<Partial<MusicBrainzCursor>>(db, MUSICBRAINZ_CURSOR_KEY);
+  if (!stored || stored.version !== 1 || typeof stored.entries !== 'object') {
+    return EMPTY_MUSICBRAINZ_CURSOR;
+  }
+  const entries: Record<string, MusicBrainzCursorEntry> = {};
+  for (const [key, value] of Object.entries(stored.entries ?? {})) {
+    if (
+      value &&
+      typeof value.at === 'number' &&
+      (value.reason === 'not-found' || value.reason === 'ambiguous')
+    ) {
+      entries[key] = { at: value.at, reason: value.reason };
+    }
+  }
+  return { version: 1, entries };
+}
+
+/**
+ * Scrive il cursore dei tentativi.
+ *
+ * @param db - il database Dexie.
+ * @param cursor - il cursore.
+ */
+export async function saveMusicBrainzCursor(
+  db: LifeSoundtrackDB,
+  cursor: MusicBrainzCursor,
+): Promise<void> {
+  await setSetting(db, MUSICBRAINZ_CURSOR_KEY, cursor);
+}
+
+/**
+ * Aggiunge una voce al cursore, purgando le scadute e capping il numero.
+ *
+ * L'eviction è **FIFO** sulla data: deterministica e senza stato nascosto.
+ *
+ * @param cursor - il cursore corrente.
+ * @param fingerprint - la fingerprint del brano.
+ * @param reason - perché il brano è stato scartato.
+ * @param now - l'ora corrente (unix ms).
+ * @returns il nuovo cursore.
+ */
+export function upsertMusicBrainzCursorEntry(
+  cursor: MusicBrainzCursor,
+  fingerprint: string,
+  reason: MusicBrainzCursorReason,
+  now: number,
+): MusicBrainzCursor {
+  const entries: Record<string, MusicBrainzCursorEntry> = {};
+  for (const [key, value] of Object.entries(cursor.entries ?? {})) {
+    if (now - value.at <= MUSICBRAINZ_CURSOR_TTL_MS) entries[key] = value;
+  }
+  entries[fingerprint] = { at: now, reason };
+
+  const keys = Object.keys(entries);
+  if (keys.length > MUSICBRAINZ_CURSOR_MAX_ENTRIES) {
+    const sorted = keys.sort((a, b) => entries[a]!.at - entries[b]!.at);
+    for (const key of sorted.slice(0, keys.length - MUSICBRAINZ_CURSOR_MAX_ENTRIES)) {
+      delete entries[key];
+    }
+  }
+  return { version: 1, entries };
+}
+
+/**
+ * La voce del cursore per questa fingerprint è ancora valida?
+ *
+ * @param cursor - il cursore corrente.
+ * @param fingerprint - la fingerprint del brano.
+ * @param now - l'ora corrente (unix ms).
+ * @returns true se il brano è stato cercato di recente.
+ */
+export function isMusicBrainzCursorFresh(
+  cursor: MusicBrainzCursor,
+  fingerprint: string,
+  now: number,
+): boolean {
+  const entry = cursor.entries?.[fingerprint];
+  if (!entry) return false;
+  return now - entry.at <= MUSICBRAINZ_CURSOR_TTL_MS;
+}
+
 /** Carica la configurazione Last.fm (campi vuoti se assente). */
 export async function loadLastfmConfig(db: LifeSoundtrackDB): Promise<LastfmConfig> {
   const stored = await getSetting<Partial<LastfmConfig>>(db, LASTFM_SETTINGS_KEY);
