@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-04 14:37
+> Data: 2026-12-04 14:40
 > Totale file: 207
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -25066,7 +25066,7 @@ merged: false
 merged_commit: ""
 merged_date: ""
 branch: feat/335-check-claim-state-mjs-non-filtra-i-claim
-pr: 0
+pr: 336
 claim: kilo-hp-elitebook-a0ba
 tags: [devops, protocol, ci, testing]
 ---
