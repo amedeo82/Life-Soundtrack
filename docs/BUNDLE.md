@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-15 17:26
+> Data: 2026-12-15 17:32
 > Totale file: 214
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -26379,7 +26379,7 @@ date: 2026-12-15
 state: 🟡
 merged: false
 branch: feat/244-story-5-1---privacy-spec-finale
-pr: 0
+pr: 344
 claim: kilo-hp-elitebook-bdac
 ---
 
