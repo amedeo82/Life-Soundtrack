@@ -168,6 +168,7 @@
 | 111 | La ratifica della spec del lookup MusicBrainz (issue #339) | 🟢 | ✅ | #340 |
 | 112 | Story 4.2: il lookup MusicBrainz (issue #245) | 🟢 | ✅ | #341 |
 | 113 | apply-merge-state.mjs: la data di merge delle story era vuota (issue #342) | 🟢 | ✅ | #343 |
+| 114 | Story 5.1 — Impostazioni, pagina dati e manutenzione | 🟢 | ✅ | #344 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -207,10 +208,10 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **90** (merge: 89)
-- Stories migrate in state/stories: **29** (done: 27)
-- Ultima sessione migrata: **S113** - apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)
-- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4
+- Sessioni migrate in state/sessions: **91** (merge: 90)
+- Stories migrate in state/stories: **29** (done: 28)
+- Ultima sessione migrata: **S114** - Story 5.1 — Impostazioni, pagina dati e manutenzione
+- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 5.1
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
 
@@ -223,9 +224,9 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V4, ADR-0008, issue #216).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Implementazione: 90%** - 27 story completate su 30 - effort pesato 92% - **mancano 3 step**
+**Implementazione: 93%** - 28 story completate su 30 - effort pesato 95% - **mancano 2 step**
 
-`███████████████████████████░░░` 90%
+`████████████████████████████░░` 93%
 
 | EPIC | Completate | Totale | % | Stato |
 |------|-----------|--------|---|-------|
@@ -234,13 +235,12 @@
 | EPIC 2 - Analisi | 5 | 5 | 100% | completo |
 | EPIC 3 - UI/UX | 5 | 5 | 100% | completo |
 | EPIC 4 - Arricchimento | 4 | 4 | 100% | completo |
-| EPIC 5 - Privacy e legale | 0 | 2 | 0% | da fare |
+| EPIC 5 - Privacy e legale | 1 | 2 | 50% | in corso |
 | EPIC 6 - Manutenzione stack | 0 | 1 | 0% | da fare |
 
-**Distribuzione**: 27 done - 0 in corso - 3 da fare - 0 bloccate - 0 annullate
+**Distribuzione**: 28 done - 0 in corso - 2 da fare - 0 bloccate - 0 annullate
 
-**Step ancora da implementare** (3):
-- 5.1 Privacy spec finale - da fare (size M)
+**Step ancora da implementare** (2):
 - 5.2 Export e purge - da fare (size M)
 - 6.1 Upgrade toolchain e dipendenze a ultime major - da fare (size M)
 
@@ -252,16 +252,9 @@
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S113)
+**Analisi della sessione corrente** (S114)
 
-Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
-test che copre il percorso che il workflow usa davvero. La lezione che resta
-non è sul writer ma sul **metodo**: la suite passava perché simulava
-l'invocazione che le faceva comodo, non quella che il protocollo usa.
-
-Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
-falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
-6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
+La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: il contratto `PrivacySettings` è leggibile e reversibile dall'utente, la pagina traduce la promessa privacy in cinque blocchi verificabili e About completa l'obbligo AGPL §13. Restano fuori perimetro le azioni export/purge della 5.2 e la sincronizzazione cloud di Fase 2. Il core non cambia schema; la modifica è concentrata nella web app, con allineamento delle chiavi i18n e dei documenti operativi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

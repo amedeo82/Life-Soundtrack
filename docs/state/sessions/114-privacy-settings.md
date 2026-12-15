@@ -2,8 +2,10 @@
 number: 114
 title: "Story 5.1 — Impostazioni, pagina dati e manutenzione"
 date: 2026-12-15
-state: 🟡
-merged: false
+state: 🟢
+merged: true
+merged_commit: "3d7515c21463cf7d0958cdc1eff214eddb70972a"
+merged_date: "2026-12-15T17:35:36Z"
 branch: feat/244-story-5-1---privacy-spec-finale
 pr: 344
 claim: kilo-hp-elitebook-bdac

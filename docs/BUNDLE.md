@@ -1,7 +1,7 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-15 17:32
+> Data: 2026-12-15 17:35
 > Totale file: 214
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
@@ -9,14 +9,14 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Il contenuto del bundle (sezioni FILE) e generato da `scripts/generate-bundle.ps1` separatamente.
 
-- Totale file: 212 (incluso 4 file aggregator-managed)
-- Dimensione totale: 3071.9 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
-- Ultima aggregazione: 2026-12-04 17:19
+- Totale file: 213 (incluso 4 file aggregator-managed)
+- Dimensione totale: 3089 KB (esclusi dal calcolo: README.md, docs/INDEX.md, docs/SESSIONS.md, docs/11-BACKLOG.md)
+- Ultima aggregazione: 2026-12-15 17:35
 - Generatori: 'scripts/aggregate-state.ps1' (V2) + 'scripts/generate-bundle.ps1' (content)
 
 | Categoria | File |
 |-----------|------|
-| docs/ | 141 |
+| docs/ | 142 |
 | scripts/ | 45 |
 | fixtures/ | 15 |
 | .githooks/ | 4 |
@@ -1332,9 +1332,9 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V4, ADR-0008, issue #216).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Implementazione: 90%** - 27 story completate su 30 - effort pesato 92% - **mancano 3 step**
+**Implementazione: 93%** - 28 story completate su 30 - effort pesato 95% - **mancano 2 step**
 
-`███████████████████████████░░░` 90%
+`████████████████████████████░░` 93%
 
 | EPIC | Completate | Totale | % | Stato |
 |------|-----------|--------|---|-------|
@@ -1343,13 +1343,12 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | EPIC 2 - Analisi | 5 | 5 | 100% | completo |
 | EPIC 3 - UI/UX | 5 | 5 | 100% | completo |
 | EPIC 4 - Arricchimento | 4 | 4 | 100% | completo |
-| EPIC 5 - Privacy e legale | 0 | 2 | 0% | da fare |
+| EPIC 5 - Privacy e legale | 1 | 2 | 50% | in corso |
 | EPIC 6 - Manutenzione stack | 0 | 1 | 0% | da fare |
 
-**Distribuzione**: 27 done - 0 in corso - 3 da fare - 0 bloccate - 0 annullate
+**Distribuzione**: 28 done - 0 in corso - 2 da fare - 0 bloccate - 0 annullate
 
-**Step ancora da implementare** (3):
-- 5.1 Privacy spec finale - da fare (size M)
+**Step ancora da implementare** (2):
 - 5.2 Export e purge - da fare (size M)
 - 6.1 Upgrade toolchain e dipendenze a ultime major - da fare (size M)
 
@@ -1361,16 +1360,9 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S113)
+**Analisi della sessione corrente** (S114)
 
-Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
-test che copre il percorso che il workflow usa davvero. La lezione che resta
-non è sul writer ma sul **metodo**: la suite passava perché simulava
-l'invocazione che le faceva comodo, non quella che il protocollo usa.
-
-Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
-falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
-6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
+La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: il contratto `PrivacySettings` è leggibile e reversibile dall'utente, la pagina traduce la promessa privacy in cinque blocchi verificabili e About completa l'obbligo AGPL §13. Restano fuori perimetro le azioni export/purge della 5.2 e la sincronizzazione cloud di Fase 2. Il core non cambia schema; la modifica è concentrata nella web app, con allineamento delle chiavi i18n e dei documenti operativi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -1381,11 +1373,9 @@ falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs`
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V3, ADR-0008, issue #127).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Prossima story da implementare**: **5.1** — Privacy spec finale (priority `B`, vedi `docs/11-BACKLOG.md`).
+**Prossima story da implementare**: **5.2** — Export e purge (priority `B`, vedi `docs/11-BACKLOG.md`).
 
-Sorgente: `docs/state/stories/5.1-privacy-spec-finale.md`. Issue candidabile: filtra con `gh issue list --label agent-ready --state open` (vedi `docs/11-BACKLOG.md` §"Priorità di lavorazione per agenti").
-
-Altre non-done e non bloccate in ordine di priorita backlog (id): 5.2.
+Sorgente: `docs/state/stories/5.2-export-purge.md`. Issue candidabile: filtra con `gh issue list --label agent-ready --state open` (vedi `docs/11-BACKLOG.md` §"Priorità di lavorazione per agenti").
 
 <!-- AGGREGATE-NEXT-STEP-END -->
 
@@ -2278,6 +2268,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 111 | La ratifica della spec del lookup MusicBrainz (issue #339) | 🟢 | ✅ | #340 |
 | 112 | Story 4.2: il lookup MusicBrainz (issue #245) | 🟢 | ✅ | #341 |
 | 113 | apply-merge-state.mjs: la data di merge delle story era vuota (issue #342) | 🟢 | ✅ | #343 |
+| 114 | Story 5.1 — Impostazioni, pagina dati e manutenzione | 🟢 | ✅ | #344 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -2317,10 +2308,10 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **90** (merge: 89)
-- Stories migrate in state/stories: **29** (done: 27)
-- Ultima sessione migrata: **S113** - apply-merge-state.mjs: la data di merge delle story era vuota (issue #342)
-- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4
+- Sessioni migrate in state/sessions: **91** (merge: 90)
+- Stories migrate in state/stories: **29** (done: 28)
+- Ultima sessione migrata: **S114** - Story 5.1 — Impostazioni, pagina dati e manutenzione
+- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 5.1
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
 
@@ -2333,9 +2324,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V4, ADR-0008, issue #216).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Implementazione: 90%** - 27 story completate su 30 - effort pesato 92% - **mancano 3 step**
+**Implementazione: 93%** - 28 story completate su 30 - effort pesato 95% - **mancano 2 step**
 
-`███████████████████████████░░░` 90%
+`████████████████████████████░░` 93%
 
 | EPIC | Completate | Totale | % | Stato |
 |------|-----------|--------|---|-------|
@@ -2344,13 +2335,12 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | EPIC 2 - Analisi | 5 | 5 | 100% | completo |
 | EPIC 3 - UI/UX | 5 | 5 | 100% | completo |
 | EPIC 4 - Arricchimento | 4 | 4 | 100% | completo |
-| EPIC 5 - Privacy e legale | 0 | 2 | 0% | da fare |
+| EPIC 5 - Privacy e legale | 1 | 2 | 50% | in corso |
 | EPIC 6 - Manutenzione stack | 0 | 1 | 0% | da fare |
 
-**Distribuzione**: 27 done - 0 in corso - 3 da fare - 0 bloccate - 0 annullate
+**Distribuzione**: 28 done - 0 in corso - 2 da fare - 0 bloccate - 0 annullate
 
-**Step ancora da implementare** (3):
-- 5.1 Privacy spec finale - da fare (size M)
+**Step ancora da implementare** (2):
 - 5.2 Export e purge - da fare (size M)
 - 6.1 Upgrade toolchain e dipendenze a ultime major - da fare (size M)
 
@@ -2362,16 +2352,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S113)
+**Analisi della sessione corrente** (S114)
 
-Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
-test che copre il percorso che il workflow usa davvero. La lezione che resta
-non è sul writer ma sul **metodo**: la suite passava perché simulava
-l'invocazione che le faceva comodo, non quella che il protocollo usa.
-
-Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
-falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
-6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
+La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: il contratto `PrivacySettings` è leggibile e reversibile dall'utente, la pagina traduce la promessa privacy in cinque blocchi verificabili e About completa l'obbligo AGPL §13. Restano fuori perimetro le azioni export/purge della 5.2 e la sincronizzazione cloud di Fase 2. Il core non cambia schema; la modifica è concentrata nella web app, con allineamento delle chiavi i18n e dei documenti operativi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
@@ -14146,6 +14129,54 @@ falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs`
 ---
 
 **Claim**: `kilo-hp-elitebook-a0ba` (UTC 2026-12-04)
+```
+
+### Sessione 114 - Story 5.1 — Impostazioni, pagina dati e manutenzione
+
+- **Data**: 2026-12-15
+- **Stato**: 🟢
+- **Merged**: ✅ PR #344 (3d7515c21463cf7d0958cdc1eff214eddb70972a, 2026-12-15T17:35:36Z)
+- **Claim**: `kilo-hp-elitebook-bdac`
+
+```
+
+## Sintesi
+
+Implementata la issue #244, Story 5.1 della spec `docs/27-PRIVACY-DATA-SETTINGS.md`. La nuova `SettingsScreen` è raggiungibile dalla shell e contiene tutti i toggle di `PrivacySettings`, i due hub scrobble, la pagina «Come trattiamo i tuoi dati» in cinque blocchi, la scelta della lingua e la sezione Manutenzione collegata alle funzioni reali del core.
+
+La schermata About non è più dead code: è montata dalla shell, ha un percorso di chiusura e viene raggiunta dal blocco AGPL §13 della pagina dati. Il drift `EXPECTED_SCHEMA_VERSION` di `useDbHealth` è corretto da 4 a 6 e il report di manutenzione verifica lo schema reale.
+
+## Decisioni
+
+| ID | Motivazione |
+|----|-------------|
+| D-114.1 | La issue #244 è perimetro esclusivo della Story 5.1: export, purge e cancellazione totale restano alla 5.2 e non sono stati implementati. |
+| D-114.2 | I toggle di `PrivacySettings` sono tutti esposti con descrizione; la revoca di un hub svuota la sua coda prima del ritorno alla schermata. |
+| D-114.3 | La manutenzione invoca `rekey`, `orphanCleanup`, `recount`, `fastCheck` e `quotaCheck` in sequenza e mostra il report; lo stato di salute resta nel core, non nella UI. |
+| D-114.4 | `useDbHealth` tiene la connessione in un ref e chiude la connessione allo smontaggio: evita la riapertura ciclica introdotta dal primo wiring e il leak nella navigazione. |
+
+## Analisi di avanzamento
+
+La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: il contratto `PrivacySettings` è leggibile e reversibile dall'utente, la pagina traduce la promessa privacy in cinque blocchi verificabili e About completa l'obbligo AGPL §13. Restano fuori perimetro le azioni export/purge della 5.2 e la sincronizzazione cloud di Fase 2. Il core non cambia schema; la modifica è concentrata nella web app, con allineamento delle chiavi i18n e dei documenti operativi.
+
+## Lesson learned
+
+| # | Osservazione |
+|---|--------------|
+| 114-1 | Un hook usato da una schermata deve essere verificato nel ciclo di mount/unmount, non solo nel typecheck: la prima forma di `useDbHealth` riniziava l'apertura del DB ogni volta che lo state impostato cambiava la dipendenza dell'effect. |
+| 114-2 | Node 26 ombra il `localStorage` di jsdom; i test introdotti usano uno stub esplicito per non ereditare il fallimento preesistente della suite i18n. |
+| 114-3 | Una schermata precedentemente non montata può nascondere hardcoded e accessibilità non esercitati: l'About aveva testi italiani fissi e nessun percorso di chiusura. |
+
+## Documenti aggiornati
+
+- `docs/08-COPY-I18N.md`
+- `docs/11-BACKLOG.md`
+- `docs/16-OPERATIONS.md`
+- `docs/18-DEV-LOG.md`
+- `docs/INDEX.md`
+- `docs/state/stories/5.1-privacy-spec-finale.md`
+- `scripts/generate-bundle.ps1`
+- `docs/BUNDLE.md`
 ```
 
 <!-- AGGREGATE-SESSIONS-END -->
@@ -26376,8 +26407,10 @@ falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs`
 number: 114
 title: "Story 5.1 — Impostazioni, pagina dati e manutenzione"
 date: 2026-12-15
-state: 🟡
-merged: false
+state: 🟢
+merged: true
+merged_commit: "3d7515c21463cf7d0958cdc1eff214eddb70972a"
+merged_date: "2026-12-15T17:35:36Z"
 branch: feat/244-story-5-1---privacy-spec-finale
 pr: 344
 claim: kilo-hp-elitebook-bdac
@@ -28331,12 +28364,14 @@ id: "5.1"
 title: "Privacy spec finale"
 phase: 6
 area: privacy
-status: in_review
+status: done
 priority: B
 depends_on: []
 issue: 244
 branch: feat/244-story-5-1---privacy-spec-finale
 pr: 0
+merged_commit: "3d7515c21463cf7d0958cdc1eff214eddb70972a"
+merged_date: 2026-12-15
 spec_refs:
   - docs/27-PRIVACY-DATA-SETTINGS.md
   - docs/09-PRIVACY-SECURITY.md
@@ -37244,7 +37279,7 @@ Ogni story deve avere label GitHub:
 | 4.2 - MusicBrainz lookup | done | #341 | `fa9f8f5ca4b3c8686c493ab237052b162bb95f8e` | enrichment |
 | 4.3 - Artwork enrichment | done | #326 | `c277aba8bf4ce046e59ae318a4fdc280a01a4aac` | enrichment |
 | 4.4 - DB IP→città (geolocalizzazione locale) | done | #222 | `beaefba677f9dbaf0ec9891c3e70516015a1adcf` | enrichment |
-| 5.1 - Privacy spec finale | todo | - | - | privacy |
+| 5.1 - Privacy spec finale | done | #0 | `3d7515c21463cf7d0958cdc1eff214eddb70972a` | privacy |
 | 5.2 - Export e purge | todo | - | - | privacy |
 
 <!-- AGGREGATE-STORIES-END -->

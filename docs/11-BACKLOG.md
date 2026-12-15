@@ -889,7 +889,7 @@ Ogni story deve avere label GitHub:
 | 4.2 - MusicBrainz lookup | done | #341 | `fa9f8f5ca4b3c8686c493ab237052b162bb95f8e` | enrichment |
 | 4.3 - Artwork enrichment | done | #326 | `c277aba8bf4ce046e59ae318a4fdc280a01a4aac` | enrichment |
 | 4.4 - DB IP→città (geolocalizzazione locale) | done | #222 | `beaefba677f9dbaf0ec9891c3e70516015a1adcf` | enrichment |
-| 5.1 - Privacy spec finale | todo | - | - | privacy |
+| 5.1 - Privacy spec finale | done | #0 | `3d7515c21463cf7d0958cdc1eff214eddb70972a` | privacy |
 | 5.2 - Export e purge | todo | - | - | privacy |
 
 <!-- AGGREGATE-STORIES-END -->
