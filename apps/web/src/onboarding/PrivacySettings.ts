@@ -43,11 +43,13 @@ export function loadPrivacy(): PrivacySettings {
   }
 }
 
-/** Salva le impostazioni privacy (fallback silenzioso se localStorage assente). */
-export function savePrivacy(privacy: PrivacySettings): void {
+/** Salva le impostazioni privacy; `false` se localStorage non è disponibile. */
+export function savePrivacy(privacy: PrivacySettings): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(privacy));
+    return true;
   } catch {
-    // localStorage indisponibile o quota esaurita: ignora senza bloccare l'UI.
+    // localStorage indisponibile o quota esaurita: l'UI resta utilizzabile.
+    return false;
   }
 }

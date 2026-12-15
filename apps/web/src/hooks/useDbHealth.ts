@@ -1,74 +1,72 @@
 /**
  * Hook React per la salute del DB locale (05-ARCHITECTURE.md §5, §12.1).
  *
- * Esegue `fastCheck()` ad ogni boot: se il DB non è apribile, lo schema
- * è sotto la versione attesa o gli indici non funzionano, l'app entra in
- * **read-only mode** e il chiamante mostra `DBCriticalBanner`.
- *
- * Espone anche `quotaCheck()` (settimanale/su richiesta) e un comando
- * `runHealthCheck()` per ritentare il check (click "Riprova" nel banner).
+ * Esegue `fastCheck()` ad ogni mount: se il DB non è apribile, lo schema
+ * è sotto la versione attesa o gli indici non funzionano, il chiamante mostra
+ * lo stato critico. Espone anche `quotaCheck()` e un comando per ritentare.
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DbHealthState } from '@core/db';
-import { openDb, runHealthCheck, type LifeSoundtrackDB } from '@core/db';
+import { openDb, runHealthCheck as checkDbHealth, type LifeSoundtrackDB } from '@core/db';
 
-const EXPECTED_SCHEMA_VERSION = 4; // 02-DATA-SCHEMA.md §10 (v4: settings, Story 1.3)
+const EXPECTED_SCHEMA_VERSION = 6; // 02-DATA-SCHEMA.md §6.3 (contexts, Story 1.6)
 
 export interface UseDbHealthResult extends DbHealthState {
-  /** Ri-esegue fastCheck + quotaCheck (click "Riprova" nel banner). */
-  runHealthCheck: () => Promise<void>;
+  /** Ri-esegue fastCheck + quotaCheck e restituisce il report aggiornato. */
+  runHealthCheck: () => Promise<DbHealthState>;
   /** Il DB è aperto (anche se in critical). */
   readonly dbOpen: boolean;
 }
 
-export function useDbHealth(): UseDbHealthResult {
+export function useDbHealth(dbName?: string): UseDbHealthResult {
   const [health, setHealth] = useState<DbHealthState | null>(null);
-  const [db, setDb] = useState<LifeSoundtrackDB | null>(null);
   const [dbOpen, setDbOpen] = useState(false);
+  const dbRef = useRef<LifeSoundtrackDB | null>(null);
+  const mountedRef = useRef(false);
 
-  const doHealthCheck = useCallback(async () => {
-    if (!db) return;
-    const result = await runHealthCheck(db, EXPECTED_SCHEMA_VERSION);
-    setHealth(result);
-  }, [db]);
+  const runHealthCheck = useCallback(async (): Promise<DbHealthState> => {
+    let result: DbHealthState;
+    let opened = false;
+    try {
+      const database = dbRef.current ?? (await openDb(dbName));
+      dbRef.current = database;
+      opened = true;
+      result = await checkDbHealth(database, EXPECTED_SCHEMA_VERSION);
+    } catch (err) {
+      result = {
+        fastCheck: {
+          ok: false,
+          schemaVersion: null,
+          error: err instanceof Error ? err.message : String(err),
+          durationMs: 0,
+        },
+        quotaCheck: null,
+        status: 'critical',
+      };
+    }
+
+    if (mountedRef.current) {
+      setHealth(result);
+      setDbOpen(opened);
+    }
+    return result;
+  }, [dbName]);
 
   useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const database = await openDb();
-        if (cancelled) {
-          await database.close();
-          return;
-        }
-        setDb(database);
-        setDbOpen(true);
-        await doHealthCheck();
-      } catch (err) {
-        if (cancelled) return;
-        setDbOpen(false);
-        setHealth({
-          fastCheck: {
-            ok: false,
-            schemaVersion: null,
-            error: err instanceof Error ? err.message : String(err),
-            durationMs: 0,
-          },
-          quotaCheck: null,
-          status: 'critical',
-        });
-      }
-    })();
+    mountedRef.current = true;
+    void runHealthCheck();
     return () => {
-      cancelled = true;
+      mountedRef.current = false;
+      dbRef.current?.close();
+      dbRef.current = null;
     };
-  }, [doHealthCheck]);
+  }, [runHealthCheck]);
 
   return {
     fastCheck: health?.fastCheck ?? null,
     quotaCheck: health?.quotaCheck ?? null,
-    status: health?.status ?? (dbOpen ? 'ok' : 'ok'),
+    status: health?.status ?? 'ok',
     dbOpen,
-    runHealthCheck: doHealthCheck,
+    runHealthCheck,
   };
 }

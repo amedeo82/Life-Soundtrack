@@ -1,10 +1,11 @@
 /**
- * Shell dell'app — Story 3.1 (Home, Timeline, Ricordi) e Story 3.3
- * (Esplora, Analisi).
+ * Shell dell'app — Story 3.1 (Home, Timeline, Ricordi), Story 3.3 (Esplora,
+ * Analisi) e Story 5.1 (Impostazioni e About).
  *
  * La prima navigazione dell'app: Home (⑥), Timeline (⑦) e Ricordi (⑪), con
  * una **NavBar** su desktop e una **TabBar** su mobile (`15-DESIGN-SYSTEM.md`
- * §5, `15§10`). Dalla Story 3.3 ci sono anche Esplora (⑨) e Analisi (⑩).
+ * §5, `15§10`). Dalla Story 3.3 ci sono anche Esplora (⑨) e Analisi (⑩);
+ * dalla Story 5.1 ci sono Impostazioni (⑬) e About.
  *
  * I dati arrivano da `useHomeTimelineData`, l'unico punto che conosce il
  * database: la shell non sa nulla di Dexie. Esplora e Analisi hanno i loro
@@ -23,6 +24,8 @@ import { Timeline } from './Timeline';
 import { Memories } from './Memories';
 import { ExploreScreen } from './ExploreScreen';
 import { AnalysisScreen } from './AnalysisScreen';
+import { SettingsScreen } from './SettingsScreen';
+import { About } from '../components/About';
 import { useHomeTimelineData } from '../hooks/useHomeTimelineData';
 import { granularityForSpan, type Granularity } from './homeTimelineModel';
 import type { AppFocus, AppSection } from './appNavigation';
@@ -134,6 +137,15 @@ export function AppShell({ dbName, demo, onExitDemo }: AppShellProps) {
         >
           {t('nav.analysis')}
         </button>
+        <button
+          type="button"
+          className="app-shell__nav-item"
+          aria-current={section === 'settings' || section === 'about' ? 'page' : undefined}
+          data-testid="nav-settings"
+          onClick={() => setSection('settings')}
+        >
+          {t('settings.title')}
+        </button>
       </nav>
 
       {section === 'home' ? (
@@ -160,8 +172,12 @@ export function AppShell({ dbName, demo, onExitDemo }: AppShellProps) {
         <Memories dbName={dbName} />
       ) : section === 'explore' ? (
         <ExploreScreen dbName={dbName} onFocus={goToFocus} />
-      ) : (
+      ) : section === 'analysis' ? (
         <AnalysisScreen dbName={dbName} onFocus={goToFocus} />
+      ) : section === 'settings' ? (
+        <SettingsScreen dbName={dbName} onOpenAbout={() => setSection('about')} />
+      ) : (
+        <About onClose={() => setSection('settings')} />
       )}
     </div>
   );

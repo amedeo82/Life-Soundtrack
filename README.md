@@ -74,10 +74,10 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | EPIC 5 - Privacy e legale | 0 | 2 | 0% | da fare |
 | EPIC 6 - Manutenzione stack | 0 | 1 | 0% | da fare |
 
-**Distribuzione**: 27 done - 0 in corso - 3 da fare - 0 bloccate - 0 annullate
+**Distribuzione**: 27 done - 1 in corso - 2 da fare - 0 bloccate - 0 annullate
 
 **Step ancora da implementare** (3):
-- 5.1 Privacy spec finale - da fare (size M)
+- 5.1 Privacy spec finale - in review (size M)
 - 5.2 Export e purge - da fare (size M)
 - 6.1 Upgrade toolchain e dipendenze a ultime major - da fare (size M)
 
@@ -89,16 +89,9 @@ Lo **stato globale** (fase corrente, story completate, roadmap, prossimo passo) 
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
 | Test con dati personali reali | 5.2 | 0/1 - non ancora |
 
-**Analisi della sessione corrente** (S113)
+**Analisi della sessione corrente** (S114)
 
-Il protocollo è tornato **verde su `main`** e, più importante, il writer ha un
-test che copre il percorso che il workflow usa davvero. La lezione che resta
-non è sul writer ma sul **metodo**: la suite passava perché simulava
-l'invocazione che le faceva comodo, non quella che il protocollo usa.
-
-Salute tecnica: `node scripts/test-apply-merge-state.mjs` → 37 assert, 0
-falliti; `check-merge-state.mjs` → 0 falliti; `check-protocol-consistency.mjs` →
-6 check; `check-encoding.mjs` → 0 errori; bundle in sync.
+La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: il contratto `PrivacySettings` è leggibile e reversibile dall'utente, la pagina traduce la promessa privacy in cinque blocchi verificabili e About completa l'obbligo AGPL §13. Restano fuori perimetro le azioni export/purge della 5.2 e la sincronizzazione cloud di Fase 2. Il core non cambia schema; la modifica è concentrata nella web app, con allineamento delle chiavi i18n e dei documenti operativi.
 
 <!-- AGGREGATE-PROGRESS-END -->
 

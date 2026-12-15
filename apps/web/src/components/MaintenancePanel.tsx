@@ -1,26 +1,39 @@
 /**
  * Pannello di manutenzione DB (Settings → Manutenzione, 05-ARCHITECTURE §12.3).
  *
- * Mostra l'esito dell'ultimo `fastCheck`/`quotaCheck` e espone pulsanti per
- * le operazioni di manutenzione disponibili: `rekey()`, `orphanCleanup()`,
- * `recount()` + retry del health check.
- *
- * Spec: `05-ARCHITECTURE.md §12`, `11-BACKLOG.md Story 0.7 T0.7.5`.
+ * Esegue le funzioni reali `rekey()`, `orphanCleanup()`, `recount()`,
+ * `fastCheck()` e `quotaCheck()` e mostra il loro report (Story 5.1).
  */
 import { useCallback, useState } from 'react';
-import { Button } from '@ui/Button';
-import { type DbHealthState } from '@core/db';
+import {
+  openDb,
+  orphanCleanup,
+  recount,
+  rekey,
+  type DbHealthState,
+  type OrphanCleanupReport,
+  type RekeyReport,
+} from '@core/db';
 import { useT } from '../i18n/useT';
 
 export interface MaintenancePanelProps {
   readonly health: DbHealthState | null;
-  readonly runHealthCheck: () => Promise<void>;
+  readonly runHealthCheck: () => Promise<DbHealthState>;
+  /** Database su cui operare (default: quello dell'utente). */
+  readonly dbName?: string | undefined;
 }
 
-export function MaintenancePanel({ health, runHealthCheck }: MaintenancePanelProps) {
+interface MaintenanceReport {
+  readonly rekey: RekeyReport;
+  readonly orphanCleanup: OrphanCleanupReport;
+  readonly health: DbHealthState;
+}
+
+export function MaintenancePanel({ health, runHealthCheck, dbName }: MaintenancePanelProps) {
   const t = useT();
-  const [running, setRunning] = useState<'idle' | 'running' | 'done'>('idle');
+  const [running, setRunning] = useState<'idle' | 'running' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState<string>('');
+  const [report, setReport] = useState<MaintenanceReport | null>(null);
 
   const isCritical = health?.status === 'critical';
   const fastCheck = health?.fastCheck ?? null;
@@ -29,39 +42,58 @@ export function MaintenancePanel({ health, runHealthCheck }: MaintenancePanelPro
   const runMaintenance = useCallback(async () => {
     setRunning('running');
     setMessage('');
+    setReport(null);
+    let database;
     try {
-      // NOTE: in un'app reale si prenderebbe il DB dal contesto/provider.
-      // Qui il DB è gestito da useDbHealth (App); le operazioni di manutenzione
-      // richiedono un'istanza DB aperta. Le esponiamo come placeholder pronto
-      // per il wiring col provider DB (Story futura).
-      const results: string[] = [];
-      results.push(`rekey: eseguibile`);
-      results.push(`orphanCleanup: eseguibile`);
-      results.push(`recount: eseguibile`);
-      setMessage(results.join(' · '));
+      database = await openDb(dbName);
+      const rekeyReport = await rekey(database);
+      const orphanReport = await orphanCleanup(database);
+      await recount(database);
+      const nextHealth = await runHealthCheck();
+      setReport({ rekey: rekeyReport, orphanCleanup: orphanReport, health: nextHealth });
       setRunning('done');
     } catch (err) {
       setMessage(err instanceof Error ? err.message : String(err));
-      setRunning('idle');
+      setRunning('error');
+    } finally {
+      database?.close();
     }
-  }, []);
+  }, [dbName, runHealthCheck]);
+
+  const retryHealthCheck = useCallback(async () => {
+    setMessage('');
+    try {
+      await runHealthCheck();
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : String(err));
+    }
+  }, [runHealthCheck]);
 
   return (
-    <section data-testid="maintenance-panel" aria-label="Manutenzione DB">
-      <h3 data-testid="maintenance-title">{t('settings.maintenance.title')}</h3>
+    <section
+      className="settings__section"
+      data-testid="maintenance-panel"
+      aria-labelledby="maintenance-title"
+    >
+      <h2 id="maintenance-title" data-testid="maintenance-title">
+        {t('settings.maintenance.title')}
+      </h2>
       <div data-testid="maintenance-status">
-        {isCritical ? (
-          <span data-testid="maintenance-critical" role="status" aria-live="polite">
-            {t('settings.maintenance.statusCritical')}
-          </span>
-        ) : (
-          <span data-testid="maintenance-ok">{t('settings.maintenance.statusOk')}</span>
-        )}
+        {health &&
+          (isCritical ? (
+            <span data-testid="maintenance-critical" role="status" aria-live="polite">
+              {t('settings.maintenance.statusCritical')}
+            </span>
+          ) : (
+            <span data-testid="maintenance-ok">{t('settings.maintenance.statusOk')}</span>
+          ))}
       </div>
       {fastCheck && (
         <div data-testid="maintenance-fastcheck">
           {t('settings.maintenance.lastFastCheck', {
-            ok: fastCheck.ok ? 'sì' : 'no',
+            ok: fastCheck.ok
+              ? t('settings.maintenance.statusOk')
+              : t('settings.maintenance.statusCritical'),
             version: fastCheck.schemaVersion ?? 'n/d',
             ms: fastCheck.durationMs.toFixed(0),
           })}
@@ -70,23 +102,88 @@ export function MaintenancePanel({ health, runHealthCheck }: MaintenancePanelPro
           )}
         </div>
       )}
-      {quotaCheck && quotaCheck.warning && (
+      {quotaCheck?.warning && (
         <div data-testid="maintenance-quota-warning">{quotaCheck.warning}</div>
       )}
-      <div data-testid="maintenance-actions">
-        <Button
-          label={t('settings.maintenance.runButton')}
-          onClick={runMaintenance}
+      <div className="settings__actions" data-testid="maintenance-actions">
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            void runMaintenance();
+          }}
+          disabled={running === 'running'}
           data-testid="maintenance-run"
-        />
-        <Button
-          label={t('settings.maintenance.retryButton')}
-          variant="ghost"
-          onClick={runHealthCheck}
+        >
+          {running === 'running'
+            ? t('settings.maintenance.running')
+            : t('settings.maintenance.runButton')}
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost"
+          onClick={() => {
+            void retryHealthCheck();
+          }}
           data-testid="maintenance-retry"
-        />
-        {running === 'done' && <span data-testid="maintenance-result">{message}</span>}
+        >
+          {t('settings.maintenance.retryButton')}
+        </button>
       </div>
+      {message && (
+        <p role="alert" data-testid="maintenance-error">
+          {message}
+        </p>
+      )}
+      {report && (
+        <dl className="settings__report" data-testid="maintenance-result">
+          <div data-testid="maintenance-report-rekey">
+            <dt>rekey</dt>
+            <dd>
+              {t('settings.maintenance.reportRekey', {
+                scanned: report.rekey.tracksScanned,
+                promoted: report.rekey.promoted,
+                merged: report.rekey.merged,
+              })}
+            </dd>
+          </div>
+          <div data-testid="maintenance-report-orphans">
+            <dt>orphanCleanup</dt>
+            <dd>
+              {t('settings.maintenance.reportOrphans', {
+                tracks: report.orphanCleanup.tracksRemoved,
+                artists: report.orphanCleanup.artistsRemoved,
+              })}
+            </dd>
+          </div>
+          <div data-testid="maintenance-report-recount">
+            <dt>recount</dt>
+            <dd>{t('settings.maintenance.reportRecount')}</dd>
+          </div>
+          <div data-testid="maintenance-report-fastcheck">
+            <dt>fastCheck</dt>
+            <dd>
+              {t('settings.maintenance.reportFastCheck', {
+                ok: report.health.fastCheck?.ok
+                  ? t('settings.maintenance.statusOk')
+                  : t('settings.maintenance.statusCritical'),
+                version: report.health.fastCheck?.schemaVersion ?? 'n/d',
+                ms: report.health.fastCheck?.durationMs.toFixed(0) ?? '0',
+              })}
+            </dd>
+          </div>
+          <div data-testid="maintenance-report-quota">
+            <dt>quotaCheck</dt>
+            <dd>
+              {report.health.quotaCheck?.fillRatio != null
+                ? t('settings.maintenance.reportQuota', {
+                    percent: Math.round(report.health.quotaCheck.fillRatio * 100),
+                  })
+                : t('settings.maintenance.reportQuotaUnavailable')}
+            </dd>
+          </div>
+        </dl>
+      )}
     </section>
   );
 }

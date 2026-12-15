@@ -12,7 +12,14 @@
  */
 
 /** Le schermate raggiungibili dalla shell. */
-export type AppSection = 'home' | 'timeline' | 'memories' | 'explore' | 'analysis';
+export type AppSection =
+  | 'home'
+  | 'timeline'
+  | 'memories'
+  | 'explore'
+  | 'analysis'
+  | 'settings'
+  | 'about';
 
 /**
  * Il contesto da passare a un'altra schermata (D-25.1).
