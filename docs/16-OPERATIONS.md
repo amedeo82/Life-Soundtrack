@@ -20,7 +20,7 @@ L'app pubblica un `version.json` su `/version.json` con:
   "version": "0.1.0",
   "buildHash": "<git rev-parse HEAD>",
   "releasedAt": "2026-10-19T...Z",
-  "minSchemaVersion": 3
+  "minSchemaVersion": 6
 }
 ```
 
@@ -86,13 +86,13 @@ Operazioni di manutenzione che il client deve supportare per garantire salute de
 
 - **On-trigger**: `recount` e `rekey` dopo ogni import (transazione `02§7`) — `recount` attivo (Story 0.2), `rekey` attivo (Story 0.7).
 - **Scheduled**: `orphanCleanup`, `quotaCheck` via Web Worker in `requestIdleCallback`, max 5 min/giorno (cumulativo con `05§7.1`) — Story 0.7.
-- **Manuale**: `indexRebuild`, `compact` da pulsante in Settings → "Manutenzione DB" (raro) — ⬚ futuro.
+- **Manuale**: da **Impostazioni → Manutenzione** (Story 5.1) il pulsante «Esegui manutenzione» invoca realmente `rekey()`, `orphanCleanup()`, `recount()`, `fastCheck()` e `quotaCheck()` e mostra il report; «Riprova» riesegue solo gli health check. `indexRebuild` e `compact` restano fuori perimetro.
 - **Boot**: `fastCheck` sempre; se fallisce, l'app entra in read-only mode (`05§5`) — Story 0.7.
 
 ### 2.3 Health monitoring (no telemetry, D.A.1)
 
 - I risultati di `fastCheck` / `quotaCheck` sono loggati in `core/logger` localmente (schema `{level, module, msg, ctx}`, nessun PII).
-- L'utente vede un badge "Tutto ok" o un banner "Spazio in esaurimento" in Settings → Manutenzione.
+- L'utente vede lo stato «OK» o «Critico — modalità di sola lettura» in **Impostazioni → Manutenzione**; un warning di quota appare quando `quotaCheck()` lo restituisce.
 - Un contatore anonimo `lastMaintenance: { recount, rekey, orphan, fastCheck }` è mostrato all'utente per trasparenza.
 - **Nessun dato** viene inviato a server (coerente con ADR-0002).
 
@@ -123,7 +123,7 @@ Le migrazioni sono definite in `02-DATA-SCHEMA.md §7`. Regole di processo:
 
 Una migration che fallisce **non corrompe il DB**: la transazione Dexie fa rollback automatico. L'utente vede un banner "Aggiornamento DB non riuscito, ripristino versione precedente" (05§11.4).
 
-Schema attuale: **versione 3** (v1 → v2 aggiunge `searchQueries`; v2 → v3 aggiunge `artworkUrl` nullable su `tracks` e `albums`).
+Schema attuale: **versione 6** (v1 → v2 `searchQueries`; v2 → v3 `artworkUrl`; v3 → v4 `settings`; v4 → v5 `scrobbleOutbox`; v5 → v6 `contexts`).
 
 ---
 
@@ -135,7 +135,7 @@ Schema attuale: **versione 3** (v1 → v2 aggiunge `searchQueries`; v2 → v3 ag
 
 **Diagnosi**:
 1. Aprire DevTools → Console: cercare `[ls:db:health] fastCheck fallito`.
-2. Verificare `fastCheck.schemaVersion`: se < `expectedSchemaVersion` (3), serve una migrazione DB.
+2. Verificare `fastCheck.schemaVersion`: se < `expectedSchemaVersion` (6), serve una migrazione DB.
 3. Verificare l'errore: `DB non aperto` (IndexedDB non disponibile, modalità privata Safari) o errore di schema/indici.
 
 **Remediation**:
@@ -189,3 +189,4 @@ Schema attuale: **versione 3** (v1 → v2 aggiunge `searchQueries`; v2 → v3 ag
 |----------|------|-----------|
 | 0.1 | 2026-10-19 | Prima versione (Story 0.7, PR #39): §1 Update playbook, §2 Maintenance playbook, §3 Migrazioni, §4 Diagnosi & remediation; API `@ls/core/db` (rekey, orphanCleanup, fastCheck, quotaCheck, runHealthCheck); script `scripts/generate-version.mjs`. |
 | 0.2 | 2026-10-26 | **§2.3**: la forma del report di `rekey(db)` è estesa (Story 1.4): `promoted`, `merged`, `listenedMoved` (Story 0.7) + `tracksScanned`, `libraryRepointed`, `playlistItemsRepointed`, `featuresRepointed`. Il job è ora transazionale, a sopravvivenza deterministica (la track più vecchia), riorienta i riferimenti non udibili e delega i contatori a `recount()` (MIG-4) |
+| 0.3 | 2026-12-15 | **§2.2-§2.3 e §3-§4.1 (Story 5.1, issue #244)**: la sezione **Impostazioni → Manutenzione** esegue le funzioni reali `rekey()`, `orphanCleanup()`, `recount()`, `fastCheck()` e `quotaCheck()` e mostra il report; lo stato e il warning di quota sono leggibili dall'utente. Corretto il drift della versione schema attesa (`useDbHealth` usava 4, il DB e il manifest usano 6) e allineati manifest minimo, diagnostica e schema attuale |

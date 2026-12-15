@@ -1,6 +1,6 @@
 # 08 — Copy e Internationalization
 
-> Status: 🟡 DRAFT · Versione 0.16 · Sessione 104 (2026-11-06, issue #270 — Story 3.5)
+> Status: 🟡 DRAFT · Versione 0.17 · Sessione 114 (2026-12-15, issue #244 — Story 5.1)
 > Lingue MVP: Italiano (it), English (en)
 > Formato chiavi: `namespace.scope.key`
 
@@ -246,14 +246,33 @@
 | `privacy.retainCity` | Deduce la città dall'IP | Derive the city from the IP |
 | `privacy.retainCityDesc` | Stima incerta e opt-in: richiede il database locale | Uncertain, opt-in estimate: needs the local database |
 | `privacy.retainDeviceType` | Conserva il tipo di dispositivo | Retain device type |
+| `privacy.retainDeviceTypeDesc` | Conserva solo la categoria del dispositivo, non il suo nome o identificativo | Keeps only the device category, not its name or identifier |
 | `privacy.retainDeviceDetail` | Conserva la stringa grezza del dispositivo | Retain the raw device string |
+| `privacy.retainDeviceDetailDesc` | La stringa del provider può contenere il nome che hai dato al dispositivo: per questo è opt-in | The provider string may contain the name you gave your device: this is why it is opt-in |
 | `privacy.deriveContext` | Deduce il contesto (casa, lavoro, viaggio) | Infer context (home, work, travel) |
+| `privacy.deriveContextDesc` | Usa soltanto dati già conservati: paese, tipo di dispositivo e orari degli ascolti | Uses only data already retained: country, device type and listening times |
 | `privacy.enrich` | Arricchimento metadati online | Online metadata enrichment |
 | `privacy.enrichDesc` | Recupera audio features da fonti esterne | Fetch audio features from external sources |
 | `privacy.carDetection` | Rileva ascolti in auto | Detect car listening |
 | `privacy.carDetectionDesc` | Deduce l'ascolto in auto da segnali locali (Bluetooth, CarPlay). Nessun dato lascia il dispositivo | Deduce car listening from local signals (Bluetooth, CarPlay). No data leaves the device |
 | `privacy.syncCloud` | Sincronizza tra dispositivi (Fase 2) | Sync across devices (Phase 2) |
 | `privacy.syncCloudDesc` | Sincronizzazione cifrata end-to-end, opzionale | End-to-end encrypted sync, optional |
+| `privacy.scrobbleHubDesc` | Se attivo, gli ascolti eleggibili possono essere inviati a {{hub}}; disattivandolo la coda viene svuotata | When enabled, eligible listens can be sent to {{hub}}; disabling it clears the queue |
+| `privacy.saved` | Impostazione salvata | Setting saved |
+| `privacy.saveError` | Impostazione non salvata: spazio locale non disponibile. Riprova | Setting not saved: local storage is unavailable. Try again |
+| `privacyPage.title` | Come trattiamo i tuoi dati | How we handle your data |
+| `privacyPage.intro` | La privacy non è una promessa nascosta: qui puoi leggere e verificare cosa fa l'app | Privacy is not a hidden promise: you can read and verify what the app does here |
+| `privacyPage.aboutLink` | Apri Informazioni e offerta del sorgente | Open About and the source offer |
+| `privacyPage.blocks.local.title` | Cosa resta sul dispositivo | What stays on your device |
+| `privacyPage.blocks.local.body` | Tutto il tuo diario: ascolti, catalogo, feature acustiche, insight e contesto. Non c'è un backend e non serve un account | Your whole diary: listens, library, audio features, insights and context. There is no backend and no account is required |
+| `privacyPage.blocks.scrobbling.title` | L'unica uscita: lo scrobbling che scegli | The only way out: scrobbling you choose |
+| `privacyPage.blocks.scrobbling.body` | Gli ascolti vanno ai hub di scrobbling solo se attivi quel hub (default: nessuno). Puoi disattivarli qui sopra; le credenziali restano sul dispositivo | Listens go to scrobbling hubs only if you enable that hub (default: none). You can disable them above; credentials stay on your device |
+| `privacyPage.blocks.lifecycle.title` | Cosa succede ai tuoi dati | What happens to your data |
+| `privacyPage.blocks.lifecycle.body` | L'export crea un file che esce dal dispositivo e contiene IP o città solo se hai lasciato attivi quei toggle. La cancellazione elimina i dati e riporta l'app allo stato vuoto | Export creates a file that leaves your device and contains IPs or cities only if you left those toggles on. Deletion removes the data and returns the app to its empty state |
+| `privacyPage.blocks.code.title` | Il codice | The code |
+| `privacyPage.blocks.code.body` | Life Soundtrack è AGPL-3.0: il sorgente, la licenza e le attribuzioni sono pubblici e accessibili da Informazioni | Life Soundtrack is AGPL-3.0: source code, license and attributions are public and available in About |
+| `privacyPage.blocks.notDone.title` | Cosa non facciamo | What we do not do |
+| `privacyPage.blocks.notDone.body` | Niente telemetria, advertising o profilazione. Puoi verificarlo direttamente nel codice sorgente | No telemetry, advertising or profiling. You can verify this directly in the source code |
 | `data.export` | Esporta tutto (JSON) | Export all (JSON) |
 | `data.delete` | Cancella tutti i dati | Delete all data |
 | `prefs.theme` | Tema | Theme |
@@ -266,6 +285,13 @@
 | `license` | Licenza | License |
 | `licenseText` | AGPL-3.0 — il sorgente corrispondente è offerto per AGPL §13 (vedi Informazioni). | AGPL-3.0 — the corresponding source is offered per AGPL §13 (see About). |
 | `sourceOffer` | Sorgente corrispondente (AGPL §13) | Corresponding Source (AGPL §13) |
+| `maintenance.running` | Manutenzione in corso... | Running maintenance... |
+| `maintenance.reportRekey` | {{scanned}} brani esaminati, {{promoted}} promossi, {{merged}} fusi | {{scanned}} tracks scanned, {{promoted}} promoted, {{merged}} merged |
+| `maintenance.reportOrphans` | {{tracks}} brani e {{artists}} artisti orfani rimossi | {{tracks}} orphan tracks and {{artists}} orphan artists removed |
+| `maintenance.reportRecount` | Contatori di ascolto ricalcolati | Listening counters recalculated |
+| `maintenance.reportFastCheck` | Esito {{ok}}, schema v{{version}}, {{ms}} ms | Result {{ok}}, schema v{{version}}, {{ms}} ms |
+| `maintenance.reportQuota` | {{percent}}% dello spazio disponibile utilizzato | {{percent}}% of available storage used |
+| `maintenance.reportQuotaUnavailable` | Stima dello spazio non disponibile in questo browser | Storage estimate unavailable in this browser |
 
 ### 2.10 `empty.*`
 
@@ -632,6 +658,26 @@ che può descrivere una feature **euristica**; le altre descrivono una feature
 "analizzato" (`21§12`, D-AF.4): la stima non è un'analisi, e la UI non deve
 farla sembrare tale.
 
+### 2.18 `about.*` (Story 5.1 — spec `27-PRIVACY-DATA-SETTINGS.md` §D)
+
+La schermata About è raggiungibile da **Impostazioni → «Come trattiamo i tuoi
+dati» → Informazioni** e soddisfa l'offerta del sorgente AGPL §13. Le chiavi
+nuove della Story 5.1 sono indicate con **(nuova)**.
+
+| Key | IT | EN |
+|-----|----|----|
+| `about.title` | Informazioni | About |
+| `about.version` | Versione {{version}} | Version {{version}} |
+| `about.license` | Licenza | License |
+| `about.licenseText` | Life Soundtrack è distribuito sotto la GNU Affero General Public License v3.0 (AGPL-3.0). | Life Soundtrack is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). |
+| `about.fullLicense` | Testo completo: **(nuova)** | Full text: **(new)** |
+| `about.releaseSource` | — il sorgente corrispondente a una release è identificato dal tag git di tale release nella pagina Releases. **(nuova)** | — the source matching a release is identified by its git tag on the repository Releases page. **(new)** |
+| `about.notice` | Attribuzioni di terze parti | Third-party attributions |
+| `about.noticeText` | Vedi il file NOTICE per l'elenco completo dei componenti di terze parti e delle loro licenze (incluse Essentia.js, AGPL-3.0). | See the NOTICE file for the full list of third-party components and their licenses (including Essentia.js, AGPL-3.0). |
+| `about.file` | File: **(nuova)** | File: **(new)** |
+| `about.sourceOffer` | Offerta del sorgente corrispondente (AGPL §13) | Corresponding Source offer (AGPL §13) |
+| `about.sourceOfferText` | Interagisci con questa applicazione in rete, quindi puoi ottenere il sorgente corrispondente della versione distribuita gratuitamente dal repository pubblico: https://github.com/amedeo82/Life-Soundtrack. Il sorgente corrispondente a una release è identificato dal tag git di tale release nella pagina Releases del repository. | You interact with this application over the network, so you may obtain the Corresponding Source of the deployed version at no charge from the public repository: https://github.com/amedeo82/Life-Soundtrack. The source matching a release is identified by its git tag on the repository Releases page. |
+
 ## 3. Pluralizzazione
 
 Formato: `{count, plural, one {...} other {...}}`
@@ -704,3 +750,4 @@ Libreria consigliata: `i18next` + `react-i18next`.
 | 0.12 | Sessione 76 (2026-10-31, issue #231) | **Story 3.4 — il nastro contesto**: §2.12h — la sezione era **dichiarata** dal changelog 0.9 (Sessione 67) ma **non esisteva**: il namespace `timeline.context.*` è stato materializzato adesso, nelle **36 chiavi** che il nastro e il dettaglio del periodo usano (i sette `kind`, i filtri, gli otto `deviceType`, il dettaglio, le tre azioni utente e i quattro stati del verdetto). La regola di linguaggio vincolante (`19§8.3`) è applicata **in un solo punto** del codice (`describePeriodCity` in `apps/web/src/components/contextRibbonModel.ts`): la città stimata entra sempre con «circa {{city}}», il paese mai; una città corretta a mano (`citySource = 'manual'`) smette di essere una stima e l'indicatore scompare. `timeline.context.detail.events` segue §3 (`_one`/`_other`). I nomi dei paesi e i titoli dei brani restano **dati**: non si traducono |
 | 0.15 | Sessione 103 (2026-11-05, issue #240) | **Story 3.3 — Esplora (⑨) e Analisi (⑩)**: §2.5 (`explore.*`) le chiavi **esistevano già** e sono state **usate**: l'unica nuova è `listens` (con i plurali `_one`/`_other`, §3), il numero di ascolti che accompanies ogni risultato. §2.6 (`analysis.*`) le chiavi dei quadranti e dei sei mood **esistevano già**; le **otto nuove** sono quelle che la mappa emotiva rende necessarie — `chart`, `event`, `insights`, `correct`, `dismiss`, `confidence`, `pointAria` e le due etichette dell'asse della valence (`quadrant.highValence`, `quadrant.lowValence`). §2.15 (`insight.*`): le **due** frasi che mancavano per i mood senza template — `mood.neutral` e `mood.angry` — perché l'insight in prosa del grafico (`25§7`) non può avere un buco. §1: il namespace `nav` dichiara anche **Esplora** e **Analisi** (`nav.explore`, `nav.analysis`). La **descrizione** degli insight resta una **stringa resa** dal core (D-A.4): `analysis.event` è solo l'etichetta breve della card |
 | 0.16 | Sessione 104 (2026-11-06, issue #270) | **Story 3.5 — Anteprima e modalità demo**: §2.1 (`onboarding.*`) le **12 chiavi** nuove — il **namespace `demo`** (banner dichiarativo, uscita dalla demo, preparazione, errore e ritorno al benvenuto: 7 chiavi) e l'**anteprima del reveal** (`reveal.preview.title`, `reveal.preview.listens_one`/`_other`); `reveal.subtitle` è stata **sostituita** dalla coppia pluralizzata `reveal.subtitle_one`/`_other` (l'anno è **calcolato** dallo span dei dati, non cablato a 1). La CTA «Scopri come funziona» **esisteva già** (`empty.cta.demo`, §2.10): è stata **usata**, non duplicata. Materializzate in `it`/`en` |
+| 0.17 | Sessione 114 (2026-12-15, issue #244) | **Story 5.1 — Impostazioni e pagina dati**: §2.9 materializza le **7 chiavi privacy** già dichiarate (`retainCountry`, `retainCity`, `retainDeviceType`, `retainDeviceDetail`, `deriveContext` e le loro descrizioni), aggiunge le tre descrizioni mancanti dei toggle, il feedback di salvataggio, la pagina **«Come trattiamo i tuoi dati»** (`settings.privacyPage.*`, cinque blocchi) e le chiavi del report di manutenzione reale; nuova §2.18 per le chiavi `about.*` della schermata ora montata dall'app. Tutte le chiavi sono materializzate in `it`/`en` |

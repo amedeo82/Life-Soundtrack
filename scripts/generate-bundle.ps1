@@ -238,6 +238,8 @@ $files = @(
     "docs/state/sessions/112-musicbrainz-lookup.md",
     # Sessione 113 (issue #342): il writer post-merge e la data di merge delle story.
     "docs/state/sessions/113-apply-merge-state-merged-date.md",
+    # Sessione 114 (issue #244): Story 5.1 — Impostazioni, pagina dati e manutenzione.
+    "docs/state/sessions/114-privacy-settings.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",
