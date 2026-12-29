@@ -1,15 +1,22 @@
 /**
- * Schermata Impostazioni (⑬) — Story 5.1.
+ * Schermata Impostazioni (⑬) — Story 5.1 (privacy, pagina dati, manutenzione)
+ * e Story 5.2 (sezione Dati: export, purge e cancellazione totale).
  *
  * Espone tutti i campi di `PrivacySettings`, la pagina «Come trattiamo i tuoi
  * dati» in cinque blocchi, la scelta della lingua e la manutenzione reale del
- * database. Export, purge e cancellazione appartengono alla Story 5.2.
+ * database. Export, purge e cancellazione totale vivono in `DataPanel`.
  */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { PrivacySettings, ScrobbleHubId } from '@core/schema';
 import { openDb, purgeScrobbleQueue } from '@core/db';
 import { useLanguage, useT, setLanguage } from '../i18n';
-import { loadPrivacy, savePrivacy } from '../onboarding/PrivacySettings';
+import {
+  DEFAULT_PRIVACY,
+  loadPrivacy,
+  resetPrivacy,
+  savePrivacy,
+} from '../onboarding/PrivacySettings';
+import { DataPanel } from '../components/DataPanel';
 import { MaintenancePanel } from '../components/MaintenancePanel';
 import { useDbHealth } from '../hooks/useDbHealth';
 import type { AppLanguage } from '../i18n/detector';
@@ -19,6 +26,11 @@ export interface SettingsScreenProps {
   readonly dbName?: string | undefined;
   /** Apre Informazioni, licenza e offerta del sorgente. */
   readonly onOpenAbout: () => void;
+  /**
+   * Notifica la shell che i dati sono stati cancellati (Story 5.2, 27§C):
+   * l'app torna allo stato vuoto (⑭). In demo mode la shell non lo passa.
+   */
+  readonly onDataErased?: (() => void) | undefined;
 }
 
 type BooleanPrivacyKey = Exclude<keyof PrivacySettings, 'scrobbleHubs'>;
@@ -78,12 +90,29 @@ const BOOLEAN_TOGGLES: readonly {
 const HUBS: readonly ScrobbleHubId[] = ['lastfm', 'listenbrainz'];
 const PRIVACY_BLOCKS = ['local', 'scrobbling', 'lifecycle', 'code', 'notDone'] as const;
 
-export function SettingsScreen({ dbName, onOpenAbout }: SettingsScreenProps) {
+export function SettingsScreen({ dbName, onOpenAbout, onDataErased }: SettingsScreenProps) {
   const t = useT();
   const language = useLanguage();
   const [privacy, setPrivacy] = useState<PrivacySettings>(() => loadPrivacy());
   const [saveState, setSaveState] = useState<'idle' | 'saved' | 'error'>('idle');
   const dbHealth = useDbHealth(dbName);
+
+  /**
+   * Cancellazione totale (Story 5.2, 27§C): oltre alle tabelle del database,
+   * la cancellazione azzera anche le impostazioni privacy in localStorage
+   * (`09§6.1`: wipe IndexedDB + localStorage) — dopo la cancellazione l'app
+   * torna allo stato vuoto e l'onboarding riparte dai default.
+   *
+   * In demo mode `onDataErased` non arriva (la shell non lo passa): le
+   * impostazioni privacy dell'utente non si toccano, il database demo è
+   * usa-e-getta.
+   */
+  const handleDataErased = useCallback(() => {
+    if (!onDataErased) return;
+    resetPrivacy();
+    setPrivacy({ ...DEFAULT_PRIVACY });
+    onDataErased();
+  }, [onDataErased]);
 
   const persist = (next: PrivacySettings) => {
     setPrivacy(next);
@@ -149,7 +178,9 @@ export function SettingsScreen({ dbName, onOpenAbout }: SettingsScreenProps) {
             const inputId = `settings-scrobble-${hub}`;
             const descriptionId = `${inputId}-description`;
             const hubName = t(
-              hub === 'lastfm' ? 'settings.scrobble.hubLastfm' : 'settings.scrobble.hubListenbrainz',
+              hub === 'lastfm'
+                ? 'settings.scrobble.hubLastfm'
+                : 'settings.scrobble.hubListenbrainz',
             );
             return (
               <div className="settings__toggle" key={hub}>
@@ -173,11 +204,11 @@ export function SettingsScreen({ dbName, onOpenAbout }: SettingsScreenProps) {
         </fieldset>
         <div aria-live="polite" role="status" data-testid="privacy-save-state">
           {saveState === 'saved' && t('settings.privacy.saved')}
-          {saveState === 'error' && (
-            <span role="alert">{t('settings.privacy.saveError')}</span>
-          )}
+          {saveState === 'error' && <span role="alert">{t('settings.privacy.saveError')}</span>}
         </div>
       </section>
+
+      <DataPanel dbName={dbName} onDataErased={onDataErased ? handleDataErased : undefined} />
 
       <section className="settings__section" aria-labelledby="settings-privacy-page-title">
         <h2 id="settings-privacy-page-title">{t('settings.privacyPage.title')}</h2>

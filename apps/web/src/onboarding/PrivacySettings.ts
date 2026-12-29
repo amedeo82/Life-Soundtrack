@@ -53,3 +53,17 @@ export function savePrivacy(privacy: PrivacySettings): boolean {
     return false;
   }
 }
+
+/**
+ * Rimette le impostazioni privacy ai default (Story 5.2, `09§6.1`:
+ * la cancellazione totale elimina anche localStorage). Dopo `deleteAll`
+ * l'app torna allo stato vuoto: le preferenze dell'onboarding non devono
+ * sopravvivere ai dati cancellati.
+ */
+export function resetPrivacy(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // localStorage indisponibile: non c'è nulla da resettare.
+  }
+}

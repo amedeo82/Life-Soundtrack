@@ -12,6 +12,10 @@ import './onboarding/onboarding.css';
  * su Home (⑥); altrimenti parte l'onboarding. Un flag in `localStorage`
  * mentirebbe dopo una cancellazione dei dati o un import su un altro
  * dispositivo.
+ *
+ * La stessa legatura ai dati governa il ritorno allo stato vuoto dopo la
+ * cancellazione totale (Story 5.2, `27§C`): `deleteAll` svuota le tabelle e
+ * `onDataErased` porta `mode` a `'onboarding'` senza reload.
  */
 export function App() {
   const [mode, setMode] = useState<'checking' | 'onboarding' | 'app'>('checking');
@@ -38,7 +42,7 @@ export function App() {
   }
 
   if (mode === 'app') {
-    return <AppShell />;
+    return <AppShell onDataErased={() => setMode('onboarding')} />;
   }
 
   return <OnboardingRouter onComplete={() => setMode('app')} />;
