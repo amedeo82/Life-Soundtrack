@@ -45,9 +45,15 @@ export interface AppShellProps {
   readonly demo?: boolean | undefined;
   /** Chiusura della demo: il click che cancella il database demo. */
   readonly onExitDemo?: (() => void) | undefined;
+  /**
+   * Notifica la shell che i dati dell'utente sono stati cancellati
+   * (Story 5.2, `27§C`): `App` porta l'app allo stato vuoto (onboarding),
+   * senza reload. In demo mode la shell non lo passa.
+   */
+  readonly onDataErased?: (() => void) | undefined;
 }
 
-export function AppShell({ dbName, demo, onExitDemo }: AppShellProps) {
+export function AppShell({ dbName, demo, onExitDemo, onDataErased }: AppShellProps) {
   const t = useT();
   const [section, setSection] = useState<AppSection>('home');
   /**
@@ -175,7 +181,11 @@ export function AppShell({ dbName, demo, onExitDemo }: AppShellProps) {
       ) : section === 'analysis' ? (
         <AnalysisScreen dbName={dbName} onFocus={goToFocus} />
       ) : section === 'settings' ? (
-        <SettingsScreen dbName={dbName} onOpenAbout={() => setSection('about')} />
+        <SettingsScreen
+          dbName={dbName}
+          onOpenAbout={() => setSection('about')}
+          onDataErased={demo ? undefined : onDataErased}
+        />
       ) : (
         <About onClose={() => setSection('settings')} />
       )}

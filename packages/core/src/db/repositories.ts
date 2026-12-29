@@ -74,9 +74,15 @@ export async function countListens(db: LifeSoundtrackDB): Promise<number> {
 /**
  * Azzera tutti gli indirizzi IP conservati (02§3.8: `purgeIp()`).
  * Il `country` derivato resta conservato (privacy-by-design).
+ * Restituisce il numero di righe **bonificate** — quelle che avevano
+ * davvero un IP (Story 5.2, `27§B.4`: la UI deve dire «N ascolti
+ * bonificati»; il filtro `.and()` esclude le righe già pulite).
  */
-export async function purgeIp(db: LifeSoundtrackDB): Promise<void> {
-  await db.listens.toCollection().modify({ ip: null });
+export async function purgeIp(db: LifeSoundtrackDB): Promise<number> {
+  return db.listens
+    .toCollection()
+    .and((listen) => listen.ip !== null)
+    .modify({ ip: null });
 }
 
 // ---------------------------------------------------------------------------

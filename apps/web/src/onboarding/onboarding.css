@@ -1136,6 +1136,53 @@ body,
   margin: 0;
 }
 
+/* Sezione Dati (Story 5.2): stato di export/purge e modal di cancellazione */
+.settings__data-status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ls-text-secondary);
+}
+
+.settings__data-status[data-kind='warning'] {
+  color: var(--ls-text-primary);
+}
+
+.settings__delete-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ls-spacing-md);
+  padding: var(--ls-spacing-md);
+  border: 1px solid var(--ls-border-active);
+  border-radius: var(--ls-radius-md);
+  background: var(--ls-bg-elevated);
+}
+
+.settings__delete-modal h3 {
+  margin: 0;
+}
+
+.settings__delete-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ls-spacing-xs);
+  color: var(--ls-text-secondary);
+  font-size: 0.875rem;
+}
+
+.settings__delete-modal input[type='text'] {
+  padding: var(--ls-spacing-sm);
+  border: 1px solid var(--ls-border-subtle);
+  border-radius: var(--ls-radius-md);
+  background: var(--ls-bg-base);
+  color: var(--ls-text-primary);
+}
+
+.settings__delete-modal p[role='alert'] {
+  margin: 0;
+  color: var(--ls-text-primary);
+  font-size: 0.875rem;
+}
+
 .about__card {
   display: flex;
   flex-direction: column;

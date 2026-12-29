@@ -9,6 +9,7 @@ Life Soundtrack è un'applicazione web (PWA) che trasforma i metadati grezzi del
 - Importa la cronologia di ascolto dai servizi supportati e la normalizza in un database locale (Dexie/IndexedDB)
 - **Invia i tuoi ascolti ai hub di scrobbling** (Last.fm, ListenBrainz): coda in locale, retry con backoff, consenso per-hub esplicito
 - **Tutto resta sul tuo dispositivo**: elaborazione locale, nessun backend. L'unica uscita di rete è l'invio ai hub di scrobbling, e solo se lo attivi tu (default: nessuno)
+- **I tuoi dati sono tuoi**: esportali quando vuoi (JSON completo del diario, o CSV degli ascolti), purga selettiva di indirizzi IP e insight, cancellazione totale con doppia conferma — e le credenziali dei hub non entrano mai in un file di export
 - PWA installabile, onboarding guidato in 5 passaggi (benvenuto → privacy → import → elaborazione → riepilogo)
 - Interfaccia in italiano e inglese, funzioni di manutenzione del database nel core (rekey, pulizia degli orfani, recount)
 
@@ -42,8 +43,8 @@ Non ancora nell'app — la roadmap completa, con lo stato di ogni story, è in [
 - **Artwork** (EPIC 4, Story 4.3): ✅ **completato** — cascata iTunes → Cover Art Archive → placeholder deterministico, cursore tentativi, rate limit, toggle enrichMetadata
 - **Audio features** (EPIC 4, Story 4.1): ✅ **completato** — la pipeline è implementata in `@ls/core` (cascata cache → Essentia.js → AcousticBrainz → euristico)
 - **Lookup MusicBrainz** (EPIC 4, Story 4.2): MBID e generi (priorità bassa: non serve all'artwork)
-- **Privacy spec finale** (EPIC 5, Story 5.1): pagina in-app «Come trattiamo i tuoi dati»
-- **Export e purge** (EPIC 5, Story 5.2): export JSON/CSV del diario, cancellazione totale con doppia conferma
+- **Privacy spec finale** (EPIC 5, Story 5.1): ✅ **completato** — pagina in-app «Come trattiamo i tuoi dati» in cinque blocchi, impostazioni con tutti i toggle e i due hub, manutenzione reale e About (AGPL §13)
+- **Export e purge** (EPIC 5, Story 5.2): ✅ **completato** — export JSON/CSV del diario con manifest (`containsIp` dichiarato), purge selettivi con conteggio, cancellazione totale con doppia conferma
 - **Altre piattaforme**: Deezer, Tidal, SoundCloud ([`docs/01-PLATFORMS.md`](docs/01-PLATFORMS.md) §3.4-3.6)
 - **Scrobbling continuo**: hub Maloja (Fase 2) — Last.fm e ListenBrainz sono già implementati (Story 1.5)
 

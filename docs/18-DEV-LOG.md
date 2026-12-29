@@ -235,8 +235,8 @@
 # 18 — Diario di Sviluppo (problemi, fix, lesson learned)
 
 > Status: 🟡 DRAFT
-> Versione: 2.42
-> Ultima modifica: 2026-11-13 - §59 Protocollo post-merge: rifiuto dei target non-issue (Sessione 108, issue #332)
+> Versione: 2.49
+> Ultima modifica: 2026-12-27 - §66 Story 5.2 — export e purge (Sessione 115, issue #246)
 > Scopo: registro strutturato di **problemi incontrati, fix applicati e lesson learned**
 > durante l'implementazione, così che (a) lo stesso problema non si ripresenti, (b) gli
 > agenti futuri partano già avvertiti, (c) il Boss possa vedere a colpo d'occhio dove
@@ -2007,6 +2007,25 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Lesson learned**: *un componente mai montato non ha mai esercitato i suoi effetti collaterali*. About e `useDbHealth` sembravano sani finché non sono entrati nella navigazione: il primo aveva testo hardcoded e nessun percorso di uscita, il secondo poteva riniziare l'apertura del DB ad ogni effect. Il test di percorso è stato aggiunto prima di considerare chiuso il wiring.
 
 **Verifica**: lint e typecheck `@ls/web` verdi; **9 test mirati verdi** su settings, manutenzione, About montato e About; suite `@ls/web` **223/231** (gli otto fallimenti sono i test `localStorage` preesistenti su Node 26, non introdotti da questa PR); `aggregate-state.ps1 -Check`, `generate-bundle.ps1 -Check`, `check-encoding.mjs`, `check-protocol-consistency.mjs`, `check-aggregate-blocks.mjs` e `check-readme-facts.mjs` verdi.
+
+## 66. Issue #246 — Story 5.2: export e purge (Sessione 115)
+
+**Branch**: `feat/246-story-5-2---export-e-purge`
+**Issue di tracking**: **#246**
+**Data**: 2026-12-27
+🟡 **PR in apertura** — implementazione completa e verifica locale superata
+
+| # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
+|---|------|---------|-------|-------------------|------|
+| 246-1 | P | `purgeIp` restituiva il numero di righe **iterate** (3 su 3), non quelle con un IP: «N ascolti bonificati» mentiva sulle righe già pulite | `Collection.modify()` conta le modifiche applicate alla collection, e la collection era tutta la tabella | Filtro `.and()` sulla collection prima del `modify`: il conteggio dice solo le righe che avevano davvero un IP da bonificare | `packages/core/src/db/repositories.ts` |
+| 246-2 | P | Il download dell'export falliva nei test e il warning `containsIp` non poteva leggere il manifest | Il `Blob` di jsdom 25 **non** implementa `text()`/`arrayBuffer()` (solo `slice`/`size`/`type`), mentre il Blob di Node (ambienti core) sì | `DataPanel` calcola `containsIp` con una query al DB che usa lo stesso predicato del manifest; i test UI verificano il download (tipo, nome, dimensione), il contenuto del file è coperto dai test core in ambiente node | `apps/web/src/components/DataPanel.tsx` · `packages/core/src/db/__tests__/data-export.test.ts` |
+| 246-3 | P | Lo spy sull'atomicità di `deleteAll` su `db.contexts.clear` non intercettava la cancellazione | Dexie crea istanze di `Table` **distinte** per `db.<name>` e per `db._allTables`, e `deleteAll` itera `db.tables` | Lo spy va messo sull'istanza trovata in `db.tables` (la stessa che `deleteAll` usa) | `packages/core/src/db/__tests__/data-purge.test.ts` |
+| 246-4 | P | Il test dell'export vedeva il blob catturato ma nessun messaggio di stato | `waitFor` sul side effect (blob catturato) risolveva prima del render dello stato, che arriva dopo una query asincrona | `waitFor` sull'elemento di stato (l'effetto osservabile dall'utente), non sull'artefatto | `apps/web/src/screens/__tests__/settings-data.test.tsx` |
+| 246-5 | L | Mojibake (`â€"` al posto di `—`) introdotto nel JSDoc di `App.tsx` copiando il testo dall'output di PowerShell 5.1 | I file vanno letti con il tool read (UTF-8 corretto): l'output di una shell 5.1 arriva già corrotto e incollandolo il danno entra nel sorgente | Corretto a mano con i caratteri reali; `check-encoding.mjs` eseguito **prima** del commit, non solo in CI (lezione F9-ter) | `apps/web/src/App.tsx` · `scripts/check-encoding.mjs` |
+
+**Lesson learned**: *la privacy eseguibile è un contratto fra quattro funzioni e un paragraph*. L'export dichiara nel manifest ciò che contiene (`containsIp`), la UI lo ripete prima che il file venga condiviso, il purge dice quante righe ha toccato e la cancellazione torna allo stato vuoto senza reload: ogni funzione senza il suo riscontro in UI è una promessa che l'utente non può verificare.
+
+**Verifica**: lint e typecheck `@ls/core` e `@ls/web` verdi; build `@ls/core` verde; **745 test** del core verdi (12 nuovi: export JSON/CSV, purge con conteggio, atomicità di `deleteAll`); suite `@ls/web` **234/242** con gli otto fallimenti `localStorage` preesistenti su Node 26 (vedi 244-6, non introdotti da questa PR), 11 test nuovi verdi; `check-encoding.mjs`, `check-protocol-consistency.mjs`, `check-aggregate-blocks.mjs`, `check-readme-facts.mjs` e i check di bundle verdi.
 
 ---
 
