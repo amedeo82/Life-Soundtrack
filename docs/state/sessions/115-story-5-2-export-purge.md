@@ -5,7 +5,7 @@ date: 2026-12-27
 state: 🟡
 merged: false
 branch: feat/246-story-5-2---export-e-purge
-pr: 0
+pr: 345
 claim: kilo-HP-ELITEBOOK-eahn
 ---
 
