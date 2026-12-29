@@ -2,8 +2,10 @@
 number: 115
 title: "Story 5.2 — Export e purge"
 date: 2026-12-27
-state: 🟡
-merged: false
+state: 🟢
+merged: true
+merged_commit: "665bf16e0f47593dfb04ad81fad7b27b6dd85450"
+merged_date: "2026-12-29T17:18:57Z"
 branch: feat/246-story-5-2---export-e-purge
 pr: 345
 claim: kilo-HP-ELITEBOOK-eahn

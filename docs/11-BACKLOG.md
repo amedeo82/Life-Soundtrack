@@ -893,6 +893,6 @@ Ogni story deve avere label GitHub:
 | 4.3 - Artwork enrichment | done | #326 | `c277aba8bf4ce046e59ae318a4fdc280a01a4aac` | enrichment |
 | 4.4 - DB IP→città (geolocalizzazione locale) | done | #222 | `beaefba677f9dbaf0ec9891c3e70516015a1adcf` | enrichment |
 | 5.1 - Privacy spec finale | done | #0 | `3d7515c21463cf7d0958cdc1eff214eddb70972a` | privacy |
-| 5.2 - Export e purge | todo | - | - | privacy |
+| 5.2 - Export e purge | done | #0 | `665bf16e0f47593dfb04ad81fad7b27b6dd85450` | privacy |
 
 <!-- AGGREGATE-STORIES-END -->

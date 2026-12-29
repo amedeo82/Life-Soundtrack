@@ -169,6 +169,7 @@
 | 112 | Story 4.2: il lookup MusicBrainz (issue #245) | 🟢 | ✅ | #341 |
 | 113 | apply-merge-state.mjs: la data di merge delle story era vuota (issue #342) | 🟢 | ✅ | #343 |
 | 114 | Story 5.1 — Impostazioni, pagina dati e manutenzione | 🟢 | ✅ | #344 |
+| 115 | Story 5.2 — Export e purge | 🟢 | ✅ | #345 |
 
 > Per le sessioni 0-21 (legacy, pre ADR-0008), vedi `docs/SESSIONS.md` legacy fino alla migration V2.1.
 
@@ -208,10 +209,10 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V2, ADR-0008, issue #52).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-- Sessioni migrate in state/sessions: **91** (merge: 90)
-- Stories migrate in state/stories: **29** (done: 28)
-- Ultima sessione migrata: **S114** - Story 5.1 — Impostazioni, pagina dati e manutenzione
-- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 5.1
+- Sessioni migrate in state/sessions: **92** (merge: 91)
+- Stories migrate in state/stories: **29** (done: 29)
+- Ultima sessione migrata: **S115** - Story 5.2 — Export e purge
+- Stories done: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 5.1, 5.2
 
 > Per il dettaglio completo (incluse sessioni legacy 0-21), vedi sezione "Stato del progetto (legacy)" sotto questo blocco.
 
@@ -224,9 +225,9 @@
 > Blocco auto-generato da `scripts/aggregate-state.ps1` (V4, ADR-0008, issue #216).
 > Rigenerare con `pwsh scripts/aggregate-state.ps1`. NON editare a mano.
 
-**Implementazione: 93%** - 28 story completate su 30 - effort pesato 95% - **mancano 2 step**
+**Implementazione: 97%** - 29 story completate su 30 - effort pesato 97% - **mancano 1 step**
 
-`████████████████████████████░░` 93%
+`█████████████████████████████░` 97%
 
 | EPIC | Completate | Totale | % | Stato |
 |------|-----------|--------|---|-------|
@@ -235,13 +236,12 @@
 | EPIC 2 - Analisi | 5 | 5 | 100% | completo |
 | EPIC 3 - UI/UX | 5 | 5 | 100% | completo |
 | EPIC 4 - Arricchimento | 4 | 4 | 100% | completo |
-| EPIC 5 - Privacy e legale | 1 | 2 | 50% | in corso |
+| EPIC 5 - Privacy e legale | 2 | 2 | 100% | completo |
 | EPIC 6 - Manutenzione stack | 0 | 1 | 0% | da fare |
 
-**Distribuzione**: 28 done - 0 in corso - 2 da fare - 0 bloccate - 0 annullate
+**Distribuzione**: 29 done - 0 in corso - 1 da fare - 0 bloccate - 0 annullate
 
-**Step ancora da implementare** (2):
-- 5.2 Export e purge - da fare (size M)
+**Step ancora da implementare** (1):
 - 6.1 Upgrade toolchain e dipendenze a ultime major - da fare (size M)
 
 **Gate di testabilità**
@@ -250,11 +250,11 @@
 |------|-----------|-------|
 | Test end-to-end dell'app | EPIC 3 (5 story) | 5/5 - soddisfatto |
 | Motore di analisi completo | EPIC 2 (5 story) | 5/5 - soddisfatto |
-| Test con dati personali reali | 5.2 | 0/1 - non ancora |
+| Test con dati personali reali | 5.2 | 1/1 - soddisfatto |
 
-**Analisi della sessione corrente** (S114)
+**Analisi della sessione corrente** (S115)
 
-La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: il contratto `PrivacySettings` è leggibile e reversibile dall'utente, la pagina traduce la promessa privacy in cinque blocchi verificabili e About completa l'obbligo AGPL §13. Restano fuori perimetro le azioni export/purge della 5.2 e la sincronizzazione cloud di Fase 2. Il core non cambia schema; la modifica è concentrata nella web app, con allineamento delle chiavi i18n e dei documenti operativi.
+L'EPIC 5 è ora completo su entrambe le storie: la 5.1 (Sessione 114) ha dato all'app la superficie utente di privacy e manutenzione, la 5.2 chiude il cerchio della promessa — export (art. 15/20 GDPR), purge selettivi e cancellazione totale (art. 17) — rendendo la privacy **eseguibile** dall'utente invece che dichiarativa. Il gate «test con dati personali reali» della matrice di testabilità (5.2) è ora sbloccabile: un utente reale può esportare il proprio diario e cancellarlo. Resta la 6.1 (upgrade toolchain, post-implementazione) come unico step del catalogo non fatto.
 
 <!-- AGGREGATE-PROGRESS-END -->
 
