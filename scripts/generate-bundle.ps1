@@ -240,6 +240,8 @@ $files = @(
     "docs/state/sessions/113-apply-merge-state-merged-date.md",
     # Sessione 114 (issue #244): Story 5.1 — Impostazioni, pagina dati e manutenzione.
     "docs/state/sessions/114-privacy-settings.md",
+    # Sessione 115 (issue #246): Story 5.2 — Export e purge.
+    "docs/state/sessions/115-story-5-2-export-purge.md",
     "docs/state/stories/1.3-adapter-lastfm-listenbrainz.md",
     "docs/state/stories/1.6-geo-foundation.md",
     "docs/state/stories/1.4-dedup-promotion.md",

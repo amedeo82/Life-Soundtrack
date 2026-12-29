@@ -1,6 +1,6 @@
 # 08 — Copy e Internationalization
 
-> Status: 🟡 DRAFT · Versione 0.17 · Sessione 114 (2026-12-15, issue #244 — Story 5.1)
+> Status: 🟡 DRAFT · Versione 0.18 · Sessione 115 (2026-12-27, issue #246 — Story 5.2)
 > Lingue MVP: Italiano (it), English (en)
 > Formato chiavi: `namespace.scope.key`
 
@@ -274,7 +274,22 @@
 | `privacyPage.blocks.notDone.title` | Cosa non facciamo | What we do not do |
 | `privacyPage.blocks.notDone.body` | Niente telemetria, advertising o profilazione. Puoi verificarlo direttamente nel codice sorgente | No telemetry, advertising or profiling. You can verify this directly in the source code |
 | `data.export` | Esporta tutto (JSON) | Export all (JSON) |
+| `data.exportCsv` | Esporta ascolti (CSV) | Export listens (CSV) |
 | `data.delete` | Cancella tutti i dati | Delete all data |
+| `data.purgeIp` | Purga indirizzi IP | Purge IP addresses |
+| `data.purgeInsights` | Purga insight | Purge insights |
+| `data.exported` | Export completato: il file è pronto | Export complete: the file is ready |
+| `data.exportedWithIp` | Export completato. Attenzione: il file contiene indirizzi IP | Export complete. Warning: the file contains IP addresses |
+| `data.exportError` | Export non riuscito: riprova | Export failed: please retry |
+| `data.purgedIp_one` | {{count}} ascolto bonificato | {{count}} listen cleaned |
+| `data.purgedIp_other` | {{count}} ascolti bonificati | {{count}} listens cleaned |
+| `data.purgedInsights_one` | {{count}} insight eliminato | {{count}} insight deleted |
+| `data.purgedInsights_other` | {{count}} insight eliminati | {{count}} insights deleted |
+| `data.purgeError` | Operazione non riuscita: riprova | Operation failed: please retry |
+| `data.deleted` | Tutti i dati sono stati cancellati | All data has been deleted |
+| `data.deleteError` | Cancellazione non riuscita: riprova | Deletion failed: please retry |
+| `delete.action` | Elimina | Delete |
+| `delete.wrongKeyword` | Parola chiave non corretta: nessun dato è stato cancellato | Wrong keyword: no data was deleted |
 | `prefs.theme` | Tema | Theme |
 | `prefs.theme.dark` | Scuro | Dark |
 | `prefs.theme.light` | Chiaro | Light |
@@ -750,4 +765,5 @@ Libreria consigliata: `i18next` + `react-i18next`.
 | 0.12 | Sessione 76 (2026-10-31, issue #231) | **Story 3.4 — il nastro contesto**: §2.12h — la sezione era **dichiarata** dal changelog 0.9 (Sessione 67) ma **non esisteva**: il namespace `timeline.context.*` è stato materializzato adesso, nelle **36 chiavi** che il nastro e il dettaglio del periodo usano (i sette `kind`, i filtri, gli otto `deviceType`, il dettaglio, le tre azioni utente e i quattro stati del verdetto). La regola di linguaggio vincolante (`19§8.3`) è applicata **in un solo punto** del codice (`describePeriodCity` in `apps/web/src/components/contextRibbonModel.ts`): la città stimata entra sempre con «circa {{city}}», il paese mai; una città corretta a mano (`citySource = 'manual'`) smette di essere una stima e l'indicatore scompare. `timeline.context.detail.events` segue §3 (`_one`/`_other`). I nomi dei paesi e i titoli dei brani restano **dati**: non si traducono |
 | 0.15 | Sessione 103 (2026-11-05, issue #240) | **Story 3.3 — Esplora (⑨) e Analisi (⑩)**: §2.5 (`explore.*`) le chiavi **esistevano già** e sono state **usate**: l'unica nuova è `listens` (con i plurali `_one`/`_other`, §3), il numero di ascolti che accompanies ogni risultato. §2.6 (`analysis.*`) le chiavi dei quadranti e dei sei mood **esistevano già**; le **otto nuove** sono quelle che la mappa emotiva rende necessarie — `chart`, `event`, `insights`, `correct`, `dismiss`, `confidence`, `pointAria` e le due etichette dell'asse della valence (`quadrant.highValence`, `quadrant.lowValence`). §2.15 (`insight.*`): le **due** frasi che mancavano per i mood senza template — `mood.neutral` e `mood.angry` — perché l'insight in prosa del grafico (`25§7`) non può avere un buco. §1: il namespace `nav` dichiara anche **Esplora** e **Analisi** (`nav.explore`, `nav.analysis`). La **descrizione** degli insight resta una **stringa resa** dal core (D-A.4): `analysis.event` è solo l'etichetta breve della card |
 | 0.16 | Sessione 104 (2026-11-06, issue #270) | **Story 3.5 — Anteprima e modalità demo**: §2.1 (`onboarding.*`) le **12 chiavi** nuove — il **namespace `demo`** (banner dichiarativo, uscita dalla demo, preparazione, errore e ritorno al benvenuto: 7 chiavi) e l'**anteprima del reveal** (`reveal.preview.title`, `reveal.preview.listens_one`/`_other`); `reveal.subtitle` è stata **sostituita** dalla coppia pluralizzata `reveal.subtitle_one`/`_other` (l'anno è **calcolato** dallo span dei dati, non cablato a 1). La CTA «Scopri come funziona» **esisteva già** (`empty.cta.demo`, §2.10): è stata **usata**, non duplicata. Materializzate in `it`/`en` |
+| 0.18 | Sessione 115 (2026-12-27, issue #246) | **Story 5.2 — Export e purge**: §2.9 materializza le **15 chiavi nuove** della sezione Dati (`settings.data.exportCsv`, `purgeIp`, `purgeInsights`, i feedback di esito `exported`/`exportedWithIp` (D-27.3)/`exportError`, i plurali `purgedIp_*`/`purgedInsights_*` (27§B.4: la UI dice quante righe ha toccato), `purgeError`, `deleted`, `deleteError` e le chiavi della doppia conferma `delete.action`/`delete.wrongKeyword`) in `it`/`en` |
 | 0.17 | Sessione 114 (2026-12-15, issue #244) | **Story 5.1 — Impostazioni e pagina dati**: §2.9 materializza le **7 chiavi privacy** già dichiarate (`retainCountry`, `retainCity`, `retainDeviceType`, `retainDeviceDetail`, `deriveContext` e le loro descrizioni), aggiunge le tre descrizioni mancanti dei toggle, il feedback di salvataggio, la pagina **«Come trattiamo i tuoi dati»** (`settings.privacyPage.*`, cinque blocchi) e le chiavi del report di manutenzione reale; nuova §2.18 per le chiavi `about.*` della schermata ora montata dall'app. Tutte le chiavi sono materializzate in `it`/`en` |

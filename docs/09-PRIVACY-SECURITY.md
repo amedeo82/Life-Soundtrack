@@ -1,6 +1,6 @@
 # 09 — Privacy & Security
 
-> Status: 🟡 DRAFT · Versione 0.9 · Sessione 111 (2026-12-04, issue #339)
+> Status: 🟡 DRAFT · Versione 0.10 · Sessione 115 (2026-12-27, issue #246)
 > ⚠️ **AVVISO**: Questo documento è una bozza tecnica-legale. La privacy policy
 > (§7) DEVE essere revisionata da un professionista legale qualificato prima
 > del lancio pubblico. Questo documento non costituisce consulenza legale.
@@ -175,11 +175,21 @@ e revocabile in qualsiasi momento (la revoca = cancellazione locale immediata).
 
 ### 6.1 Funzioni tecniche obbligatorie
 
-- `exportAll(): Promise<Blob>` — JSON completo di tutti i dati locali
-- `deleteAll(): Promise<void>` — wipe IndexedDB + localStorage
-- `purgeIp(): Promise<void>` — azzera campo `ip` in tutti i listens
-- `purgeInsights(): Promise<void>` — cancella solo le inferenze
-- Ogni funzione è esposta in Settings → Dati
+**Implementate (Story 5.2, Sessione 115, issue #246)** in
+`packages/core/src/db/dataExport.ts`:
+
+- `exportAll(db, appVersion?): Promise<Blob>` — JSON completo di tutte le 15
+  tabelle + manifest (`counts`, `containsIp`, `schemaVersion`, `appVersion`,
+  D-27.3); le credenziali dei hub sono **escluse** dal file (D-27.2)
+- `deleteAll(db): Promise<void>` — una transazione che svuota tutte le
+  tabelle (D-27.1, non `db.delete()`); il wipe di localStorage è fatto
+  dall'app con `resetPrivacy()` (`apps/web/src/onboarding/PrivacySettings.ts`)
+- `purgeIp(db): Promise<number>` — azzera campo `ip` in tutti i listens e
+  restituisce quante righe ha bonificato
+- `purgeInsights(db): Promise<number>` — cancella solo le inferenze
+  (transazionale) e restituisce il conteggio
+- Ogni funzione è esposta in Impostazioni → Dati (`DataPanel`, pulsanti
+  prominenti, D-22.7)
 
 ## 7. Privacy Policy (bozza pubblica)
 
@@ -375,4 +385,5 @@ L2 (protocollo) a L3 (applicazione).
 | 0.6 | 2026-10-28 (issue #187) | Allineata alla spec `21-AUDIO-FEATURES.md` (v1.0 🟢 APPROVED): §3.1 il diagramma del flusso di rete non cita più **FreqBlog** (provider mai esistito, già rimosso da `02§3.4` e dalla CSP) ma i tre host reali (MusicBrainz, iTunes Search API, AcousticBrainz), e dichiara che l'anteprima audio di 30 s viene **analizzata in locale e non persiste**; §3.3 le tre righe di "cosa esce" (query per nome brano + artista, MBID, anteprima audio elaborata in locale); §4 le due righe mancanti dell'inventario (**audio features** e **query di ricerca** per l'arricchimento); §7.4 il testo pubblico della privacy policy aggiorna i servizi e dichiara il trattamento locale dell'anteprima. La riga **0.1** ("Prima versione completa") è stata riposizionata **in cima** alla tabella: era stata appesa fra la 0.4 e la 0.5 |
 | 0.7 | Sessione 67 (2026-10-30, issue #201) | **Story 1.6 ratificata** (`19-GEO-CONTEXT.md` v1.0 🟢 APPROVED): §3.1 — la nota sulla derivazione della **città** (derivata dall'IP prima dello scarto, conservata solo come dato derivato, condizionata al database MMDB scaricato on-demand, sempre stimata); §4 — tre righe di inventario nuove (`city`/`citySource`/`cityConfidence`, `ContextPeriod` con l'etichetta dell'utente, database geo locale che **non è dato personale**); §7.2 — il paragrafo pubblico sulla città stimata e sul suo essere «circa *X*». |
 | 0.8 | Sessione 68 (2026-10-31, issue #205) | **Story 1.6 — fondazione geo e contesto di ascolto**: §4 — la riga «Tipo dispositivo» dichiara il toggle `retainDeviceType (default **true**: 8 valori granulari, nessun identificativo) e nasce la riga «**Stringa del dispositivo**» (deviceDetail, es. «iPhone di Mario»): dato **identificante**, quindi **opt-in** (`retainDeviceDetail, default **false**) — prima era conservato senza consenso. Il country resta derivato e conservato indipendentemente da `retainIp (opzione A, issue #108), ma il toggle `retainCountry (default **true**) lo dichiara esplicitamente |
+| 0.10 | Sessione 115 (2026-12-27, issue #246) | **Story 5.2 implementata in review**: §6.1 — le quattro funzioni obbligatorie esistono tutte con le firme reali (`exportAll` con manifest `containsIp` e credenziali dei hub escluse D-27.2, `deleteAll` in una transazione su tutte le tabelle D-27.1 con il wipe di localStorage delegato a `resetPrivacy()`, `purgeIp` e `purgeInsights` che restituiscono il conteggio) e sono esposte in Impostazioni → Dati (`DataPanel`, pulsanti prominenti D-22.7) |
 | 0.9 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED): §3.3 — la riga «Nome brano + artista» dichiara la destinazione del lookup (`musicbrainz.org`) e ciò che **non** esce: mai il nome dell'album, mai la cronologia, mai l'IP (`28§11.1`); §4 — la riga «Query di ricerca per l'arricchimento» dice ora che la query **non è persistita** e che nel cursore in `settings` (`musicbrainz.cursor`) sta solo una **fingerprint** a senso unico (sha1 dei nomi normalizzati, 16 hex), non reversibile (`28§10.2`): la riga precedente diceva «solo nel log di rete», che era vero ma non diceva che cosa resta **in locale**. **Riparata anche la riga 0.8**, spezzata da quattro caratteri CR sciolti che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la riga della tabella non era renderizzabile. Le righe 0.6, 0.8 e 0.7 sono state riordinate per versione (l'ordine della tabella dei changelog è parte del formato) |

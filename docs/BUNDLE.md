@@ -1,8 +1,8 @@
 # BUNDLE CONTENUTO
 
 > Generato automaticamente da scripts/generate-bundle.ps1
-> Data: 2026-12-15 17:35
-> Totale file: 214
+> Data: 2026-12-29 12:15
+> Totale file: 215
 
 <!-- AGGREGATE-BUNDLE-INVENTORY-START -->
 
@@ -1281,6 +1281,7 @@ Life Soundtrack è un'applicazione web (PWA) che trasforma i metadati grezzi del
 - Importa la cronologia di ascolto dai servizi supportati e la normalizza in un database locale (Dexie/IndexedDB)
 - **Invia i tuoi ascolti ai hub di scrobbling** (Last.fm, ListenBrainz): coda in locale, retry con backoff, consenso per-hub esplicito
 - **Tutto resta sul tuo dispositivo**: elaborazione locale, nessun backend. L'unica uscita di rete è l'invio ai hub di scrobbling, e solo se lo attivi tu (default: nessuno)
+- **I tuoi dati sono tuoi**: esportali quando vuoi (JSON completo del diario, o CSV degli ascolti), purga selettiva di indirizzi IP e insight, cancellazione totale con doppia conferma — e le credenziali dei hub non entrano mai in un file di export
 - PWA installabile, onboarding guidato in 5 passaggi (benvenuto → privacy → import → elaborazione → riepilogo)
 - Interfaccia in italiano e inglese, funzioni di manutenzione del database nel core (rekey, pulizia degli orfani, recount)
 
@@ -1314,8 +1315,8 @@ Non ancora nell'app — la roadmap completa, con lo stato di ogni story, è in [
 - **Artwork** (EPIC 4, Story 4.3): ✅ **completato** — cascata iTunes → Cover Art Archive → placeholder deterministico, cursore tentativi, rate limit, toggle enrichMetadata
 - **Audio features** (EPIC 4, Story 4.1): ✅ **completato** — la pipeline è implementata in `@ls/core` (cascata cache → Essentia.js → AcousticBrainz → euristico)
 - **Lookup MusicBrainz** (EPIC 4, Story 4.2): MBID e generi (priorità bassa: non serve all'artwork)
-- **Privacy spec finale** (EPIC 5, Story 5.1): pagina in-app «Come trattiamo i tuoi dati»
-- **Export e purge** (EPIC 5, Story 5.2): export JSON/CSV del diario, cancellazione totale con doppia conferma
+- **Privacy spec finale** (EPIC 5, Story 5.1): ✅ **completato** — pagina in-app «Come trattiamo i tuoi dati» in cinque blocchi, impostazioni con tutti i toggle e i due hub, manutenzione reale e About (AGPL §13)
+- **Export e purge** (EPIC 5, Story 5.2): ✅ **completato** — export JSON/CSV del diario con manifest (`containsIp` dichiarato), purge selettivi con conteggio, cancellazione totale con doppia conferma
 - **Altre piattaforme**: Deezer, Tidal, SoundCloud ([`docs/01-PLATFORMS.md`](docs/01-PLATFORMS.md) §3.4-3.6)
 - **Scrobbling continuo**: hub Maloja (Fase 2) — Last.fm e ListenBrainz sono già implementati (Story 1.5)
 
@@ -2121,10 +2122,10 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 05 | [`05-ARCHITECTURE.md`](05-ARCHITECTURE.md) | 🟢 APPROVED | Sessione 107 (v1.6) | Architettura tecnica generale — §4.1 Sorgenti remote (ADR-0010); **§4.2 Contratto di scrittura `ScrobbleSink` (ADR-0011)**; §12.1 `rekey()` attivo (Story 1.4); **§6 Pipeline di arricchimento** allineata alla spec `21` (v1.0 🟢); **§6.3 Arricchimento artwork** (Story 4.3: cascata iTunes → Cover Art Archive → placeholder) |
 | 06 | [`06-UX-FLOWS-STATES.md`](06-UX-FLOWS-STATES.md) | 🟡 DRAFT | Sessione 104 (v0.7) | Flussi UX e stati per schermata — v0.7: §2.5 l'anteprima del reveal (righe reali + anno calcolato), §2.14 la demo mode (database separato, banner, uscita) |
 | 07 | [`07-UI-SPEC.md`](07-UI-SPEC.md) | 🟡 DRAFT | Sessione 104 (v0.4) | Specifiche UI componenti — v0.4: §2.10c il DemoBanner e il RevealPreview (Story 3.5) |
-| 08 | [`08-COPY-I18N.md`](08-COPY-I18N.md) | 🟡 DRAFT | Sessione 114 (v0.17) | Tutte le stringhe UI con chiavi i18n — v0.5: namespace `scrobble.*` (§2.16, i 15 codici della Story 1.5); v0.7: i template `memory.*` (§2.15) dichiarati **vincolanti** dalla ratifica di `04`; v0.8: namespace `enrichment.*` (§2.17, le 8 chiavi della Story 4.1); v0.9: namespace `timeline.context.*` (§2.12h) e i toggle geo in `settings.privacy.*` (ratifica di `19`); v0.12: §2.12h **materializzata** con le 36 chiavi `timeline.context.*` della Story 3.4 (la sezione era dichiarata dal changelog 0.9 ma non scritta); v0.16: le **12 chiavi** della Story 3.5 (`onboarding.demo.*`, `onboarding.reveal.preview.*`, `reveal.subtitle_one`/`_other`); v0.17: Story 5.1 — sette chiavi privacy materializzate, pagina dati in cinque blocchi, chiavi del report di manutenzione e sezione `about.*` |
-| 09 | [`09-PRIVACY-SECURITY.md`](09-PRIVACY-SECURITY.md) | 🟡 DRAFT | Sessione 67 (v0.7) | Privacy spec, data flow, security — v0.5: percorso di scrobbling (§3.3 payload chiuso per costruzione, §4 inventario); v0.6: le righe dell'inventario per le **audio features** e le query di ricerca, i tre host reali (MusicBrainz, iTunes Search, AcousticBrainz) e l'anteprima audio elaborata in locale; v0.7: le righe di inventario di `city`/`ContextPeriod`/database geo e il data flow della derivazione della città (ratifica di `19`) |
+| 08 | [`08-COPY-I18N.md`](08-COPY-I18N.md) | 🟡 DRAFT | Sessione 115 (v0.18) | Tutte le stringhe UI con chiavi i18n — v0.5: namespace `scrobble.*` (§2.16, i 15 codici della Story 1.5); v0.7: i template `memory.*` (§2.15) dichiarati **vincolanti** dalla ratifica di `04`; v0.8: namespace `enrichment.*` (§2.17, le 8 chiavi della Story 4.1); v0.9: namespace `timeline.context.*` (§2.12h) e i toggle geo in `settings.privacy.*` (ratifica di `19`); v0.12: §2.12h **materializzata** con le 36 chiavi `timeline.context.*` della Story 3.4 (la sezione era dichiarata dal changelog 0.9 ma non scritta); v0.16: le **12 chiavi** della Story 3.5 (`onboarding.demo.*`, `onboarding.reveal.preview.*`, `reveal.subtitle_one`/`_other`); v0.17: Story 5.1 — sette chiavi privacy materializzate, pagina dati in cinque blocchi, chiavi del report di manutenzione e sezione `about.*` |
+| 09 | [`09-PRIVACY-SECURITY.md`](09-PRIVACY-SECURITY.md) | 🟡 DRAFT | Sessione 115 (v0.10) | Privacy spec, data flow, security — v0.5: percorso di scrobbling (§3.3 payload chiuso per costruzione, §4 inventario); v0.6: le righe dell'inventario per le **audio features** e le query di ricerca, i tre host reali (MusicBrainz, iTunes Search, AcousticBrainz) e l'anteprima audio elaborata in locale; v0.7: le righe di inventario di `city`/`ContextPeriod`/database geo e il data flow della derivazione della città (ratifica di `19`) |
 | 10 | [`10-TESTING.md`](10-TESTING.md) | 🟢 APPROVED | Sessione 104 (v1.3) | Strategia di testing — v1.1: §8, i mock delle API esterne sono i due provider reali (iTunes Search, AcousticBrainz), non i placeholder mai esistiti; v1.3: §3.4 il fixture demo mode rigenerato (album e feature deterministiche, tre fasi musicali) |
-| 11 | [`11-BACKLOG.md`](11-BACKLOG.md) | 🟢 APPROVED | Sessione 114 (v1.6.43) | Backlog strutturato (epic → story → task) — stato delle story completate nel blocco `AGGREGATE-STORIES-*` (ADR-0008); v1.6.0: tabella legacy allineata, fonte di verità unica; v1.6.9: Story 1.3 allineata all'issue di implementazione #155; v1.6.10: **Story 1.3 completata** (issue #155) e rimossa dalla tabella roadmap; v1.6.12: conteggio EPIC 1 allineato (`2/5` → `4/5`, issue #161); v1.6.13: **spec della Story 1.5** scritta in `20-SCROBBLING-HUB.md` (issue #164); v1.6.14: **ADR-0011** scritta (contratto di scrittura `ScrobbleSink`, issue #168); v1.6.15: ADR-0011 **ratificata** (🟢 APPROVED v1.0, PR #170); v1.6.16: **spec della Story 1.5 ratificata** (v1.0 🟢 APPROVED, issue #172) → issue di implementazione #173; v1.6.17: **Story 1.5 implementata** (issue #173, PR #176); v1.6.18: **spec dell'analisi ratificata** (`04` v1.0 🟢 APPROVED, issue #178) → #179 (Story 2.4) e #180 (Story 2.1, bloccata); v1.6.20: **Story 2.4 implementata** (issue #179, PR #185: i 5 tipi di ricordo, il feed per rilevanza, la `derivedVersion` calcolata dai parametri); v1.6.21: **Story 2.4 completata** (merge `40ad0b7`) e la catena dell'EPIC 2 dichiarata (4.1 → 2.1 → 2.2/2.3); v1.6.22: **spec dell'EPIC 4.1 ratificata** (`21` v1.0 🟢 APPROVED, issue #187) → #188 (Story 4.1, `agent-ready`); v1.6.23: **Story 2.1 implementata** (issue #180, PR #192: il mood di giorno, settimana e mese dalle audio features persistite); v1.6.24: **Story 2.1 completata** (merge `d018a26`); v1.6.25: **Story 4.1 implementata** (issue #188, PR #197: il pacchetto `packages/core/src/enrichment/` — cascata, provider, limiter, coda, stoccaggio, CSP e i18n); v1.6.26: **Story 4.1 completata** (merge `7458220`); v1.6.27: **ratifica del terzo host della CSP** (`21` v1.1 🟢 APPROVED, issue #196: D-AF.9 emendata, l'host della ricerca iTunes entra in `connect-src`); v1.6.37: **Story 3.5 implementata** (issue #270: anteprima e modalità demo in onboarding); **v1.6.38: Story 4.3 completata** (issue #242, PR #326: la sezione legacy della 4.3 passa a ✅ DONE con i task e gli AC della spec `24`, la riga dell'EPIC 4 e la voce #16 della lista di priorità allineate) |
+| 11 | [`11-BACKLOG.md`](11-BACKLOG.md) | 🟢 APPROVED | Sessione 115 (v1.6.44) | Backlog strutturato (epic → story → task) — stato delle story completate nel blocco `AGGREGATE-STORIES-*` (ADR-0008); v1.6.0: tabella legacy allineata, fonte di verità unica; v1.6.9: Story 1.3 allineata all'issue di implementazione #155; v1.6.10: **Story 1.3 completata** (issue #155) e rimossa dalla tabella roadmap; v1.6.12: conteggio EPIC 1 allineato (`2/5` → `4/5`, issue #161); v1.6.13: **spec della Story 1.5** scritta in `20-SCROBBLING-HUB.md` (issue #164); v1.6.14: **ADR-0011** scritta (contratto di scrittura `ScrobbleSink`, issue #168); v1.6.15: ADR-0011 **ratificata** (🟢 APPROVED v1.0, PR #170); v1.6.16: **spec della Story 1.5 ratificata** (v1.0 🟢 APPROVED, issue #172) → issue di implementazione #173; v1.6.17: **Story 1.5 implementata** (issue #173, PR #176); v1.6.18: **spec dell'analisi ratificata** (`04` v1.0 🟢 APPROVED, issue #178) → #179 (Story 2.4) e #180 (Story 2.1, bloccata); v1.6.20: **Story 2.4 implementata** (issue #179, PR #185: i 5 tipi di ricordo, il feed per rilevanza, la `derivedVersion` calcolata dai parametri); v1.6.21: **Story 2.4 completata** (merge `40ad0b7`) e la catena dell'EPIC 2 dichiarata (4.1 → 2.1 → 2.2/2.3); v1.6.22: **spec dell'EPIC 4.1 ratificata** (`21` v1.0 🟢 APPROVED, issue #187) → #188 (Story 4.1, `agent-ready`); v1.6.23: **Story 2.1 implementata** (issue #180, PR #192: il mood di giorno, settimana e mese dalle audio features persistite); v1.6.24: **Story 2.1 completata** (merge `d018a26`); v1.6.25: **Story 4.1 implementata** (issue #188, PR #197: il pacchetto `packages/core/src/enrichment/` — cascata, provider, limiter, coda, stoccaggio, CSP e i18n); v1.6.26: **Story 4.1 completata** (merge `7458220`); v1.6.27: **ratifica del terzo host della CSP** (`21` v1.1 🟢 APPROVED, issue #196: D-AF.9 emendata, l'host della ricerca iTunes entra in `connect-src`); v1.6.37: **Story 3.5 implementata** (issue #270: anteprima e modalità demo in onboarding); **v1.6.38: Story 4.3 completata** (issue #242, PR #326: la sezione legacy della 4.3 passa a ✅ DONE con i task e gli AC della spec `24`, la riga dell'EPIC 4 e la voce #16 della lista di priorità allineate) |
 | 12 | [`12-DEVOPS.md`](12-DEVOPS.md) | 🟡 DRAFT | Sessione 108 (v1.9) | CI/CD, deploy, self-hosting — §9.10 catalogo autorevole dei gate, incluso il test fail-closed del workflow post-merge (issue #332); §9.8f gate "fatti del README" (issue #161); §2.1 CSP con i **tre** host delle audio features (v1.1: anche l'host della ricerca iTunes, issue #196); §5.3 licenza **AGPL-3.0** e offerta del sorgente (§13, issue #202) |
 | 13 | [`13-ADR/`](13-ADR/) | 🟢 APPROVED | Sessione 99 (0001-0014) | Architecture Decision Records (0001-0003, 0005-0008 APPROVED; **0009 local IP geolocation APPROVED v1.0**; 0006 claim agenti, 0007 macchina a stati `status:*`, 0008 lazy-state aggregation, 0010 sorgenti remote nel contratto adapter APPROVED v1.0; 0011 contratto di scrittura negli hub `ScrobbleSink` APPROVED v1.0; **0012 protocollo agenti come contratto verificato APPROVED v1.0**, Sessione 79, issue #248; **0013 automazioni post-merge deterministiche APPROVED v1.0**, Sessione 90, issue #284; **0014 copertura di test offline degli script di protocollo 🟡 DRAFT**, Sessione 99, issue #304 — in attesa di ratifica del project owner) |
 | 14 | [`14-GLOSSARY.md`](14-GLOSSARY.md) | 🟢 APPROVED | Sessione 62 (v1.1) | Glossario di dominio — v1.1: la voce `Audio features` (misurata / derivata / stimata) |
@@ -2138,7 +2139,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | 24 | [`24-ARTWORK-ENRICHMENT.md`](24-ARTWORK-ENRICHMENT.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Artwork enrichment (Story 4.3, P0)**: cascata iTunes → Cover Art Archive → placeholder deterministico, il ramo Spotify escluso (D-24.2), l'obbligo CSP (`coverartarchive.org`), il cursore in `settings` invece di una migrazione (D-24.3) e le decisioni **D-24.1…D-24.6** — **implementata** (Sessione 107, issue #242, PR #326) |
 | 25 | [`25-MEMORIES-SHARE-EXPLORE.md`](25-MEMORIES-SHARE-EXPLORE.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Ricordi, condivisione, Esplora e Analisi (Stories 3.2 e 3.3, P0)**: il feed dei ricordi, la card 1080×1350 generata in locale (canvas senza taint), il `ShareSheet` con Web Share API e fallback, il tagging manuale in `Insight.userNote` (con il vincolo di **preservazione al ricalcolo**), il `QuadrantChart` e l'«insight in prosa»; decisioni **D-25.1…D-25.6** |
 | 26 | [`26-ONBOARDING-DEMO.md`](26-ONBOARDING-DEMO.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Anteprima e modalità demo in onboarding (Story 3.5, P0)**: il DB demo separato, il loader del fixture, l'estensione del generatore (`albums` + `features` deterministiche), il reveal con ≥3 righe reali e l'anno calcolato; decisioni **D-26.1…D-26.5** |
-| 27 | [`27-PRIVACY-DATA-SETTINGS.md`](27-PRIVACY-DATA-SETTINGS.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Privacy, export e purge (Stories 5.1 e 5.2, P1)**: la schermata Impostazioni, la pagina dati in cinque blocchi, il montaggio di About (**obbligo AGPL §13**), le funzioni di export/purge e la doppia conferma; decisioni **D-27.1…D-27.6**. **Aggiornamento Sessione 114 (issue #244)**: la 5.1 è implementata in review — Impostazioni, pagina dati, manutenzione reale, About e le 7 chiavi i18n sono consegnati; le funzioni della 5.2 restano da implementare |
+| 27 | [`27-PRIVACY-DATA-SETTINGS.md`](27-PRIVACY-DATA-SETTINGS.md) | 🟢 APPROVED | Sessione 87 (v1.0) | **Privacy, export e purge (Stories 5.1 e 5.2, P1)**: la schermata Impostazioni, la pagina dati in cinque blocchi, il montaggio di About (**obbligo AGPL §13**), le funzioni di export/purge e la doppia conferma; decisioni **D-27.1…D-27.6**. **Aggiornamento Sessione 115 (issue #246)**: la 5.1 è **completata** (Sessione 114, PR #344) e la 5.2 è **implementata in review** — `exportAll`/`exportListensCsv`/`purgeInsights`/`deleteAll` con manifest `containsIp`, `purgeIp` con conteggio, doppia conferma a parola chiave e ritorno allo stato vuoto sono consegnati |
 | 28 | [`28-MUSICBRAINZ-LOOKUP.md`](28-MUSICBRAINZ-LOOKUP.md) | 🟢 APPROVED | Sessione 111 (v1.0) | **Lookup MusicBrainz (Story 4.2, P2)**: il contratto `MusicBrainzLookupProvider`, la query a due clausole con il fallback a una clausola, il criterio di matching **lato client** (titolo ∧ artista ∧ durata ±2 s ∧ `score ≥ 95`, e in ambiguità **nessun match**), il **release MBID** in `Album.mbid`, i generi dal recording con soglia di voti, la cache **senza tabelle nuove**, il delta di `rekey()` (`mbid:` → `isrc:`) e l'integrazione **prima** del ramo AcousticBrainz; decisioni **D-MB.1…D-MB.14** — **ratificate** (Sessione 111, issue #339; l'implementazione è #245, ora `agent-ready`) |
 
 ## Documenti di supporto
@@ -2151,7 +2152,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 | [`../LICENSE`](../LICENSE) | 🟢 AGPL-3.0 | Licenza del progetto (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201) |
 | [`AUDIT-2026-10-15.md`](AUDIT-2026-10-15.md) | 🟢 LIVE | Audit completo di documentazione e decisioni |
 | [`17-DEV-NOTES.md`](17-DEV-NOTES.md) | 🟡 DRAFT v0.2 | Note di sviluppo: comandi, struttura monorepo, pitfalls toolchain consolidati |
-| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.48 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §65: Sessione 114, la Story 5.1 — Impostazioni, pagina dati, manutenzione e About (issue #244); §62: Sessione 111, la ratifica della spec del lookup MusicBrainz (issue #339); §63: Sessione 112, l'implementazione del lookup (issue #245); §64: Sessione 113, `apply-merge-state.mjs` e la data di merge delle story (issue #342); §60: Sessione 109, la specifica del lookup MusicBrainz (issue #331); §61: Sessione 110, `check-claim-state.mjs` e i claim rilasciati (issue #335); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
+| [`18-DEV-LOG.md`](18-DEV-LOG.md) | 🟡 DRAFT v2.49 | Diario cronologico per story: problemi, fix, lesson learned — **«Changelog del protocollo»** (la storia delle versioni di `AGENTS.md`, decisione D2); §66: Sessione 115, la Story 5.2 — export e purge (issue #246); §65: Sessione 114, la Story 5.1 — Impostazioni, pagina dati, manutenzione e About (issue #244); §62: Sessione 111, la ratifica della spec del lookup MusicBrainz (issue #339); §63: Sessione 112, l'implementazione del lookup (issue #245); §64: Sessione 113, `apply-merge-state.mjs` e la data di merge delle story (issue #342); §60: Sessione 109, la specifica del lookup MusicBrainz (issue #331); §61: Sessione 110, `check-claim-state.mjs` e i claim rilasciati (issue #335); §59: Sessione 108, il rifiuto dei target non-issue nel protocollo post-merge (issue #332); §58: Sessione 107, la Story 4.3 e la cascata artwork ratificata (issue #242); §50: Sessione 84, la race sul push (retry con ri-sincronizzazione, issue #261); §49: Sessione 83, il contratto senza la storia (issue #259); §48: Sessione 82, la catena post-merge si auto-ripara (issue #251); §47: Sessione 81, il claim diventa verificabile (issue #256). **Sede della storia del protocollo** (decisione D2): il footer changelog di `AGENTS.md` confluisce qui |
 | [`CHECKLIST-PUBBLICAZIONE.md`](CHECKLIST-PUBBLICAZIONE.md) | 🟢 LIVE | Checklist operativa per il passaggio del repository da privato a pubblico (issue #309): ordine vincolante dei passi, protezione di `main` (ruleset `main-protection`: check `quality`, squash, deploy key per il writer post-merge), primo tag di release per l'offerta AGPL §13, metadata, cosa NON fare, verifica finale e rollback |
 
 ## Design & mockup
@@ -2363,7 +2364,7 @@ La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: i
 > **Questa sezione è legacy ma NON è aggregata**: a differenza dei blocchi `<!-- AGGREGATE-* -->` sopra, nessun script la rigenera. È quindi **responsabilità dell'agente** allinearla nella stessa PR che cambia i fatti che dichiara (vedi `AGENTS.md` §"Chi può scrivere cosa nei file globali"). Non duplicare qui informazioni già presenti in un blocco aggregato: generi solo drift.
 
 - **Documenti APPROVED**: 12 documenti (`02` v1.9, `03-ADAPTERS/`, `04` v1.2, `05` v1.7, `10` v1.3, `11` v1.6.43, `14` v1.2, `16-OPERATIONS` v0.3, `19` v1.0, `20` v1.0, `21` v1.3, **`28` v1.0**) + 13 ADR in `13-ADR/` (0001-0003, 0005-0013; **0014** 🟡 DRAFT, Sessione 99, issue #304 — in attesa di ratifica)
-- **Documenti DRAFT**: 10 (`00`, `01`, `06`, `07`, `08`, `09`, `12`, `15`, `17`, `18`) — il Boss ha deciso in S13 di non promuoverli (D.13.8); `06` ora v0.7, `07` ora v0.4, `08` ora v0.17, `09` ora v0.9, `12` ora v1.10, `17` ora v0.3, `18` ora v2.48; **`28` ora v1.0 🟢 APPROVED** (il lookup MusicBrainz, Sessione 111, issue #339: le 14 decisioni D-MB.1…D-MB.14 sono **ratificate** e l'implementazione, issue #245, è `agent-ready`); **`22`–`27` promossi a 🟢 APPROVED v1.0 nella Sessione 87** (ratifica del project owner al merge della PR #273): `22` (posizionamento competitivo) e `23`–`27` (pacchetto di specifiche implementabili delle 7 story rimanenti, D-23.1…D-27.6), ora **vincolanti** per gli agenti; **`19` promosso a 🟢 APPROVED v1.0** nella Sessione 67 (issue #201) e **uscito da questo elenco**, come l'**ADR-0009** (v1.0 🟢); `04` **promosso a 🟢 APPROVED v1.0** nella Sessione 59 (issue #178); `20` **promosso a 🟢 APPROVED v1.0** nella Sessione 57 (issue #172) e uscito da questo elenco; `21` **promosso a 🟢 APPROVED v1.0** nella Sessione 62 (issue #187) e uscito da questo elenco
+- **Documenti DRAFT**: 10 (`00`, `01`, `06`, `07`, `08`, `09`, `12`, `15`, `17`, `18`) — il Boss ha deciso in S13 di non promuoverli (D.13.8); `06` ora v0.7, `07` ora v0.4, `08` ora v0.18, `09` ora v0.10, `12` ora v1.10, `17` ora v0.3, `18` ora v2.49; **`28` ora v1.0 🟢 APPROVED** (il lookup MusicBrainz, Sessione 111, issue #339: le 14 decisioni D-MB.1…D-MB.14 sono **ratificate** e l'implementazione, issue #245, è `agent-ready`); **`22`–`27` promossi a 🟢 APPROVED v1.0 nella Sessione 87** (ratifica del project owner al merge della PR #273): `22` (posizionamento competitivo) e `23`–`27` (pacchetto di specifiche implementabili delle 7 story rimanenti, D-23.1…D-27.6), ora **vincolanti** per gli agenti; **`19` promosso a 🟢 APPROVED v1.0** nella Sessione 67 (issue #201) e **uscito da questo elenco**, come l'**ADR-0009** (v1.0 🟢); `04` **promosso a 🟢 APPROVED v1.0** nella Sessione 59 (issue #178); `20` **promosso a 🟢 APPROVED v1.0** nella Sessione 57 (issue #172) e uscito da questo elenco; `21` **promosso a 🟢 APPROVED v1.0** nella Sessione 62 (issue #187) e uscito da questo elenco
 - **Documenti TODO**: 0
 - **Licenza**: **AGPL-3.0** (D-AF.2, `21` §2.4 — ratificata dal project owner il 2026-10-30, issue #201; l'obbligo del §13, offerta del sorgente agli utenti in rete, è il requisito aperto dell'issue **#202**)
 - **Business model**: Open-source puro, no monetizzazione
@@ -2381,7 +2382,7 @@ La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: i
 - **Sessione 97** — implementazione **Story 3.2 «Ricordi + Share»** (issue #241, branch `feat/241-story-3-2---ricordi-share`, claim `kilo-HP-ELITEBOOK-6e15`): la schermata ⑪ **Ricordi** (feed a pagine di 10 con infinite scroll, i `dismissed` esclusi dal feed ma **presenti** nel database, ordinamento per `Insight.confidence`), il foglio ⑫ **ShareSheet** (dialog accessibile con focus trap e stati `generating`/`ready`/`error`), la card **1080×1350** disegnata a mano su canvas e il **capitolo HTML autonomo** (export statico alternativo, nessuno script né stile esterno), le azioni di condivisione con **fallback** (Web Share API → download, clipboard → download) e il **tagging manuale** (nome e parole chiave dell'era, nota libera del ricordo) con la **conservazione dei campi dell'utente al ricalcolo** (`Insight.userNote` e `Insight.status` riportati dagli insight esistenti a quelli nuovi: senza, il nome di un'era sparisce al primo ricalcolo dell'analisi). **37 test** nuovi; i18n IT/EN per le nuove stringhe. Documenti allineati: `11-BACKLOG.md` v1.6.36, `06-UX-FLOWS-STATES.md` v0.5, `07-UI-SPEC.md` v0.2, `08-COPY-I18N.md` v0.14, `18-DEV-LOG.md` v2.30 (§53), `docs/state/stories/3.2-ricordi-share.md` e `docs/state/sessions/97-ricordi-share.md` (nuovi).
 - **Sessione 103** — implementazione **Story 3.3 «Esplora + Analisi»** (issue #240, branch `feat/240-story-3-3---esplora-analisi-schermate-9`, claim `kilo-hp-elitebook-d957`): la schermata ⑨ **Esplora** (ricerca sul **proprio** catalogo — artisti, brani, album, generi, mood — con **debounce di 300 ms**, risultati ordinati per `listenCount`, nessuna richiesta di rete) e la schermata ⑩ **Analisi** (il `QuadrantChart` valence/energy con un punto per mese, la **frase in prosa** che accompagna il grafico e gli **insight persistiti** — eventi e ricordi — con le tre azioni dell'utente). Il **deep-link interno** porta dal punto del quadrante alla Timeline (`AppSection` + `AppFocus`, senza router: D-25.1); il mood della settimana letto da `mood_week` è adesso **tradotto** nella shell. **20 test** nuovi; i18n IT/EN per le nuove stringhe (le chiavi già esistenti sono state usate, non duplicate). Documenti allineati: `11-BACKLOG.md` (sezione Story 3.3), `07-UI-SPEC.md` v0.3 (§2.8, §2.9), `08-COPY-I18N.md` v0.15 (§2.5, §2.6, §2.15), `18-DEV-LOG.md` v2.31 (§54), `docs/state/stories/3.3-esplora-analisi.md` e `docs/state/sessions/103-story-3-3-esplora-analisi.md`.
 - **Sessione 104** — implementazione **Story 3.5 «Anteprima e modalità demo in onboarding»** (issue #270, branch `feat/270-story-3-5---anteprima-e-modalita-demo-in`, claim `kilo-hp-elitebook-a320`): la CTA **«Scopri come funziona»** sul **primo passo** dell'onboarding apre il **diario di esempio** — il fixture `fixtures/demo-user.json` (rigenerato con **75 album** e **200 feature** deterministiche, tre fasi musicali su 366 giorni, `generatedAt` derivato dal seed) caricato in un **database separato** (`life-soundtrack-demo`): nessuna scrittura nel database dell'utente, e l'uscita lo cancella con un click. Lo schermo è la **stessa Home** degli altri utenti (nessun renderer parallelo), con un banner dichiarativo. Il **reveal** post-import mostra le prime righe della timeline **reale** (≥3) e l'anno **calcolato** dallo span dei dati. **19 test** nuovi (10 in `@ls/core`, 9 in `@ls/web`); i18n IT/EN per le 12 chiavi nuove. Documenti allineati: `11-BACKLOG.md` v1.6.37 (sezione Story 3.5), `06-UX-FLOWS-STATES.md` v0.7 (§2.5, §2.14), `07-UI-SPEC.md` v0.4 (§2.10c), `08-COPY-I18N.md` v0.16 (§2.1), `10-TESTING.md` v1.3 (§3.4), `18-DEV-LOG.md` v2.32 (§55), `docs/state/stories/3.5-anteprima-onboarding-demo.md` e `docs/state/sessions/104-story-3-5-anteprima-demo.md`.
-- **Prossimo passo tecnico** (aggiornato alla Sessione 107, issue #242): l'**EPIC 3** ha **chiuso il percorso end-to-end dell'app** — la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77: schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app, scelta onboarding/app legata ai dati), la **3.2** (Ricordi + Share, Sessione 97: schermata ⑪ e ShareSheet ⑫, card 1080×1350, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103: schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104: il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Il **lookup MusicBrainz** (Story 4.2) è **completato** (Sessione 112, issue #245, PR #341, merge `fa9f8f5`): il catalogo riconosce i propri brani per recording MBID, ISRC, release MBID e generi. La **5.1** (la schermata Impostazioni, pagina dati, manutenzione e About, issue #244) è **in review** nella Sessione 114; la **5.2** (export e purge, issue #246) resta il gate per testare con dati personali reali. Fuori perimetro e dichiarato: il **pattern analyzer** (`04§4`) e la **session segmentation** (`04§2`).
+- **Prossimo passo tecnico** (aggiornato alla Sessione 115, issue #246): l'**EPIC 3** ha **chiuso il percorso end-to-end dell'app** — la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77: schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app, scelta onboarding/app legata ai dati), la **3.2** (Ricordi + Share, Sessione 97: schermata ⑪ e ShareSheet ⑫, card 1080×1350, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103: schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104: il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Il **lookup MusicBrainz** (Story 4.2) è **completato** (Sessione 112, issue #245, PR #341, merge `fa9f8f5`): il catalogo riconosce i propri brani per recording MBID, ISRC, release MBID e generi. La **5.1** (la schermata Impostazioni, pagina dati, manutenzione e About, issue #244) è **completata** (Sessione 114, PR #344, merge `3d7515c`); la **5.2** (export e purge, issue #246) è **in review** nella Sessione 115 — export JSON/CSV con manifest `containsIp`, purge selettivi con conteggio e cancellazione totale con doppia conferma: al merge la privacy diventa **eseguibile** dall'utente e si apre il test con dati personali reali. Fuori perimetro e dichiarato: il **pattern analyzer** (`04§4`) e la **session segmentation** (`04§2`).
 
 ---
 *Questo file viene aggiornato ad ogni sessione. Non modificarlo senza aggiornare anche `SESSIONS.md`.*
@@ -14839,8 +14840,8 @@ CC BY 4.0 quando la Story 4.4 lo introduce). L'inventario geo (`city`,
 # 18 — Diario di Sviluppo (problemi, fix, lesson learned)
 
 > Status: 🟡 DRAFT
-> Versione: 2.42
-> Ultima modifica: 2026-11-13 - §59 Protocollo post-merge: rifiuto dei target non-issue (Sessione 108, issue #332)
+> Versione: 2.49
+> Ultima modifica: 2026-12-27 - §66 Story 5.2 — export e purge (Sessione 115, issue #246)
 > Scopo: registro strutturato di **problemi incontrati, fix applicati e lesson learned**
 > durante l'implementazione, così che (a) lo stesso problema non si ripresenti, (b) gli
 > agenti futuri partano già avvertiti, (c) il Boss possa vedere a colpo d'occhio dove
@@ -16611,6 +16612,25 @@ La seconda lezione è sul **cascata delle fonti**: una fonte che il progetto non
 **Lesson learned**: *un componente mai montato non ha mai esercitato i suoi effetti collaterali*. About e `useDbHealth` sembravano sani finché non sono entrati nella navigazione: il primo aveva testo hardcoded e nessun percorso di uscita, il secondo poteva riniziare l'apertura del DB ad ogni effect. Il test di percorso è stato aggiunto prima di considerare chiuso il wiring.
 
 **Verifica**: lint e typecheck `@ls/web` verdi; **9 test mirati verdi** su settings, manutenzione, About montato e About; suite `@ls/web` **223/231** (gli otto fallimenti sono i test `localStorage` preesistenti su Node 26, non introdotti da questa PR); `aggregate-state.ps1 -Check`, `generate-bundle.ps1 -Check`, `check-encoding.mjs`, `check-protocol-consistency.mjs`, `check-aggregate-blocks.mjs` e `check-readme-facts.mjs` verdi.
+
+## 66. Issue #246 — Story 5.2: export e purge (Sessione 115)
+
+**Branch**: `feat/246-story-5-2---export-e-purge`
+**Issue di tracking**: **#246**
+**Data**: 2026-12-27
+🟡 **PR in apertura** — implementazione completa e verifica locale superata
+
+| # | Tipo | Sintomo | Causa | Fix / Prevenzione | Rif. |
+|---|------|---------|-------|-------------------|------|
+| 246-1 | P | `purgeIp` restituiva il numero di righe **iterate** (3 su 3), non quelle con un IP: «N ascolti bonificati» mentiva sulle righe già pulite | `Collection.modify()` conta le modifiche applicate alla collection, e la collection era tutta la tabella | Filtro `.and()` sulla collection prima del `modify`: il conteggio dice solo le righe che avevano davvero un IP da bonificare | `packages/core/src/db/repositories.ts` |
+| 246-2 | P | Il download dell'export falliva nei test e il warning `containsIp` non poteva leggere il manifest | Il `Blob` di jsdom 25 **non** implementa `text()`/`arrayBuffer()` (solo `slice`/`size`/`type`), mentre il Blob di Node (ambienti core) sì | `DataPanel` calcola `containsIp` con una query al DB che usa lo stesso predicato del manifest; i test UI verificano il download (tipo, nome, dimensione), il contenuto del file è coperto dai test core in ambiente node | `apps/web/src/components/DataPanel.tsx` · `packages/core/src/db/__tests__/data-export.test.ts` |
+| 246-3 | P | Lo spy sull'atomicità di `deleteAll` su `db.contexts.clear` non intercettava la cancellazione | Dexie crea istanze di `Table` **distinte** per `db.<name>` e per `db._allTables`, e `deleteAll` itera `db.tables` | Lo spy va messo sull'istanza trovata in `db.tables` (la stessa che `deleteAll` usa) | `packages/core/src/db/__tests__/data-purge.test.ts` |
+| 246-4 | P | Il test dell'export vedeva il blob catturato ma nessun messaggio di stato | `waitFor` sul side effect (blob catturato) risolveva prima del render dello stato, che arriva dopo una query asincrona | `waitFor` sull'elemento di stato (l'effetto osservabile dall'utente), non sull'artefatto | `apps/web/src/screens/__tests__/settings-data.test.tsx` |
+| 246-5 | L | Mojibake (`â€"` al posto di `—`) introdotto nel JSDoc di `App.tsx` copiando il testo dall'output di PowerShell 5.1 | I file vanno letti con il tool read (UTF-8 corretto): l'output di una shell 5.1 arriva già corrotto e incollandolo il danno entra nel sorgente | Corretto a mano con i caratteri reali; `check-encoding.mjs` eseguito **prima** del commit, non solo in CI (lezione F9-ter) | `apps/web/src/App.tsx` · `scripts/check-encoding.mjs` |
+
+**Lesson learned**: *la privacy eseguibile è un contratto fra quattro funzioni e un paragraph*. L'export dichiara nel manifest ciò che contiene (`containsIp`), la UI lo ripete prima che il file venga condiviso, il purge dice quante righe ha toccato e la cancellazione torna allo stato vuoto senza reload: ogni funzione senza il suo riscontro in UI è una promessa che l'utente non può verificare.
+
+**Verifica**: lint e typecheck `@ls/core` e `@ls/web` verdi; build `@ls/core` verde; **745 test** del core verdi (12 nuovi: export JSON/CSV, purge con conteggio, atomicità di `deleteAll`); suite `@ls/web` **234/242** con gli otto fallimenti `localStorage` preesistenti su Node 26 (vedi 244-6, non introdotti da questa PR), 11 test nuovi verdi; `check-encoding.mjs`, `check-protocol-consistency.mjs`, `check-aggregate-blocks.mjs`, `check-readme-facts.mjs` e i check di bundle verdi.
 
 ---
 
@@ -26456,6 +26476,63 @@ La Fase 6 ha ora una superficie utente reale per privacy, dati e manutenzione: i
 
 
 
+===== FILE: docs/state/sessions/115-story-5-2-export-purge.md =====
+
+---
+number: 115
+title: "Story 5.2 — Export e purge"
+date: 2026-12-27
+state: 🟡
+merged: false
+branch: feat/246-story-5-2---export-e-purge
+pr: 0
+claim: kilo-HP-ELITEBOOK-eahn
+---
+
+## Sintesi
+
+Implementata la issue #246, Story 5.2 della spec `docs/27-PRIVACY-DATA-SETTINGS.md`: le quattro funzioni obbligatorie di `09-PRIVACY-SECURITY.md` §6.1 ora esistono tutte e sono esposte in **Impostazioni → Dati** con pulsanti prominenti (D-22.7).
+
+Nel core (`packages/core/src/db/dataExport.ts`): `exportAll` (JSON con tutte le 15 tabelle + manifest `counts`/`containsIp`/`schemaVersion`/`appVersion`, D-27.3), `exportListensCsv` (RFC 4180 con BOM UTF-8), `purgeInsights` (transazionale) e `deleteAll` (una transazione che svuota tutte le tabelle, D-27.1: non `db.delete()`); `purgeIp` restituisce il numero di righe bonificate. Le credenziali dei hub restano fuori dall'export (D-27.2).
+
+Nella web app: `DataPanel` con export JSON/CSV (download via anchor temporaneo), purge con conteggio detto all'utente, cancellazione totale con **doppia conferma** a parola chiave (`ELIMINA`/`DELETE`) e ritorno allo stato vuoto senza reload (`onDataErased` porta `App` a onboarding); la cancellazione azzera anche le impostazioni privacy in localStorage (`09§6.1`). 15 nuove chiavi i18n in it/en.
+
+## Decisioni
+
+| ID | Motivazione |
+|----|-------------|
+| D-115.1 | `purgeIp` conta solo le righe che avevano davvero un IP (filtro `.and()` sulla collection): «N ascolti bonificati» non deve mentire sulle righe già pulite. |
+| D-115.2 | Il manifest conta le righe **presenti nel file** (la `settings` esclusa le credenziali): il manifest descrive il file che esce, non il database grezzo. |
+| D-115.3 | `DataPanel` calcola `containsIp` con query al DB (stesso predicato del manifest) invece di ri-serializzare il blob: il warning D-27.3 non dipende da `Blob.text()` (assente in jsdom) e costa una query, non un export doppio. |
+| D-115.4 | La doppia conferma confronta la parola chiave tradotta (`settings.delete.keyword`): la friction è nella lingua dell'utente, non in una costante italiana. |
+| D-115.5 | In demo mode la shell non passa `onDataErased`: il database demo è usa-e-getta e le impostazioni privacy dell'utente non si toccano. |
+
+## Analisi di avanzamento
+
+L'EPIC 5 è ora completo su entrambe le storie: la 5.1 (Sessione 114) ha dato all'app la superficie utente di privacy e manutenzione, la 5.2 chiude il cerchio della promessa — export (art. 15/20 GDPR), purge selettivi e cancellazione totale (art. 17) — rendendo la privacy **eseguibile** dall'utente invece che dichiarativa. Il gate «test con dati personali reali» della matrice di testabilità (5.2) è ora sbloccabile: un utente reale può esportare il proprio diario e cancellarlo. Resta la 6.1 (upgrade toolchain, post-implementazione) come unico step del catalogo non fatto.
+
+## Lesson learned
+
+| # | Osservazione |
+|---|--------------|
+| 115-1 | Il `Blob` di jsdom 25 non implementa `text()`/`arrayBuffer()`: i test UI non ispezionano il contenuto dei file generati (coperto dai test core in ambiente node) e il codice di produzione non deve dipendere da quei metodi. |
+| 115-2 | `waitFor` su un side effect (blob catturato) non basta ad aspettare lo stato UI: il render segue la query asincrona. Bisogna aspettare l'elemento, non l'artefatto. |
+| 115-3 | Dexie tiene istanze di `Table` distinte tra `db.contexts` e `db.tables`: uno spy sull'accessore della classe non intercetta le chiamate di un codice che itera `db.tables`. |
+| 115-4 | Il testo copiato dall'output di PowerShell 5.1 arriva con mojibake (l'em-dash «—» diventa la firma di doppia codifica descritta in `AGENTS.md` §F9-ter): i file si leggono con il tool read (UTF-8 corretto) e il gate `check-encoding.mjs` va eseguito prima del commit, non solo in CI. |
+
+## Documenti aggiornati
+
+- `docs/08-COPY-I18N.md`
+- `docs/09-PRIVACY-SECURITY.md`
+- `docs/11-BACKLOG.md`
+- `docs/18-DEV-LOG.md`
+- `docs/INDEX.md`
+- `docs/state/stories/5.2-export-purge.md`
+- `README.md`
+- `scripts/generate-bundle.ps1`
+- `docs/BUNDLE.md`
+
+
 ===== FILE: docs/state/stories/1.3-adapter-lastfm-listenbrainz.md =====
 
 ---
@@ -28468,10 +28545,12 @@ id: "5.2"
 title: "Export e purge"
 phase: 6
 area: privacy
-status: todo
+status: in_review
 priority: B
 depends_on: []
 issue: 246
+branch: feat/246-story-5-2---export-e-purge
+pr: 0
 spec_refs:
   - docs/27-PRIVACY-DATA-SETTINGS.md
   - docs/09-PRIVACY-SECURITY.md
@@ -28486,9 +28565,9 @@ l'atto di fiducia che rende vera la promessa della privacy. I pulsanti devono
 essere **prominenti**, non nascosti in un menu (D-22.7); il tagging manuale
 della 3.2 (testo libero) è coperto dall'export e dalla cancellazione.
 
-Tre delle quattro funzioni obbligatorie di `09§6.1` non esistono:
-`exportAll`, `deleteAll`, `purgeInsights` (esiste solo `purgeIp`) — Sessione 86,
-punto 5.
+Le quattro funzioni obbligatorie di `09§6.1` ora esistono tutte: `exportAll`,
+`deleteAll`, `purgeInsights` sono nuove (`packages/core/src/db/dataExport.ts`)
+e `purgeIp` restituisce il numero di righe bonificate.
 
 Spec: `docs/27-PRIVACY-DATA-SETTINGS.md` **v1.0 🟢 APPROVED** (ratificata dal
 project owner il 2026-11-02, Sessione 87). Ordine fra le due story privacy:
@@ -28496,26 +28575,52 @@ project owner il 2026-11-02, Sessione 87). Ordine fra le due story privacy:
 
 ## Stato
 
-⬚ **TODO** — spec ratificata, issue canonica #246 aperta: **in attesa di claim**
-(ADR-0006). State file creato alla ratifica della spec (eccezione documentata in
-`docs/state/_index.md`) per alimentare il blocco `AGGREGATE-NEXT-STEP-*`.
+🟡 **IN REVIEW** — implementazione claimata con `scripts/agent-claim.ps1 246`,
+agente `kilo-HP-ELITEBOOK-eahn`. La PR è in apertura; il numero viene scritto
+da `scripts/agent-pr.ps1`.
 
 ## Task
 
-- [ ] Da definire al claim, dalla spec `docs/27-PRIVACY-DATA-SETTINGS.md`
+- [x] T27.1 — Core: `packages/core/src/db/dataExport.ts` (`exportAll`, `exportListensCsv`) + test
+- [x] T27.2 — Core: `purgeIp` con conteggio, `purgeInsights`, `deleteAll` transazionale + test
+- [x] T27.4 — App: sezione Dati con export/purge/delete + doppia conferma + feedback (conteggio in `aria-live`)
+- [x] T27.5 — App: ritorno allo stato vuoto dopo `deleteAll` (`App.tsx` / `AppShell.tsx`: `onDataErased`)
+- [x] T27.8 — i18n: 15 chiavi nuove della sezione Dati in `it`/`en`; allineamento di `docs/08-COPY-I18N.md`
+- [x] T27.10 — Allineamento documentale: `docs/09-PRIVACY-SECURITY.md` §6.1 (le funzioni ora esistono), `docs/INDEX.md`, `docs/11-BACKLOG.md` (§5.2), `docs/state/stories/5.2-*.md`
 
 ## Acceptance criteria
 
-- [ ] Elenco completo in `docs/11-BACKLOG.md` §"Story 5.2" (compilare al claim)
+- [x] `purgeIp()` cancella tutti gli IP (e restituisce quante righe ha bonificato)
+- [x] Export JSON completo (portabilità GDPR): tutte le 15 tabelle + manifest (`counts`, `containsIp`, `schemaVersion`, `appVersion`)
+- [x] Export CSV ascolti: RFC 4180 con quoting e BOM UTF-8
+- [x] Il manifest dichiara `containsIp`: la UI avvisa prima che il file venga condiviso (D-27.3)
+- [x] «Purga IP» e «Purga insight» sono eseguiti e **dicono** quante righe hanno toccato
+- [x] «Cancella tutti i dati» richiede **due conferme** (la seconda con la parola chiave `ELIMINA`/`DELETE`) e svuota tutte le 15 tabelle in una transazione
+- [x] Dopo la cancellazione l'app torna allo **stato vuoto**, senza reload e senza dati residui (`onDataErased` → onboarding; `resetPrivacy()` azzera anche localStorage, `09§6.1`)
+- [x] L'export **non include** le credenziali dei hub (D-27.2: `lastfm.config`, `listenbrainz.config` escluse dal manifest e dal file)
+
+## Scostamenti dichiarati
+
+- La spec T27.3/T27.6/T27.7 (sezioni Impostazioni, About, Manutenzione) appartengono alla Story 5.1 (implementata nella Sessione 114): questa PR non le ha ritoccate se non per il collegamento della sezione Dati.
+- Il manifest conta le righe **presenti nel file** (la `settings` esclusa le credenziali dei hub): «counts = righe reali» (27§Test) è interpretato come «righe del file», così il manifest descrive ciò che esce dal dispositivo (D-115.2 della sessione 115).
 
 ## Lesson learned
 
-_(al termine dell'implementazione)_
+- Il `Blob` di jsdom 25 non implementa `text()`/`arrayBuffer()`: il warning `containsIp` della UI usa una query al DB (stesso predicato del manifest) e i test UI verificano il download, non il contenuto (coperto dai test core in ambiente node).
+- Dexie tiene istanze di `Table` distinte tra `db.contexts` e `db.tables`: lo spy di atomicità di `deleteAll` va sull'istanza di `db.tables`.
+- `purgeIp` conta con un filtro `.and()` sulle righe che avevano davvero un IP: il conteggio «bonificati» non deve includere le righe già pulite.
 
 ## Documenti aggiornati
 
-_(alla chiusura della PR)_
-
+- `docs/08-COPY-I18N.md`
+- `docs/09-PRIVACY-SECURITY.md`
+- `docs/11-BACKLOG.md`
+- `docs/18-DEV-LOG.md`
+- `docs/INDEX.md`
+- `docs/state/sessions/115-story-5-2-export-purge.md`
+- `README.md`
+- `scripts/generate-bundle.ps1`
+- `docs/BUNDLE.md`
 
 
 ===== FILE: docs/state/stories/4.1-audio-features.md =====
@@ -35054,7 +35159,7 @@ Rispettare sempre `@media (prefers-reduced-motion: reduce)`: disabilitare animaz
 
 # 08 — Copy e Internationalization
 
-> Status: 🟡 DRAFT · Versione 0.17 · Sessione 114 (2026-12-15, issue #244 — Story 5.1)
+> Status: 🟡 DRAFT · Versione 0.18 · Sessione 115 (2026-12-27, issue #246 — Story 5.2)
 > Lingue MVP: Italiano (it), English (en)
 > Formato chiavi: `namespace.scope.key`
 
@@ -35328,7 +35433,22 @@ Rispettare sempre `@media (prefers-reduced-motion: reduce)`: disabilitare animaz
 | `privacyPage.blocks.notDone.title` | Cosa non facciamo | What we do not do |
 | `privacyPage.blocks.notDone.body` | Niente telemetria, advertising o profilazione. Puoi verificarlo direttamente nel codice sorgente | No telemetry, advertising or profiling. You can verify this directly in the source code |
 | `data.export` | Esporta tutto (JSON) | Export all (JSON) |
+| `data.exportCsv` | Esporta ascolti (CSV) | Export listens (CSV) |
 | `data.delete` | Cancella tutti i dati | Delete all data |
+| `data.purgeIp` | Purga indirizzi IP | Purge IP addresses |
+| `data.purgeInsights` | Purga insight | Purge insights |
+| `data.exported` | Export completato: il file è pronto | Export complete: the file is ready |
+| `data.exportedWithIp` | Export completato. Attenzione: il file contiene indirizzi IP | Export complete. Warning: the file contains IP addresses |
+| `data.exportError` | Export non riuscito: riprova | Export failed: please retry |
+| `data.purgedIp_one` | {{count}} ascolto bonificato | {{count}} listen cleaned |
+| `data.purgedIp_other` | {{count}} ascolti bonificati | {{count}} listens cleaned |
+| `data.purgedInsights_one` | {{count}} insight eliminato | {{count}} insight deleted |
+| `data.purgedInsights_other` | {{count}} insight eliminati | {{count}} insights deleted |
+| `data.purgeError` | Operazione non riuscita: riprova | Operation failed: please retry |
+| `data.deleted` | Tutti i dati sono stati cancellati | All data has been deleted |
+| `data.deleteError` | Cancellazione non riuscita: riprova | Deletion failed: please retry |
+| `delete.action` | Elimina | Delete |
+| `delete.wrongKeyword` | Parola chiave non corretta: nessun dato è stato cancellato | Wrong keyword: no data was deleted |
 | `prefs.theme` | Tema | Theme |
 | `prefs.theme.dark` | Scuro | Dark |
 | `prefs.theme.light` | Chiaro | Light |
@@ -35804,6 +35924,7 @@ Libreria consigliata: `i18next` + `react-i18next`.
 | 0.12 | Sessione 76 (2026-10-31, issue #231) | **Story 3.4 — il nastro contesto**: §2.12h — la sezione era **dichiarata** dal changelog 0.9 (Sessione 67) ma **non esisteva**: il namespace `timeline.context.*` è stato materializzato adesso, nelle **36 chiavi** che il nastro e il dettaglio del periodo usano (i sette `kind`, i filtri, gli otto `deviceType`, il dettaglio, le tre azioni utente e i quattro stati del verdetto). La regola di linguaggio vincolante (`19§8.3`) è applicata **in un solo punto** del codice (`describePeriodCity` in `apps/web/src/components/contextRibbonModel.ts`): la città stimata entra sempre con «circa {{city}}», il paese mai; una città corretta a mano (`citySource = 'manual'`) smette di essere una stima e l'indicatore scompare. `timeline.context.detail.events` segue §3 (`_one`/`_other`). I nomi dei paesi e i titoli dei brani restano **dati**: non si traducono |
 | 0.15 | Sessione 103 (2026-11-05, issue #240) | **Story 3.3 — Esplora (⑨) e Analisi (⑩)**: §2.5 (`explore.*`) le chiavi **esistevano già** e sono state **usate**: l'unica nuova è `listens` (con i plurali `_one`/`_other`, §3), il numero di ascolti che accompanies ogni risultato. §2.6 (`analysis.*`) le chiavi dei quadranti e dei sei mood **esistevano già**; le **otto nuove** sono quelle che la mappa emotiva rende necessarie — `chart`, `event`, `insights`, `correct`, `dismiss`, `confidence`, `pointAria` e le due etichette dell'asse della valence (`quadrant.highValence`, `quadrant.lowValence`). §2.15 (`insight.*`): le **due** frasi che mancavano per i mood senza template — `mood.neutral` e `mood.angry` — perché l'insight in prosa del grafico (`25§7`) non può avere un buco. §1: il namespace `nav` dichiara anche **Esplora** e **Analisi** (`nav.explore`, `nav.analysis`). La **descrizione** degli insight resta una **stringa resa** dal core (D-A.4): `analysis.event` è solo l'etichetta breve della card |
 | 0.16 | Sessione 104 (2026-11-06, issue #270) | **Story 3.5 — Anteprima e modalità demo**: §2.1 (`onboarding.*`) le **12 chiavi** nuove — il **namespace `demo`** (banner dichiarativo, uscita dalla demo, preparazione, errore e ritorno al benvenuto: 7 chiavi) e l'**anteprima del reveal** (`reveal.preview.title`, `reveal.preview.listens_one`/`_other`); `reveal.subtitle` è stata **sostituita** dalla coppia pluralizzata `reveal.subtitle_one`/`_other` (l'anno è **calcolato** dallo span dei dati, non cablato a 1). La CTA «Scopri come funziona» **esisteva già** (`empty.cta.demo`, §2.10): è stata **usata**, non duplicata. Materializzate in `it`/`en` |
+| 0.18 | Sessione 115 (2026-12-27, issue #246) | **Story 5.2 — Export e purge**: §2.9 materializza le **15 chiavi nuove** della sezione Dati (`settings.data.exportCsv`, `purgeIp`, `purgeInsights`, i feedback di esito `exported`/`exportedWithIp` (D-27.3)/`exportError`, i plurali `purgedIp_*`/`purgedInsights_*` (27§B.4: la UI dice quante righe ha toccato), `purgeError`, `deleted`, `deleteError` e le chiavi della doppia conferma `delete.action`/`delete.wrongKeyword`) in `it`/`en` |
 | 0.17 | Sessione 114 (2026-12-15, issue #244) | **Story 5.1 — Impostazioni e pagina dati**: §2.9 materializza le **7 chiavi privacy** già dichiarate (`retainCountry`, `retainCity`, `retainDeviceType`, `retainDeviceDetail`, `deriveContext` e le loro descrizioni), aggiunge le tre descrizioni mancanti dei toggle, il feedback di salvataggio, la pagina **«Come trattiamo i tuoi dati»** (`settings.privacyPage.*`, cinque blocchi) e le chiavi del report di manutenzione reale; nuova §2.18 per le chiavi `about.*` della schermata ora montata dall'app. Tutte le chiavi sono materializzate in `it`/`en` |
 
 
@@ -35812,7 +35933,7 @@ Libreria consigliata: `i18next` + `react-i18next`.
 
 # 09 — Privacy & Security
 
-> Status: 🟡 DRAFT · Versione 0.9 · Sessione 111 (2026-12-04, issue #339)
+> Status: 🟡 DRAFT · Versione 0.10 · Sessione 115 (2026-12-27, issue #246)
 > ⚠️ **AVVISO**: Questo documento è una bozza tecnica-legale. La privacy policy
 > (§7) DEVE essere revisionata da un professionista legale qualificato prima
 > del lancio pubblico. Questo documento non costituisce consulenza legale.
@@ -35987,11 +36108,21 @@ e revocabile in qualsiasi momento (la revoca = cancellazione locale immediata).
 
 ### 6.1 Funzioni tecniche obbligatorie
 
-- `exportAll(): Promise<Blob>` — JSON completo di tutti i dati locali
-- `deleteAll(): Promise<void>` — wipe IndexedDB + localStorage
-- `purgeIp(): Promise<void>` — azzera campo `ip` in tutti i listens
-- `purgeInsights(): Promise<void>` — cancella solo le inferenze
-- Ogni funzione è esposta in Settings → Dati
+**Implementate (Story 5.2, Sessione 115, issue #246)** in
+`packages/core/src/db/dataExport.ts`:
+
+- `exportAll(db, appVersion?): Promise<Blob>` — JSON completo di tutte le 15
+  tabelle + manifest (`counts`, `containsIp`, `schemaVersion`, `appVersion`,
+  D-27.3); le credenziali dei hub sono **escluse** dal file (D-27.2)
+- `deleteAll(db): Promise<void>` — una transazione che svuota tutte le
+  tabelle (D-27.1, non `db.delete()`); il wipe di localStorage è fatto
+  dall'app con `resetPrivacy()` (`apps/web/src/onboarding/PrivacySettings.ts`)
+- `purgeIp(db): Promise<number>` — azzera campo `ip` in tutti i listens e
+  restituisce quante righe ha bonificato
+- `purgeInsights(db): Promise<number>` — cancella solo le inferenze
+  (transazionale) e restituisce il conteggio
+- Ogni funzione è esposta in Impostazioni → Dati (`DataPanel`, pulsanti
+  prominenti, D-22.7)
 
 ## 7. Privacy Policy (bozza pubblica)
 
@@ -36187,6 +36318,7 @@ L2 (protocollo) a L3 (applicazione).
 | 0.6 | 2026-10-28 (issue #187) | Allineata alla spec `21-AUDIO-FEATURES.md` (v1.0 🟢 APPROVED): §3.1 il diagramma del flusso di rete non cita più **FreqBlog** (provider mai esistito, già rimosso da `02§3.4` e dalla CSP) ma i tre host reali (MusicBrainz, iTunes Search API, AcousticBrainz), e dichiara che l'anteprima audio di 30 s viene **analizzata in locale e non persiste**; §3.3 le tre righe di "cosa esce" (query per nome brano + artista, MBID, anteprima audio elaborata in locale); §4 le due righe mancanti dell'inventario (**audio features** e **query di ricerca** per l'arricchimento); §7.4 il testo pubblico della privacy policy aggiorna i servizi e dichiara il trattamento locale dell'anteprima. La riga **0.1** ("Prima versione completa") è stata riposizionata **in cima** alla tabella: era stata appesa fra la 0.4 e la 0.5 |
 | 0.7 | Sessione 67 (2026-10-30, issue #201) | **Story 1.6 ratificata** (`19-GEO-CONTEXT.md` v1.0 🟢 APPROVED): §3.1 — la nota sulla derivazione della **città** (derivata dall'IP prima dello scarto, conservata solo come dato derivato, condizionata al database MMDB scaricato on-demand, sempre stimata); §4 — tre righe di inventario nuove (`city`/`citySource`/`cityConfidence`, `ContextPeriod` con l'etichetta dell'utente, database geo locale che **non è dato personale**); §7.2 — il paragrafo pubblico sulla città stimata e sul suo essere «circa *X*». |
 | 0.8 | Sessione 68 (2026-10-31, issue #205) | **Story 1.6 — fondazione geo e contesto di ascolto**: §4 — la riga «Tipo dispositivo» dichiara il toggle `retainDeviceType (default **true**: 8 valori granulari, nessun identificativo) e nasce la riga «**Stringa del dispositivo**» (deviceDetail, es. «iPhone di Mario»): dato **identificante**, quindi **opt-in** (`retainDeviceDetail, default **false**) — prima era conservato senza consenso. Il country resta derivato e conservato indipendentemente da `retainIp (opzione A, issue #108), ma il toggle `retainCountry (default **true**) lo dichiara esplicitamente |
+| 0.10 | Sessione 115 (2026-12-27, issue #246) | **Story 5.2 implementata in review**: §6.1 — le quattro funzioni obbligatorie esistono tutte con le firme reali (`exportAll` con manifest `containsIp` e credenziali dei hub escluse D-27.2, `deleteAll` in una transazione su tutte le tabelle D-27.1 con il wipe di localStorage delegato a `resetPrivacy()`, `purgeIp` e `purgeInsights` che restituiscono il conteggio) e sono esposte in Impostazioni → Dati (`DataPanel`, pulsanti prominenti D-22.7) |
 | 0.9 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 ratificata** (`28-MUSICBRAINZ-LOOKUP.md` v1.0 🟢 APPROVED): §3.3 — la riga «Nome brano + artista» dichiara la destinazione del lookup (`musicbrainz.org`) e ciò che **non** esce: mai il nome dell'album, mai la cronologia, mai l'IP (`28§11.1`); §4 — la riga «Query di ricerca per l'arricchimento» dice ora che la query **non è persistita** e che nel cursore in `settings` (`musicbrainz.cursor`) sta solo una **fingerprint** a senso unico (sha1 dei nomi normalizzati, 16 hex), non reversibile (`28§10.2`): la riga precedente diceva «solo nel log di rete», che era vero ma non diceva che cosa resta **in locale**. **Riparata anche la riga 0.8**, spezzata da quattro caratteri CR sciolti che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la riga della tabella non era renderizzabile. Le righe 0.6, 0.8 e 0.7 sono state riordinate per versione (l'ordine della tabella dei changelog è parte del formato) |
 
 
@@ -36390,7 +36522,7 @@ Ogni bug fixato deve avere un test di regressione. Il test va aggiunto al fixtur
 
 # 11 — Backlog Strutturato
 
-> Status: 🟢 APPROVED · Versione 1.6.43 · Sessione 114 (2026-12-15, issue #244) · l'**EPIC 3** (UI) ha **chiuso il percorso end-to-end**: la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77 — schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app), la **3.2** (Ricordi + Share, Sessione 97 — schermata ⑪ e ShareSheet ⑫, card 1080×1350 su canvas, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103 — schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104 — il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'app non è più solo onboarding: la scelta fra onboarding e app è legata ai **dati**. L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. Restano la **5.2** (export e purge); la **5.1** (privacy) è **in review** (Sessione 114), il **lookup MusicBrainz** (4.2, P2) è completato e resta la **6.1** (upgrade stack, post-implementazione). Il buco rilevato il 2026-11-02 — i **motori di analisi dell'EPIC 2 scritti e testati in core ma mai eseguiti dall'app** — è **chiuso**: la **2.5** (collegamento del pipeline di analisi all'app) è **mergata in `main`** (issue #266, PR #295, merge `265fa50`). Fuori perimetro e dichiarato: la **session segmentation** (`04§2`) e il **pattern analyzer** (`04§4`)
+> Status: 🟢 APPROVED · Versione 1.6.44 · Sessione 115 (2026-12-27, issue #246) · l'**EPIC 3** (UI) ha **chiuso il percorso end-to-end**: la **3.4** (nastro contesto, Sessione 76), la **3.1** (Home + Timeline, Sessione 77 — schermate ⑥ e ⑦, grafici SVG scritti a mano, prima navigazione dell'app), la **3.2** (Ricordi + Share, Sessione 97 — schermata ⑪ e ShareSheet ⑫, card 1080×1350 su canvas, capitolo HTML autonomo, tagging manuale), la **3.3** (Esplora + Analisi, Sessione 103 — schermate ⑨ e ⑩, la ricerca sul catalogo e la mappa emotiva con l'insight in prosa) e la **3.5** (anteprima e modalità demo in onboarding, Sessione 104 — il diario di esempio in un database separato e le prime righe della timeline reale nel reveal). L'app non è più solo onboarding: la scelta fra onboarding e app è legata ai **dati**. L'**artwork** (4.3) è **completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): le copertine sono popolate con la cascata **iTunes → Cover Art Archive → placeholder**. La **5.2** (export e purge) è **in review** (Sessione 115, issue #246: export JSON/CSV, purge selettivi e cancellazione totale con doppia conferma); la **5.1** (privacy) è **completata** (Sessione 114, PR #344, merge `3d7515c`), il **lookup MusicBrainz** (4.2, P2) è completato e resta la **6.1** (upgrade stack, post-implementazione). Il buco rilevato il 2026-11-02 — i **motori di analisi dell'EPIC 2 scritti e testati in core ma mai eseguiti dall'app** — è **chiuso**: la **2.5** (collegamento del pipeline di analisi all'app) è **mergata in `main`** (issue #266, PR #295, merge `265fa50`). Fuori perimetro e dichiarato: la **session segmentation** (`04§2`) e il **pattern analyzer** (`04§4`)
 > Formato: Epic → Story → Task con acceptance criteria verificabili
 
 ---
@@ -37059,7 +37191,7 @@ Consegnato: il nastro (`apps/web/src/components/ContextRibbon.tsx`) con un segme
 
 ### Story 5.1 — Privacy spec finale `[PHASE-6]` `[AREA:privacy]` `[PRI:B]` `[SIZE:M]`
 
-**Stato**: 👀 **IN REVIEW** — implementata nella Sessione 114 (issue **#244**, branch `feat/244-story-5-1---privacy-spec-finale`). Consegnati: schermata **Impostazioni** raggiungibile dalla navigazione, pagina «Come trattiamo i tuoi dati» in cinque blocchi, tutti i toggle di `PrivacySettings` con descrizione e persistenza, svuotamento della coda alla revoca di un hub, manutenzione reale con report, schermata **About** montata e offerta del sorgente AGPL §13 raggiungibile, sette chiavi i18n mancanti materializzate e drift `useDbHealth.EXPECTED_SCHEMA_VERSION` corretto a **6**. Le funzioni di export/purge della **Story 5.2** restano fuori perimetro e non sono implementate in questa PR.
+**Stato**: ✅ **DONE** — implementata nella Sessione 114 (issue **#244**, PR **#344** mergata il 2026-12-15, merge `3d7515c`, branch `feat/244-story-5-1---privacy-spec-finale`). Consegnati: schermata **Impostazioni** raggiungibile dalla navigazione, pagina «Come trattiamo i tuoi dati» in cinque blocchi, tutti i toggle di `PrivacySettings` con descrizione e persistenza, svuotamento della coda alla revoca di un hub, manutenzione reale con report, schermata **About** montata e offerta del sorgente AGPL §13 raggiungibile, sette chiavi i18n mancanti materializzate e drift `useDbHealth.EXPECTED_SCHEMA_VERSION` corretto a **6**. Le funzioni di export/purge della **Story 5.2** restavano fuori perimetro: implementate nella Sessione 115.
 
 **Acceptance criteria**:
 - [ ] `09-PRIVACY-SECURITY.md` APPROVED — owner, non delegato all'agente
@@ -37068,19 +37200,21 @@ Consegnato: il nastro (`apps/web/src/components/ContextRibbon.tsx`) con un segme
 - [x] **Pagina in-app «Come trattiamo i tuoi dati»**: per il lancio non serve un documento legale monumentale, serve una pagina chiara e onesta che dica (a) cosa resta sul dispositivo e cosa non esce mai, (b) che l'**unica** uscita è l'invio ai hub di scrobbling e solo se l'utente ha attivato quel hub (default: nessuno), (c) cosa succede ai dati quando li esporta o li cancella, (d) che il progetto è AGPL-3.0 e offre il sorgente (§13). La pagina utente è il documento (`09`) tradotto in linguaggio semplice — vedi `22-COMPETITIVE-POSITIONING.md` §13 (decisione D-22.7)
 
 **Spec**: **`docs/27-PRIVACY-DATA-SETTINGS.md`** (🟢 APPROVED v1.0, ratificata dal project owner il 2026-11-02) · `docs/09-PRIVACY-SECURITY.md` (🟡 DRAFT v0.7) §6.1 · `docs/06-UX-FLOWS-STATES.md` §2.13 · `docs/12-DEVOPS.md` §5.3 (AGPL §13)
-**Issue**: #244 (claim attivo Sessione 114; PR in apertura)
+**Issue**: #244 (implementata nella Sessione 114; PR #344 mergata, `status:done` applicata)
 
 ---
 
 ### Story 5.2 — Export e purge `[PHASE-6]` `[AREA:privacy]` `[PRI:B]` `[SIZE:M]`
 
+**Stato**: 👀 **IN REVIEW** — implementata nella Sessione 115 (issue **#246**, branch `feat/246-story-5-2---export-e-purge`). Consegnati: `packages/core/src/db/dataExport.ts` con `exportAll` (JSON con tutte le 15 tabelle + manifest `counts`/`containsIp`/`schemaVersion`/`appVersion`, D-27.3), `exportListensCsv` (RFC 4180 con BOM UTF-8), `purgeInsights` transazionale e `deleteAll` (una transazione su tutte le tabelle, D-27.1: non `db.delete()`); `purgeIp` restituisce il numero di righe bonificate; credenziali dei hub escluse dall'export (D-27.2). Nella web app: sezione **Dati** di Impostazioni con i cinque pulsanti prominenti (D-22.7), purge che dicono il conteggio, **doppia conferma** a parola chiave (`ELIMINA`/`DELETE`) e ritorno allo stato vuoto senza reload (`onDataErased` → onboarding, `resetPrivacy()` su localStorage, `09§6.1`). 15 chiavi i18n nuove in it/en.
+
 **Acceptance criteria**:
-- [ ] `purgeIp()` cancella tutti gli IP
-- [ ] Export JSON completo (portabilità GDPR)
-- [ ] Cancellazione totale con doppia conferma
+- [x] `purgeIp()` cancella tutti gli IP (e restituisce quante righe ha bonificato)
+- [x] Export JSON completo (portabilità GDPR)
+- [x] Cancellazione totale con doppia conferma
 
 **Spec**: **`docs/27-PRIVACY-DATA-SETTINGS.md`** (🟢 APPROVED v1.0, ratificata dal project owner il 2026-11-02) · `docs/09-PRIVACY-SECURITY.md` (🟡 DRAFT v0.7) §6.1 · `docs/06-UX-FLOWS-STATES.md` §2.13, §3.4 · `docs/22-COMPETITIVE-POSITIONING.md` §12
-**Issue**: #246 (issue canonica della story — Sessione 86: corpo e checklist aggiornati con la spec)
+**Issue**: #246 (implementata nella Sessione 115; dettagli e scostamenti in `docs/state/stories/5.2-export-purge.md`)
 
 ---
 
@@ -37132,7 +37266,7 @@ Quando un agente arriva sul repo, deve **tentare** le story in questo ordine di 
 15. **2.5** Collegamento del pipeline di analisi all'app — **completata** (issue #266, PR #295 merged `265fa50`, 2026-11-03): i motori di analisi (mood, ere, eventi, ricordi) erano scritti e testati in `packages/core/src/analysis/` ma **nessun codice in `apps/web` li eseguiva**: la Home leggeva gli insight che nessuno scriveva. Ora l'orchestratore `runAnalysisPipeline` gira in coda dopo l'import, persiste gli insight con `derivedVersion`, la Home e la Timeline li leggono dal DB, e l'utente senza feature acustiche vede il messaggio `no-features` invece di uno schermo vuoto. È il differenziatore narrativo del progetto ed è più economico dell'artwork (`22-COMPETITIVE-POSITIONING.md` §7, D-22.2). Dettagli: `docs/state/stories/2.5-analysis-pipeline-link.md`
 16. **4.3** Artwork enrichment — **completata** (Sessione 107, issue #242, PR #326 merged `c277aba`, 2026-11-09): l'ancora visiva del diario, e il moltiplicatore delle story vicine (colore dell'era, card condivisibile, lettura del mood). **Non dipende più dal lookup MusicBrainz** (D-22.4) e **non usa Spotify**: la cascata ratificata è **iTunes → Cover Art Archive → placeholder** (D-24.2), con il cursore `artwork.cursor` in `settings` al posto di una migrazione (D-24.3). Dettagli: `docs/state/stories/4.3-artwork-enrichment.md`
 17. **3.2, 3.3, 3.5** UI — la **3.1** (Home + Timeline) è **completata** (Sessione 77, issue #233), la **3.4** (nastro contesto) pure (Sessione 76, issue #231) e la **3.2** (Ricordi + Share) **completata** (Sessione 97, issue #241: il feed ⑪, il ShareSheet ⑫, la card 1080×1350 su canvas e il capitolo HTML autonomo — un **capitolo statico**, mai un dump del database — e il tagging manuale). Restano la **3.3** (Esplora + Analisi: insight **in prosa**, non un grafico in più) e la **3.5** (anteprima/demo in onboarding): le due chiudono il percorso end-to-end. La 3.3 consuma l'output della **2.5**
-18. **5.2, 5.1** privacy — nell'ordine **5.2 → 5.1**: export e purge sono l'atto di fiducia che rende vera la promessa della privacy (pulsanti **prominenti**, non nascosti in un menu), la pagina «Come trattiamo i tuoi dati» ne è la traduzione in linguaggio utente (D-22.7)
+18. **5.2, 5.1** privacy — nell'ordine **5.2 → 5.1**: export e purge sono l'atto di fiducia che rende vera la promessa della privacy (pulsanti **prominenti**, non nascosti in un menu), la pagina «Come trattiamo i tuoi dati» ne è la traduzione in linguaggio utente (D-22.7). La **5.1** è **completata** (Sessione 114, issue #244, PR #344, merge `3d7515c`); la **5.2** è **in review** (Sessione 115, issue #246): export JSON/CSV, purge selettivi e cancellazione totale con doppia conferma — al merge l'**EPIC 5** è completo
 19. **4.2** Lookup MusicBrainz — **P2**: utile per la precisione dei metadati, non per l'esperienza; non è più il prerequisito dell'artwork (D-22.4). **Completata** (Sessione 112, issue #245, PR #341, merge `fa9f8f5`): la specifica ratificata (`docs/28-MUSICBRAINZ-LOOKUP.md` **v1.0 🟢 APPROVED**, Sessione 111, issue #339) e le 14 decisioni D-MB.1…D-MB.14 sono **vincolanti**
 20. **6.1** Upgrade stack a ultime major — **solo al termine dell'implementazione** (D.10.2): non blocca le fasi 0-5
 
@@ -37151,7 +37285,7 @@ Quando un agente arriva sul repo, deve **tentare** le story in questo ordine di 
 | 2-3 | 2.x analisi, 3.x UI | ⬚ TODO | dipendono da 0.2 ✅ · l'**EPIC 2** ha implementato 2.1 (mood), 2.2 (ere), 2.3 (eventi) e 2.4 (ricordi), e la **2.5** li ha **collegati all'app** (issue #266, PR #295, merge `265fa50`): l'orchestratore gira in coda dopo l'import e la Home/Timeline leggono gli insight dal DB · nell'**EPIC 3** sono completate la **3.4** (nastro contesto, Sessione 76, issue #231), la **3.1** (Home + Timeline, Sessione 77, issue #233) e la **3.2** (Ricordi + Share, Sessione 97, issue #241): l'app ha ora le sue prime tre schermate vere e il tagging manuale. Restano la **3.3** (Esplora + Analisi) e la **3.5** (anteprima/demo in onboarding, nuova, Sessione 85) |
 | 4 | 4.x enrichment (audio features, artwork, generi) | ⬚ TODO | dipende da 0.2 ✅ · **4.1 completata** (Sessione 64, issue #188, PR #197, merge `7458220`) e **4.3 completata** (Sessione 107, issue #242, PR #326, merge `c277aba`): la **4.2 è completata** (lookup MusicBrainz, Sessione 112, issue #245, PR #341, merge `fa9f8f5`); restano i generi come dati aggregati e la **4.4** (DB IP→città, specificata dalla ratifica dell'ADR-0009 nella Sessione 67) |
 | 1-3 | **1.6, 4.4, 3.4** geo e contesto di ascolto | ✅ **DONE** (tranche chiusa) | la specifica è **ratificata** (`19-GEO-CONTEXT.md` v1.0 🟢, `13-ADR/0009` v1.0 🟢, Sessione 67, issue #201): la **1.6** fonda lo schema e il classificatore L1 — **completata** (Sessione 68, issue #205, PR #209, merge `68c27e5`) — la **4.4** porta il DB MMDB on-demand e la derivazione della città (opt-in) — **completata** (issue #221) — la **3.4** disegna il nastro contesto — **completata** (Sessione 76, issue #231). L2 è il «condimento»: L0/L1 reggono da sole |
-| 5 | 5.x privacy | ⬚ TODO | — |
+| 5 | 5.x privacy | 👀 **IN REVIEW** (5.2) | la **5.1** è **completata** (Sessione 114, issue #244, PR #344, merge `3d7515c`) — **rimossa da questa tabella** (fonte di verità per le completate: blocco aggregato, ADR-0008); resta la **5.2** (export e purge, Sessione 115, issue #246): export JSON/CSV, purge selettivi, cancellazione totale con doppia conferma — al merge l'EPIC 5 è completo (2/2) |
 | 6 | 6.1 Upgrade stack a ultime major | ⬚ SCHEDULED (post-impl) | D.10.2: solo a implementazione conclusa |
 
 **EPIC 0 — Fundamentals: 7/7 ✅** (0.1 scaffold · 0.2 schema DB · 0.3 adapter Spotify · 0.4 UI import · 0.5 PWA · 0.6 i18n · 0.7 operations runbook). **EPIC 1 — Import core: 5/5 ✅** (1.1 YouTube Music · 1.2 Apple Music · 1.3 Last.fm + ListenBrainz · 1.4 dedup promozione post-enrichment · 1.5 scrobbling hub). Dettaglio per story in `docs/state/stories/` e `docs/18-DEV-LOG.md`.
@@ -37242,6 +37376,7 @@ Ogni story deve avere label GitHub:
 | 1.6.40 | Sessione 111 (2026-12-04, issue #339) | **Story 4.2 — la specifica è ratificata**: `docs/28-MUSICBRAINZ-LOOKUP.md` passa da **v0.1 🟡 DRAFT** a **v1.0 🟢 APPROVED** e le **quattordici decisioni** D-MB.1…D-MB.14 diventano **vincolanti**. La sezione Story 4.2 passa da «🟡 specifica scritta, da ratificare» a **⬚ IMPLEMENTABILE**: gli **12 acceptance criteria** ratificati (`28§17`) sostituiscono i tre originali, che erano non verificabili. L'issue di implementazione **#245** passa da `needs-spec` a **`agent-ready`**. Allineati i documenti che la spec tocca: `02-DATA-SCHEMA.md` **v1.9** (§3.3 la semantica dei tre MBID: `Track.mbid` recording, `Artist.mbid` artista, `Album.mbid` **release**; §5 la promozione `rekey()` anche dalle chiavi `mbid:`), `05-ARCHITECTURE.md` **v1.7** (§6.4 il ramo di arricchimento **metadati**, prima del ramo AcousticBrainz), `09-PRIVACY-SECURITY.md` **v0.9** (§3.3 cosa esce e §4 la **fingerprint** non reversibile al posto della query), `12-DEVOPS.md` **v1.10** (§2.1 la CSP dichiarata: `https://musicbrainz.org` esplicito, via l'host che non è un endpoint e il wildcard che non copre il dominio nudo — misurato il 2026-12-04: l'host canonico **non era ammesso** e ogni chiamata sarebbe stata bloccata), `14-GLOSSARY.md` **v1.2** (voci Recording MBID / Artist MBID / **Release MBID**) e `21-AUDIO-FEATURES.md` **v1.3** (§7.1 il prerequisito del ramo AcousticBrainz diventa una specifica approvata). **Riparata anche la riga 0.8** del changelog di `09`, spezzata da quattro caratteri CR sciolti che avevano sostituito la sequenza "`r" di `retainDeviceType`/`retainDeviceDetail`/`retainIp`/`retainCountry`: la riga della tabella non era renderizzabile. La voce **#19** della lista di priorità è allineata. **Allineata anche la CSP applicata** (`apps/web/src/security/csp.ts`, `hosts.ts` con la costante `MUSICBRAINZ_HOST`, il `<meta>` di `index.html` e il test `csp.test.ts`): il test confronta la `connect-src` applicata con quella dichiarata in `12§2.1` e **fallisce se divergono**, quindi la dichiarazione non si poteva correggere da sola. Il blocco aggregato `AGGREGATE-STORIES-*` non è stato toccato |
 | 1.6.41 | Sessione 112 (2026-12-04, issue #245) | **Story 4.2 — il lookup MusicBrainz è implementato**: i dieci deliverable T4.2.1…T4.2.10 sono consegnati (i tipi del provider, il provider con la query a due clausole e il fallback a una, il filtro lato client, la persistenza read-merge-write con la guardia sul conflitto, il cursore `musicbrainz.cursor` in `settings`, il delta di `rekey()`, il job con i tre trigger e il budget, i sette mock delle API esterne, i 42 test, l'implementazione della porta `HttpClient`, le sei chiavi i18n `enrichment.musicbrainz.*`). La sezione Story 4.2 passa da «implementabile» a **👀 IN REVIEW**; i dodici acceptance criteria sono coperti. **Tre scostamenti dalla spec ratificata, dichiarati** in `docs/state/stories/4.2-musicbrainz-lookup.md`: il client HTTP sta nel **core** (le app non possono importare i tipi del core: i `types` del subpath risolvono su `dist/` e il `typecheck` gira prima del `build`), `MusicBrainzQuery` ha un campo `albumName` **solo locale** (non entra nella query: il nome dell'album non esce), e la persistenza verifica **da sé** la corrispondenza del titolo dell'album prima di scrivere `Album.mbid`. Il delta di `rekey()` promuove **anche** dalle chiavi `mbid:` (`mbid:` → `isrc:`). `pnpm verify` verde e **730 test** del core verdi; gli 8 test del web che falliscono in locale sono i test del `localStorage`, preesistenti (Node 26 ombreggia il `localStorage` di jsdom: la CI gira su Node 24) |
 | 1.6.43 | Sessione 114 (2026-12-15, issue #244) | **Story 5.1 in review**: la sezione passa da «AC del solo owner» a **stato e consegna**. La schermata Impostazioni è raggiungibile dalla navigazione e contiene privacy con tutti i toggle e i due hub, la pagina dati in cinque blocchi, la lingua e la manutenzione reale; About è montato e raggiunta dal blocco AGPL §13. Le tre funzioni export/purge della 5.2 non sono state implementate. Documenti allineati: `08-COPY-I18N.md` v0.17, `16-OPERATIONS.md` v0.3, `18-DEV-LOG.md` v2.48, state file della 5.1 e nuova Sessione 114 |
+| 1.6.44 | Sessione 115 (2026-12-27, issue #246) | **Story 5.2 in review**: le quattro funzioni obbligatorie di `09§6.1` esistono tutte — `exportAll` (JSON con le 15 tabelle + manifest `counts`/`containsIp`/`schemaVersion`/`appVersion`, D-27.3), `exportListensCsv` (RFC 4180 + BOM UTF-8), `purgeInsights` transazionale, `deleteAll` in una transazione su tutte le tabelle (D-27.1) e `purgeIp` che restituisce il conteggio; credenziali dei hub escluse dall'export (D-27.2). Sezione **Dati** di Impostazioni con i cinque pulsanti prominenti, **doppia conferma** a parola chiave e ritorno allo stato vuoto senza reload (`onDataErased`, `resetPrivacy()` su localStorage). Sezione Story 5.1 allineata al merge reale (PR #344), riga roadmap dell'EPIC 5 aggiornata (5.1 rimossa dalla tabella, fonte di verità il blocco aggregato) e voce #18 della priorità allineata. Documenti allineati: `08-COPY-I18N.md` v0.18, `09-PRIVACY-SECURITY.md` v0.10, `18-DEV-LOG.md` v2.49, `README.md`, state file della 5.2 e nuova Sessione 115 |
 
 
 <!-- AGGREGATE-STORIES-START -->
