@@ -73,6 +73,27 @@ export {
 } from './scrobbleOutbox';
 
 /**
+ * Export e purge dei dati (Story 5.2, `27-PRIVACY-DATA-SETTINGS.md` §B):
+ * export JSON/CSV completo (portabilità GDPR), purge selettivi e
+ * cancellazione totale transazionale. `purgeIp` è esportato dal barrel dei
+ * repository (restituisce il numero di righe toccate).
+ */
+export {
+  deleteAll,
+  EXPORT_APP_VERSION,
+  EXPORT_EXCLUDED_SETTINGS_KEYS,
+  EXPORT_FORMAT,
+  EXPORT_TABLES,
+  EXPORT_VERSION,
+  exportAll,
+  exportListensCsv,
+  type ExportManifest,
+  type ExportPayload,
+  type ExportTableName,
+  purgeInsights,
+} from './dataExport';
+
+/**
  * Repository di accesso ai dati — CRUD e query base (11-BACKLOG T0.2.3).
  */
 export {

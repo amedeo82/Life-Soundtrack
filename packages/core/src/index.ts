@@ -139,6 +139,12 @@ export {
   setInsightStatus,
   setInsightUserNote,
   type InsightUserNote,
+  deleteAll,
+  exportAll,
+  exportListensCsv,
+  purgeInsights,
+  type ExportManifest,
+  type ExportPayload,
 } from './db';
 
 export {
